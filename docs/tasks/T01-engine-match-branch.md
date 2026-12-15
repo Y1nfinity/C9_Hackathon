@@ -1,6 +1,6 @@
 # T01: Engine `matchBranch`
 
-**Where:** WebStorm · **Agent:** Junie (tests first) · **Status:** todo
+**Where:** WebStorm · **Agent:** Junie (tests first) · **Status:** done (Dec 14)
 
 ## Goal
 Given a playbook and the draft so far, say which branch is live and which branches' conditions have broken. Live draft mode (T07) and the playbook editor (T06) both depend on this.
@@ -25,3 +25,11 @@ Given a playbook and the draft so far, say which branch is live and which branch
 
 ## Out of scope
 - Any UI. Scoring branches with stats.
+
+## As built
+
+- `evaluateTrigger(trigger, board)` and `matchBranch(playbook, board)` in `packages/engine/src/branch.ts`; 27 tests in `branch.test.ts`.
+- Takes the board (actions, `ourDrafter`, `lockedOut`) instead of separate arguments, so Fearless locks count.
+- **Model change:** `Trigger.by` is now `Party` (`"us" | "them"`), not `Drafter`, so a playbook survives a change of pick order between games.
+- Extras beyond the spec: `current` (deepest live branches) for live mode, and `invalid` (missing parent or cycle).
+- `banned`/`picked` also break when the named team has no steps of that type left; `picked` breaks when Fearless locks the champion for that team (for both teams if none is named).

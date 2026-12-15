@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-14. Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
+Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
 
 ## Decisions
 
@@ -18,13 +18,12 @@ Last updated: 2026-12-14. Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
 
 - Design doc: https://claude.ai/artifact/3dMnZQ3S6uwN9sqLignrnw (summary in `docs/design.md`)
 - Repo scaffold: web app (tldraw Lab + Planner placeholder), `packages/model`, `packages/engine`, `pipeline/`, agent skills, data-safety hook
-- Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts` (31 tests). `Board.lockedOut` is now `Lockouts { us, them }`
+- Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts`, `evaluateTrigger`, `matchBranch` (58 tests). `Board.lockedOut` is `Lockouts { us, them }`; `Trigger.by` is `Party` (`us`/`them`)
 - Pipeline: `draft.py` extracts drafts with real steps (handles skipped bans and out-of-order feeds); `export_drafts` writes local `data/derived/draft_actions.parquet` (9 tests)
 - DataGrip project `DataGripProjects/DraftGraph data`: views over GRID data + `drafts` view, 7 starter queries
 
 ## Not done yet (setup)
 
-- [ ] **Commit and push.** Only the initial commit is on GitHub; everything above is uncommitted
 - [ ] `pnpm fetch-docs` (tldraw docs for agents)
 - [ ] Re-run `uv run python -m pipeline.export_drafts`, then re-run the `drafts` view in `01_setup_views.sql` (adds `step`, `drafter`, `alignment`)
 
@@ -34,7 +33,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 
 | # | Task | Where | Status |
 | --- | --- | --- | --- |
-| T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | todo |
+| T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
 | T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | todo |
 | T03 | Lab: shared store + DraftBoard shape + champion palette | WebStorm | todo |
 | T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | todo |
