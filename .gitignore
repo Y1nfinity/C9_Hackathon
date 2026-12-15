@@ -2,6 +2,7 @@
 node_modules/
 .venv/
 __pycache__/
+.pytest_cache/
 
 # Build output
 dist/
@@ -24,3 +25,22 @@ Thumbs.db
 .idea/usage.statistics.xml
 .idea/shelf/
 .idea/tasks.xml
+
+# Sky's The Limit 2026 hackathon data: licensed, must never be committed.
+# The data repo lives NEXT TO this repo (../stl-hackathon-2026-grid-starter).
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+*.duckdb.wal
+data/raw/
+data/derived/
+
+# Generated locally, not committed
+docs/vendor/*.txt
+.claude/skills/
+
+# DataGrip: per-machine paths for pipeline/sql/views.sql
+pipeline/sql/local_paths.sql
