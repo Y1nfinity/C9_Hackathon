@@ -45,7 +45,7 @@ The team with side choice can take either map side or pick order; the opponent g
 - **A few feeds record actions slightly out of order across teams** (2 games). `assign_steps` then places each team's k-th ban or pick in its k-th slot and marks the rows `alignment = "by-team"`. Exact alignments are marked `"exact"`.
 - **Which team drafted first:** the team that made the first *pick*. Not the first action (that team may have skipped its first ban) and not blue side.
 - **First Selection is real in the data:** in 2026 LEC and LCS games the first drafter was on red side in 97 of 232 and 143 of 212 games. 2025 games (all leagues) never are. Side and drafter are always separate fields.
-- **Roles are not in the data directly.** `meta/rosters.csv` row order is NOT role order (168 of 252 regular players appear in different positions across games). The player order in a feed's `teams[].players[]` looked like top-jungle-mid-bot-support in one file but is unverified. Until verified across files, infer each player's role from the champions they play most (and confirm with the coach-facing UI letting them correct it).
+- **Roles are not in the data.** Feed `roles` is always empty, and neither feed player order nor `rosters.csv` row order is role order. Roles are inferred per game in `pipeline/src/pipeline/roles.py` (jungle by monster kills, support by support item, mid / bot / top by early-game positions) and each player gets a main role (`player_roles` view). Use those; never assume an order.
 - Names can carry stray spaces (e.g. `"Loki "`). Trim player, team and champion names on read.
 
 ## Testing

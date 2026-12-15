@@ -30,7 +30,9 @@ The data repo's own `AGENTS.md` and `README.md` (in `../stl-hackathon-2026-grid-
 - `seriesState` is partial unless `includesFullState` is true. Final results come from the last full state of each feed session; `sequenceNumber` restarts at each `grid-started-feed`.
 - All ids are strings. Read id and patch columns as text: DuckDB and pandas otherwise turn patch `15.10` into `15.1`.
 - Trim names: some player names carry stray spaces (`"Loki "`).
-- `meta/rosters.csv` gives player -> champion -> side for every game, but its row order is not role order.
-- Drafts: use `pipeline.export_drafts` (writes the git-ignored `data/derived/draft_actions.parquet`) and its `step` column; see the draft-rules skill for why `sequenceNumber` isn't the step.
+- `meta/rosters.csv` gives player -> champion -> side for every game (use it for champions), but its row order is not role order. Roles come from `game_players.parquet` (inferred, see `roles.py`).
+- **Query through the shared views**, not raw files: `pipeline/sql/views.sql` defines `valid_games`, `team_games`, `drafts`, `player_games`, `player_roles` and more. Python loads them with `pipeline.db.connect()`; DataGrip runs the same file. Put each new stat in `pipeline/sql/stats/<name>.sql`.
+- `uv run python -m pipeline.export_drafts` writes the git-ignored `data/derived/draft_actions.parquet` and `game_players.parquet`. Use the draft `step` column; see the draft-rules skill for why `sequenceNumber` isn't the step.
+- Positions: both bases sit on the x = y diagonal, so mid is the diagonal. Which map edge is the top lane is not consistent across games, so find the bot lane through the support, never by fixed coordinates.
 - Coverage: 1,741 game sessions, 1,697 valid and finished. 2025: LCK, LEC, LTA North, South and Cross-Conference. 2026: LEC and LCS only. Latest patch 16.17 (Aug-Oct 2026).
 - Tests use small synthetic fixtures written in the test, never real data.

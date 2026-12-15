@@ -1,6 +1,6 @@
 # T02: Pipeline team bundles and role inference
 
-**Where:** PyCharm (explore in DataGrip first) · **Agent:** Junie or Claude Agent · **Status:** todo
+**Where:** PyCharm (explore in DataGrip first) · **Agent:** Junie or Claude Agent · **Status:** done (Dec 14)
 
 ## Goal
 Aggregate-only JSON bundles the web app loads: one for the league view and one per team. This is the evidence behind every number in the Lab and Planner.
@@ -29,3 +29,14 @@ Aggregate-only JSON bundles the web app loads: one for the league view and one p
 
 ## Out of scope
 - Game-number-in-series splits (later, if n allows). Scrims.
+
+## As built
+
+- **Roles** (`roles.py`, `players.py`): the data has no role field (feed `roles` always empty, player order shuffles), so roles are inferred per game: jungle = most neutral-monster kills; support = support item (else fewest minions); mid = most early time on the x = y diagonal; bot = shares the support's side lane in minutes 1-5; top = the other. Checked on 73 games: jungle and support 100%, mid 99%, top and bot 95% agreement with each player's main role. Window tuning: minutes 1-5 beat 1.5-12 (95% vs 84%) because supports roam later.
+- **Exports** (`export_drafts`): `draft_actions.parquet` and `game_players.parquet` in `data/derived/`.
+- **Shared SQL** (`pipeline/sql/`): `views.sql` (paths from `data_dir` / `derived_dir` variables), `stats/*.sql` (one query per stat), `explore.sql` (DataGrip), `local_paths.example.sql`.
+- **Windows:** team = last 3 patches it played, widened to at least 10 games; league = last 3 patches of that league, widened to at least 60 games.
+- **Bundles** (`build_bundles`): `apps/web/public/bundles/index.json`, `leagues/<slug>.json`, `teams/<team_id>.json`. 6 leagues, 44 teams, about 2 MB, about 20 s. A guard fails the build on game or series ids.
+- **Tests:** 25 (roles, bundles on a hand-counted dataset, drafts). Spot-checked against direct queries: LCS blue wins 52/74, Cassiopeia presence 61/74, Thanatos Rumble 3/5.
+- **Champion tags** (added Dec 14): `contested`, `blind`, `late`, `flex` per league window, plus each champion's role split and early/late pick shares. Rules in `TAG_RULES`; flex checked on sampled games (Corki, Poppy, Pantheon, Jayce, Galio, Aurora, Ziggs; Ashe top/bot noise excluded by the top+bot rule).
+- **Deferred to T02b:** ban-trade pairs, champion pair rates, splits by game number in a series.

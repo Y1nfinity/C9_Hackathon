@@ -88,10 +88,7 @@ def test_splits_sessions_on_feed_restart(tmp_path: Path) -> None:
 
 def _game(pattern: list[tuple[str, str]]) -> list[DraftRow]:
     """pattern: (team, action) in GRID order; sequence numbers are gap-free like GRID's."""
-    return [
-        DraftRow("s1", "g1", 1, i + 1, action, team, f"C{i}")
-        for i, (team, action) in enumerate(pattern)
-    ]
+    return [DraftRow("s1", "g1", 1, i + 1, action, team, f"C{i}") for i, (team, action) in enumerate(pattern)]
 
 
 def _full(first: str = "A", second: str = "B") -> list[tuple[str, str]]:
