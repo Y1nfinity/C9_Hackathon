@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-15: T03/T04 audit
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`; the T04 code so far is Junie's (WebStorm)
+- **Asked for:** decide what is finished in T03 and T04 and what still needs building
+- **Did:** no code changes; progress and remaining work added to `docs/tasks/T04-lab-cards.md`, `docs/STATUS.md` updated
+- **Checks:** on a copy of the working tree: typecheck and build clean, 85 engine + 13 web + 30 pipeline tests pass; Playwright run of sketch mode, lines, copy, delete, undo and reload. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; 7 sketch and line fixes listed in the spec
+- **Note:** all tests were green while arrows drawn from a pick slot did nothing; only the browser run showed it
+
 ### 2026-12-14: T03 Lab draft board, palette and tag manager
 
 - **Agent:** Claude (claude.ai over the desktop bridge), for branch `t03-lab-board`

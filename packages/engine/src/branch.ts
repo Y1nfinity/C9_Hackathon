@@ -29,6 +29,17 @@ function findUse(board: BoardState, champion: ChampionId): DraftAction | undefin
   return board.actions.find((a) => a.champion === champion);
 }
 
+function contiguousPrefix(board: BoardState): BoardState {
+  const byStep = new Map(board.actions.map((action) => [action.step, action]));
+  const actions: DraftAction[] = [];
+  for (const step of DRAFT_ORDER) {
+    const action = byStep.get(step.step);
+    if (!action) break;
+    actions.push(action);
+  }
+  return { ...board, actions };
+}
+
 /** Does `party` (or either team, if undefined) still have a step of this type after the board's last action? */
 function hasStepsLeft(board: BoardState, type: ActionType, party: Party | undefined): boolean {
   return DRAFT_ORDER.slice(board.actions.length).some(
@@ -67,17 +78,18 @@ function evaluateUse(
  * the trigger stays met, even if X is taken at step N or later.
  */
 export function evaluateTrigger(trigger: Trigger, board: BoardState): TriggerState {
+  const progress = contiguousPrefix(board);
   switch (trigger.kind) {
     case "always":
       return "met";
     case "banned":
-      return evaluateUse(board, trigger.champion, "ban", trigger.by);
+      return evaluateUse(progress, trigger.champion, "ban", trigger.by);
     case "picked":
-      return evaluateUse(board, trigger.champion, "pick", trigger.by);
+      return evaluateUse(progress, trigger.champion, "pick", trigger.by);
     case "open-at": {
-      const use = findUse(board, trigger.champion);
+      const use = findUse(progress, trigger.champion);
       if (use && use.step < trigger.step) return "broken";
-      return board.actions.length >= trigger.step - 1 ? "met" : "pending";
+      return progress.actions.length >= trigger.step - 1 ? "met" : "pending";
     }
   }
 }

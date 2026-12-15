@@ -53,6 +53,7 @@ export interface Lockouts {
 export interface Board {
   id: string;
   name?: string;
+  mode?: BoardMode;
   ourSide: Side;
   ourDrafter: Drafter;
   actions: DraftAction[];
@@ -60,6 +61,8 @@ export interface Board {
   lockedOut: Lockouts;
   note?: string;
 }
+
+export type BoardMode = "sequential" | "sketch";
 
 /** A hypothetical "if this, then that" drawn between two boards in the Lab. */
 export interface Line {

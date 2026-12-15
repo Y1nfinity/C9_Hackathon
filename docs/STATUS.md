@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
+Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 
 ## Decisions
 
@@ -25,8 +25,9 @@ Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 
 
 ## Not done yet (setup)
 
-- [ ] `pnpm fetch-docs` (tldraw docs for agents)
-- [ ] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
+- [x] `pnpm fetch-docs` (tldraw docs for agents)
+- [x] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
+- [ ] Local `main` is still at the scaffold commit: fetch and check that T01-T03 are merged
 
 ## Task queue
 
@@ -39,7 +40,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T02b | Pipeline: ban-trade pairs, pair rates, game-number splits | PyCharm | todo (after T03) |
 | T03a | Curated kit tags (dash, global, engage, poke...) for ~130 champions, human-reviewed | WebStorm | todo |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
-| T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | todo |
+| T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | in progress: store, sketch mode and lines work (fixes listed in the spec); cards and readouts not started |
 | T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
 | T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
 | T07 | Live draft mode | WebStorm | todo |
@@ -61,6 +62,7 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 
 ## Open questions
 
+- Nothing in the app sets Fearless lockouts yet (every new board starts with none), so the locked-champion display can't be reached. Set them in the Lab, or wait for the T05 series plan?
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
 
