@@ -2,6 +2,33 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-15: T04 step 2, the free canvas
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** two tag fixes, suggestions for the ten champions with no core tag, then build step 2 and remove the old slot-filling Lab
+- **Did:** champion tokens, containers, label bar and keys, yellow pen, arrows that join containers; `labSync.ts` keeps store and canvas in step; store version 4; `experiment.ts` started in the engine; old boards are read-only. Tag suggestions are in the T03a spec, not applied
+- **Checks:** typecheck and build clean; 95 engine and 50 web tests; 40 browser checks (labels, undo and redo, copies, delete, nesting, reload, an old save, two tabs, keyboard only); about 60 frames a second with 60 icons in 6 containers. Real champion icons weren't reachable from the test machine, so stand-in images were used. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex hasn't tried it
+- **Note:** unit tests passed from the start, and the browser run then found seven real problems, including black ink, strokes cut off at container edges, and a drag that moved the container instead of the icon
+
+### 2026-12-15: T04 step 1, kit tags imported and old design cleared out
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** import Alex's 29-tag file, and remove what the freeform redesign makes unnecessary
+- **Did:** `scripts/import-kit-tags.mjs` (`pnpm import-tags`), new `kitTags.json`, core/minor/opinion tags in the engine, palette and tag editor; store version 3. Removed the `Comp` type and its store actions and the 11 placeholder tags; updated AGENTS, README, design and the tldraw skill; archived Junie's old T04 plan
+- **Checks:** typecheck and build clean; 88 engine and 22 web tests; in a browser, a save made with the old build opened in the new one with its board and tag edits intact. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex still has to review the tags (193 core tags on the top 60 champions first)
+- **Note:** the old board stays until step 2, because removing it now would leave the Lab with nothing to use
+
+### 2026-12-15: T04 spec rewritten as a freeform Lab
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** rewrite the T04 spec around Alex's redesign: free champion icons, containers as draft experiments, yellow lines
+- **Did:** new `docs/tasks/T04-lab-cards.md` (7 steps); `docs/STATUS.md` decisions and queue updated; no code changed
+- **Checks:** container approach tried in a throwaway project on tldraw 4.5.12 (9 behaviours, all worked); T02b sample sizes measured on the real data
+- **Needed fixing by hand:** Alex rejected the slot-by-slot board as too restrictive and set the new direction
+- **Note:** the agent first planned around a tldraw class that only exists in newer versions, because the vendored docs are ahead of the installed package; checking the installed code caught it
+
 ### 2026-12-15: T03/T04 audit
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`; the T04 code so far is Junie's (WebStorm)

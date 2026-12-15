@@ -1,111 +1,218 @@
-# T04: Lab lines, cards, sketches and readouts
+# T04: Freeform Lab (tokens, containers, yellow lines)
 
-**Where:** WebStorm · **Agent:** Junie · **Status:** in progress (audited Dec 15)
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, one step per session · **Status:** steps 1 and 2 done, step 3 next (spec rewritten Dec 15)
+
+Replaces the earlier "line arrows, cards, sketch mode" spec. The code built under it is in commit `b914245`; see "What we keep".
 
 ## Goal
-Let coaches sketch legal drafts out of order, connect alternative boards, create reusable draft cards and inspect live, sourced evidence.
+The Lab is a place to explore. Coaches throw champion icons anywhere on an infinite canvas, label them as loosely or precisely as they like, and draw in yellow over the top. Boxing any part of the canvas turns it into a **container**: one experiment, which the app reads as a draft and explains.
+
+For the demo: a messy, Caedrel-style canvas on the left, and a clear reading of each idea on the right.
+
+## Principles
+1. **The canvas accepts anything.** No action is refused for being an illegal draft. The engine describes problems; it never blocks.
+2. **Labels carry meaning, position doesn't.** Where an icon sits inside a container is never read.
+3. **Half-finished is normal.** Every label is optional, and a container with one icon still gets a reading.
+4. **The coach decides.** No win probability, no "best" draft, no ranking of containers (AGENTS.md rule 5).
+5. **The Lab explores, the Planner commits.** Series rules, game order and the final playbook belong to the Planner.
+
+## Words we use
+
+| Word | Meaning |
+| --- | --- |
+| Token | One champion icon on the canvas. The same champion can appear many times |
+| Label | What a token means: us/them, pick/ban/maybe, slot, role, free text |
+| Container | A box on the canvas that reads as one draft experiment |
+| Continues | An arrow from container A to B: B starts from everything in A |
+| Reading | What the engine says about a container |
+| Version | One way to settle a container's "maybe" tokens |
+| Ink | Yellow pen strokes |
+| Piece | A saved, reusable group of tokens |
+
+## Decisions (Alex, Dec 15)
+- Position inside a container means nothing.
+- Fearless locks belong to the container. The Planner handles Fearless across a series.
+- Containers can't sit inside containers for now.
+- Pieces must be usable on the canvas, not just readable.
+- Tags: use the 29-tag file. Core tags show on icons, and opinion tags are marked as opinion.
 
 ## Read first
-- `docs/STATUS.md`, `docs/design.md`, `docs/tasks/T03-lab-board-shape.md`.
-- Skills: `tldraw-shape`, `draft-rules`, `stat-evidence`, `grid-data`, `frontend-design`, `webapp-testing`, `build-log`.
-- `docs/vendor/tldraw-llms-*.txt`; `packages/model/src/index.ts`; `packages/engine/src/{draft,board,branch}.ts`; `apps/web/src/{store/draftStore.ts,lab/LabCanvas.tsx,lab/Palette.tsx,lab/shapes/DraftBoardShapeUtil.tsx,data/bundles.ts}`.
+- `docs/STATUS.md`, `docs/design.md`; skills `tldraw-shape`, `draft-rules`, `stat-evidence`, `frontend-design`, `webapp-testing`, `build-log`
+- `packages/model/src/index.ts`; `packages/engine/src/{draft,branch,tags}.ts`
+- `apps/web/src/lab/{LabCanvas,LineEditor,Palette,lineReconciliation}.ts*`; `apps/web/src/store/{draftStore,persistedState}.ts`
+- **The vendored tldraw docs are newer than our tldraw.** We run 4.5.12; `pnpm fetch-docs` downloads docs for the latest release (5.7). `BaseFrameLikeShapeUtil` and `OverlayUtil` don't exist in 4.5.12. Check every API against the types in `node_modules/tldraw`. Don't upgrade tldraw inside this task.
 
-## Build
-1. Extend the shared persisted store for lines, comps and pieces. Shapes retain object IDs and view state only; team profiles come from aggregate bundles.
-2. Add a sketch mode to the existing board: select any slot, fill, replace or remove it, assign pick roles and reject duplicate champions or Fearless-locked picks. Preserve sequential mode and engine-owned legality.
-3. Connect boards with bound arrows backed by `Line` objects, editable triggers and notes. Keep endpoints and bindings consistent when moving, reconnecting or deleting shapes.
-4. Create editable comp and piece cards and read-only team profile cards using shared model IDs. Support creation and editing from the Lab.
-5. Show a live selected-board summary, champion presence/pick/ban evidence, and selected-team ban and first-rotation evidence. Each displayed statistic carries its sample size and patch window; handle missing bundles and low evidence clearly.
+## Model (`packages/model`)
 
-## Progress (audit, Dec 15)
+```ts
+export interface Token {
+  id: string;
+  champion: ChampionId;
+  /** null = loose on the canvas, in no experiment */
+  containerId: string | null;
+  by?: Party;                        // us | them
+  as?: "pick" | "ban" | "maybe";     // "maybe" = a possible pick, by either team
+  /** Draft step 1-20. The UI shows "B1", "R3" or "ban 2". */
+  step?: number;
+  role?: Role;
+  notes?: string[];                  // free text: "first pick", "bait", "only if Azir is gone"
+}
 
-Checked against the code and in a browser, not just the plan's ticks. Nothing here is committed yet.
+export interface Container {
+  id: string;
+  name: string;
+  note?: string;
+  enabled: boolean;                  // off = greyed out and not read
+  ourSide?: Side;
+  ourDrafter?: Drafter;
+  teams?: { us?: string; them?: string };
+  lockedOut: Lockouts;               // Fearless "already picked"
+}
 
-| Build item | State | Notes |
-| --- | --- | --- |
-| 1. Shared store | done | Lines, comps, pieces by id; version 1 saves migrate to version 2 |
-| 2. Sketch mode | works, 3 fixes in A | Any slot, replace, remove, roles, legality in the engine; `matchBranch` ignores actions after a gap |
-| 3. Lines | works, 4 fixes in A | Arrow creates a `Line`; trigger and note editing, move, copy, reload, delete board + undo all work; reconnecting an arrow is unit-tested only |
-| 4. Comp, piece, team cards | not started | Store actions for comps and pieces exist; no shapes or UI |
-| 5. Live readouts | not started | No team bundle loader, no `EvidenceRef` use, no board team ids |
-
-### Remaining work, in order
-
-**A. Finish sketch mode and lines**
-- [ ] Slots block the canvas: an arrow or drag that starts on a slot does nothing, in both modes. In sequential mode render a plain element (as T03 did); in sketch mode only stop the pointer event while the select tool is active.
-- [ ] In sketch mode the B5/R5 row slides about 13 px under the footer, because the hint and four buttons wrap. Shorten the footer or make the board taller.
-- [ ] Show the trigger on the arrow itself ("if they pick Azir"); today it is only visible in the Lines panel.
-- [ ] Trigger champion is free text and the engine compares names exactly, so "azir" never matches. Use a champion picker, and mark a line with no champion as incomplete.
-- [ ] Deleting an arrow keeps its `Line` (needed for undo), but the Lines list still shows it. Mark such lines "not on canvas" and add a Delete button.
-- [ ] Duplicating a board (Ctrl+D) makes two shapes with one `boardId`, so editing one edits both. Copy the board in the store and give the new shape its own id. (Already in T03, but lines need it: "copy this board, then branch".)
-- [ ] Changing only the role of a filled slot does nothing until the champion is clicked again, and "No role" can't clear one.
-
-**B. Cards** (one shape per file in `lab/shapes/`, copy the DraftBoard pattern)
-- [ ] `CompCardShapeUtil`: name, role to champion, identity, win condition.
-- [ ] `PieceCardShapeUtil`: name, kind, actions, note.
-- [ ] `loadTeam(teamId)` with types in `data/bundles.ts`, then `TeamProfileCardShapeUtil` (read-only): roster, pools, bans, first rotation.
-- [ ] Create buttons in the Lab; duplicating a card copies its object, as for boards.
-
-**C. Readouts**
-- [ ] Optional team ids on `Board`, with a picker.
-- [ ] One helper that turns a bundle rate into an `EvidenceRef`; one component that shows value, n, patch window and low evidence.
-- [ ] Selected-board summary, champion presence/pick/ban, and the team's bans and first rotation for the board's side and pick order.
-
-**D. Close out**
-- [ ] The "Done when" list below, including the screenshot.
-
-## Done when
-- [ ] Engine tests cover sparse sketches, legality, existing sequential drafts and conservative branch matching; store and UI behavior are validated with synthetic data.
-- [ ] Lines and cards follow their objects, support intended edits and survive reload; moving, reconnecting, deleting and undoing do not corrupt links.
-- [ ] Board summaries and evidence update as actions or selected teams change; missing data is not presented as zero.
-- [ ] `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check-data` pass.
-- [ ] Browser-check and capture a screenshot of a populated canvas; check reload and keyboard interaction.
-- [ ] Update `docs/STATUS.md` and add a `BUILD_LOG.md` entry.
-
-## Out of scope
-- T02b pipeline metrics, T03a curated kit tags, Planner promotion, live draft mode, new licensed-data extracts, automatic picks and predictive win-probability claims.
-
-## Technical Design
-
-### State before T04
-`DraftBoardShapeUtil` already renders actions by explicit step, but `draftStore.play`, `applyAction` and `matchBranch` use `actions.length` as progress. `draftStore.ts` persists boards, tags and league only. `bundles.ts` loads league aggregates but not team bundles; `build_bundles.py` writes team files as `teams/<teamId>.json`.
-
-### Contracts and behavior
-- Keep `Board.actions: DraftAction[]` as the single source, sorted by unique `step`; missing steps are gaps and an explicit `champion: null` is only a skipped ban. Add an optional persisted board mode, defaulting existing boards to sequential, plus optional team IDs for board-specific readouts.
-- Add pure engine operations to set/replace/remove a specific sketch step. Validate against `DRAFT_ORDER`, the other occupied slots and party-specific Fearless lockouts; preserve the existing warning for an ineffective locked-out ban. Sequential entry uses the first missing step and cannot resume while later slots exist. Sketch undo removes the highest occupied step, clearly labelled; removing a selected slot remains available.
-- For branch matching, derive the longest contiguous prefix for progress and trigger evaluation; later speculative actions must not advance or resolve a branch. Check occupied later slots when determining blocked responses. Preserve existing behavior for contiguous drafts.
-- Extend the persisted Zustand state with ID-keyed `Line`, `Comp` and `Piece` records and versioned migration/defaults. Team profiles remain read-only bundle data. Restore existing version-1 boards unchanged.
-- A line stores its `fromBoardId`, `toBoardId`, trigger and note in the shared store. Use supported tldraw v4 arrow bindings between board shapes and attach only the line ID to the canvas representation. Provide editing for existing `Trigger` variants. Synchronize endpoint changes and safely reconcile missing, copied, deleted and restored shapes without silently deleting shared data needed by undo.
-- Comp cards edit name, role-to-champion assignments, identity and win condition; piece cards edit name, kind, actions and note. Team profile cards select a bundle by team ID and show its roster and applicable evidence. Use the existing shape utility conventions and stop pointer propagation for interactive controls.
-- Add typed team bundle loading and convert non-null aggregate rates to `EvidenceRef` values at the presentation boundary. Show `value`, `n`, patch window and low-evidence state; label side and first/second-drafter context. Omit unsupported game-number splits and flat win rates. Missing, loading and zero-sample results are explicit unavailable states.
-
-### Files
-- Add `docs/tasks/T04-lab-cards.md` and focused Lab card/readout components under `apps/web/src/lab/`.
-- Modify `packages/model/src/index.ts`, relevant `packages/engine/src/` modules and tests, `apps/web/src/store/draftStore.ts`, `apps/web/src/lab/{LabCanvas,Palette}.tsx`, `apps/web/src/lab/shapes/DraftBoardShapeUtil.tsx`, `apps/web/src/data/bundles.ts` and Lab styles.
-- Update `docs/STATUS.md` and `BUILD_LOG.md` after implementation; do not generate or commit raw GRID data.
-
-### Architecture
-```mermaid
-graph LR
-  Canvas[Canvas] --> Store[Shared Zustand store]
-  Store --> Model[Shared model]
-  Store --> Engine[Draft engine]
-  Canvas --> Evidence[Aggregate bundle loader]
-  Evidence --> Bundles[League and team bundles]
-  Store --> Planner[Future Planner]
+/** Derived from ink: our record of which tokens a stroke touches. */
+export interface InkLink { id: string; tokenIds: string[] }   // not built yet: step 6
 ```
 
-### Prerequisites and risks
-The user verified the working tree and arranged the requested `t04-lab-cards` branch before edits; no Git commands were run. tldraw and Zustand persist separately, so reconciliation must be non-destructive and tested across reload and undo. Existing T03 board-orphan cleanup is a separate follow-up except where necessary to prevent broken T04 links.
+- `Line`: rename `fromBoardId`/`toBoardId` to `fromId`/`toId`. A line between two containers means "continues". Trigger and note stay as they are.
+- `Piece`: replace `actions` with `tokens` (labels only, no ids). Add kind `"comp"` with optional `identity` and `winCondition`. (The separate `Comp` type was removed in step 1.)
+- `Board` stays, for the tidy view (step 7).
+- Store version 4 (step 1 took version 3). The migration keeps boards and tag edits, renames line fields, and converts any saved pieces.
 
-## Testing and Status
+## How the canvas and the store fit together
+The store holds the truth, so the Planner can read an experiment without opening the canvas. The canvas only says what is where.
 
-### Validation
-- Write engine tests first: out-of-order steps, replacement, gaps versus skipped bans, duplicates, per-party lockouts, no-ban warnings, switching modes, and conservative trigger/branch behavior. Keep existing sequential and First Selection tests passing.
-- Exercise storage migration, card and line create/edit, binding/rebinding, deletion/undo, duplication and reload with synthetic fixtures. Verify both same-board and multiple-board independence.
-- Browser-check slot selection, accessible controls, role assignment, evidence updates, missing or zero-sample data and low-evidence styling; save a screenshot. Run `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check-data` separately.
+- **Token:** a custom shape `champion-token` with props `tokenId`, `rev`, `w`, `h`.
+- **Container:** tldraw's built-in `frame` shape with `meta.containerId` and `meta.rev`, the same pattern arrows already use with `meta.lineId`. Subclass `FrameShapeUtil` for our header and summary, and `FrameShapeTool` for the "Container" tool. Keeping the type `frame` matters: 4.5.12 hard-codes frame behaviour (selection, erasing, resizing) to that type.
+- **Membership:** a sync step, extended from today's `reconcileLineArrows`, writes `token.containerId` from the nearest container ancestor of its shape. It must look at every page, not just the current one.
+- **No nesting:** refuse frames, and groups that contain a frame, both on drop and when a new container is drawn around one. A container drawn over another takes only loose tokens and ink.
+- **Undo covers labels.** Labels live in our store, which tldraw's undo doesn't see. Each label edit saves a snapshot under the next `rev` and bumps `rev` on the shape inside one history mark. When undo or redo changes `rev`, sync restores that snapshot. Snapshots last for the session only. Containers work the same way.
+- **Copies:** a duplicated token, container or arrow arrives with the original's id. Sync gives the copy a new id and copies the data.
+- **Deletes:** sync marks the record as not placed, so undo can bring it back, and readings ignore it. Unplaced records are cleared on the next load, once both stores have loaded. Skip the clean-up if the canvas is empty but the store isn't.
 
-### Other status items
-- T02b and T03a remain separate unfinished tasks; T03a requires human review. They are not prerequisites for displaying existing aggregates and are not included in T04.
-- `docs/STATUS.md` lists documentation and pipeline setup as incomplete. The local tldraw documentation files and bundle index exist, but their freshness and the full pipeline setup have not been verified; do not mark the checklist complete on that basis.
-- The tldraw deployment license and demo-story choice remain open.
+Proved in a throwaway project on 4.5.12 (Dec 15): custom frame header, dropping tokens in, refusing nested containers on drop and on draw, `rev` surviving undo and redo, copies carrying ids, ink drawn inside a container belonging to it, arrows binding two containers, and delete plus undo restoring a container with its tokens.
+
+## Reading a container (`packages/engine/src/experiment.ts`)
+Pure TypeScript, test-first, no UI or canvas imports.
+
+**1. Resolve.** Follow "continues" arrows to the root and merge from the root down.
+- A child's token replaces an inherited token with the same champion or the same step. The reading lists what it replaced.
+- Fearless locks are inherited too, because a continuation is the same game. The child can add more.
+- A container continues from at most one other. Extra incoming arrows, loops and arrows to itself are ignored and reported.
+- A disabled container isn't read, and neither is anything that continues from it.
+
+**2. Work out pick order.** Use `ourDrafter` if it's set. Otherwise infer it from labelled steps: our pick at B2 means we draft first. Report a conflict if the labels disagree.
+
+**3. Report problems** (never block):
+- a champion used twice, or two champions in one step
+- a step that belongs to the other team, or a ban label on a pick step
+- a pick that is Fearless-locked for that team
+- more than 5 picks or 5 bans for a team
+- two of our picks with the same role
+- unlabelled tokens, listed as "not counted"
+
+**4. Versions.** Group "maybe" tokens by team and step, or by team and role when there's no step. One choice per group makes a version. Drop versions that use a champion twice or break a Fearless lock. Show the count, and list at most 50. A maybe with no step or role is listed but not multiplied.
+
+**5. Describe the comp.** Core kit tags across our picks with the champions behind each one, then tags nobody brings from a short fixed list: hard engage, frontline, waveclear, disengage. Opinion tags are marked.
+
+Roles come from the token's label first, then the champion's most-played role in the league bundle, marked "usually". The caller passes that lookup in, so the engine stays free of data.
+
+## Build: one session each
+
+### 1. Tags (this is T03a): done Dec 15, review pending
+As built: `docs/tasks/T03a-kit-tags.md`. `resolveTags` now returns `core` and `via` for each tag, so tokens can use it directly.
+
+- Source: `data/champion_tags.json` (173 champions, 29 tags). Convert it into `apps/web/src/data/kitTags.json`: display-name keys, plus `core`, `via`, `group`, `basis` and `definition`. Leave the "beats" and "pairs with" rules out of the app.
+- Move saved tag edits from the 11 placeholder ids to the new ones.
+- Test: every champion matches the bundles, every tag id exists.
+- Alex reviews the 193 core tags on the 60 most-picked champions first. The rest are marked unreviewed.
+
+### 2. Free canvas: done Dec 15
+As built, where it differs from the plan or the next steps need to know:
+- **Files:** `labSync.ts` (store and canvas in step, no tldraw in it), `labActions.ts` (what buttons and keys do), `labels.ts` (what a label change means), `LabelBar.tsx`, `shapes/ChampionTokenShapeUtil.tsx`, `shapes/ContainerShapeUtil.tsx`. `packages/engine/src/experiment.ts` has `slotLabel`, `nthStep`, `inferOurDrafter` and `countTokens`; step 3 builds on it.
+- **Keys:** `C` container tool, `D` pen, `A` arrow. With icons selected: `U` `T` `P` `B` `M` `1`-`5`, `L` to type a label, `Shift+C` to box them. With a container selected: `Enter` renames. `Shift+Enter` steps into a container or back out, then `Tab` moves along.
+- **Number keys** need to know who drafts first. They use the container's `ourDrafter`, then slots already labelled in it, then assume we do. Step 3 should add a control for `ourDrafter`.
+- **Arrows attach to containers, never to icons,** so an arrow dropped on an icon joins the container around it. An arrow with a loose end, or from a container to itself, isn't a line.
+- **Ink** belongs to the container it starts in and moves with it, but isn't cut off at the edge.
+- **Old boards are read-only.** Slot filling, sketch mode and "New board" are gone from the app; the engine functions behind them are still there and tested.
+- **Two browser tabs** stay in step: each reloads the store when the other saves.
+- **Known gaps:** a container that grows to fit more icons can cover one below it, and the label bar can cover a nearby header. `InkLink` waits for step 6.
+
+Original plan:
+- Drag champions from the palette to the canvas, or click to add one to the selected container or the middle of the view. Show the icon, or the name when offline.
+- A token shows team colour, pick (solid), maybe (dashed), ban (struck through), slot, role and free-text labels. Never rely on colour alone.
+- A small label bar appears above the selection and works on many tokens at once. Keys while only tokens are selected: `U` us, `T` them, `P` pick, `B` ban, `M` maybe, `1`-`5` slot. These override tldraw's own `T` and `B` only in that case.
+- Container tool: draw a box, or select tokens and choose "Make container". Rename, disable, and collapse to a one-line summary.
+- Yellow pen: tldraw's draw tool, yellow by default.
+- Remove "New board" from the toolbar. Boards already on a canvas still load.
+
+### 3. Readings
+- `experiment.ts` parts 1 to 3 and 5, with no versions yet.
+- Container header: name and a short status such as "3 bans, 4 picks, 2 to check".
+- Side panel: the full reading. Clicking a problem selects its tokens.
+- Fearless: an "Already picked" list on the container, for both teams or one. "Add picks from another container" copies them in once, using `fearlessLockouts` (Full by default).
+
+### 4. Branching and comparing
+- An arrow between containers becomes a "continues" line. Reuse the line editor, and show the trigger on the arrow ("if they ban Orianna"), drawn from the store and not copied into the shape.
+- The trigger champion is a picker, not free text; the engine matches names exactly.
+- Inherited tokens show as small, faded icons in the child's header, so it's clear what it starts from.
+- Versions (part 4), with "Split into containers" to turn a version into its own child.
+- Compare 2 to 4 containers side by side, with differences marked.
+
+### 5. Pieces
+- Save any selection or whole container as a piece: name, kind, note.
+- Drop a piece on the canvas or into a container. Its tokens arrive labelled, in a simple grid, as independent copies.
+- Kind "comp" adds identity and win condition.
+
+### 6. Evidence (after T02b)
+- Ink that touches two of our picks shows how often they were played together. Any other stroke is just a note. Store the result as an `InkLink`.
+- Add evidence to readings: presence, pick and ban rates, the chosen opponent's bans and first rotation, and game-number splits.
+- A team card showing roster, pools, bans and first rotation.
+- Every number is an `EvidenceRef` with n and patch window. Missing data says so and never shows as 0. Remove the flat win rate from the palette tooltip.
+
+### 7. Tidy view and close-out
+- "Open as draft board" shows a container on the existing board when its steps are known. "Turn into container" does the reverse.
+- A finished example canvas to load for the demo.
+- Final checks below.
+
+**If time runs short,** cut the tidy view, then the team card, then "Split into containers". Steps 2 to 4 are the Lab and aren't optional.
+
+## What the Planner will need
+Not built here, but step 3 and 4 code must allow it. The Planner reads Lab experiments the way a chess player reads an opening book, as a guide through the draft:
+
+| Chess | DraftGraph |
+| --- | --- |
+| Position | A resolved container |
+| Variation | A "continues" arrow and its trigger |
+| Main line and sidelines | Chosen by the coach in the Planner |
+| Annotation | Container and line notes |
+| Transposition | Two containers that resolve to the same draft |
+
+So the Lab must provide:
+- readings that come from the store alone, with no canvas needed
+- ids that don't change, and one parent per container
+- structured triggers, so a line becomes a `Branch` and the child's own tokens become its `response`
+- a key for a resolved draft that ignores token order and position, so matching drafts can be spotted
+
+The series itself (game order, sides, Fearless carried from game to game) lives only in the Planner.
+
+## What we keep from `b914245`
+- **Keep:** the persisted store and migrations, tag manager, palette filters, line editor, arrow reconciliation, `fearlessLockouts`, branch matching.
+- **Keep for the tidy view:** `DraftBoardShapeUtil` (now read-only) and `setSketchAction` in the engine.
+- **Removed in step 1:** the `Comp` type and its store actions, and the 11 placeholder tags. Junie's plan for the old spec moved to `docs/archive/`.
+- **Removed in step 2:** the "New board" form, slot filling and sketch mode in the app.
+
+## Done when
+- [ ] Engine tests cover resolve and override rules, loops, extra parents, disabled containers, pick-order inference, every problem in part 3, versions and the 50 limit, and inherited locks.
+- [ ] Sync tests cover drop in and out, copies, delete and undo, label undo and redo, groups, refused nesting, several pages, reload and clean-up.
+- [ ] Moving tokens around inside a container never changes its reading.
+- [ ] Version 2 and 3 saves open with their boards, lines and tag edits intact.
+- [ ] `pnpm typecheck && pnpm test && pnpm build` pass. Alex runs `pnpm check-data`.
+- [ ] Checked by hand with a screenshot: a canvas with 60 or more tokens, 6 containers, branching and ink, still smooth to pan and readable when containers are collapsed.
+- [ ] Labelling works by keyboard alone.
+- [ ] `BUILD_LOG.md` and `docs/STATUS.md` updated after every step.
+
+## Out of scope
+- Anything in the Planner, including series-wide Fearless and playbooks (T05, T06), and live mode (T07).
+- Containers inside containers, meaning based on position, reading handwriting or shapes in ink.
+- Win predictions, suggested picks, chat or LLM features.
+- Upgrading tldraw.

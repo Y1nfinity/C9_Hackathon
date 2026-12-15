@@ -1,16 +1,20 @@
-import type { Board, Comp, Line, Piece, TagEdits } from "@c9/model";
+import type { Board, Container, Line, Piece, TagEdits, Token } from "@c9/model";
 import { EMPTY_TAG_EDITS } from "@c9/engine";
 
 export interface PersistedDraftState {
+  /** Drafts laid out by slot. Read-only in the Lab. */
   boards: Record<string, Board>;
   tagEdits: TagEdits;
   league: string | null;
+  tokens: Record<string, Token>;
+  containers: Record<string, Container>;
   lines: Record<string, Line>;
-  comps: Record<string, Comp>;
   pieces: Record<string, Piece>;
+  /** Show core kit tags under the icons on the canvas. */
+  showIconTags: boolean;
 }
 
-export const DRAFT_STORE_VERSION = 2;
+export const DRAFT_STORE_VERSION = 4;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -25,10 +29,48 @@ export function selectPersistedDraftState(state: PersistedDraftState): Persisted
     boards: state.boards,
     tagEdits: state.tagEdits,
     league: state.league,
+    tokens: state.tokens,
+    containers: state.containers,
     lines: state.lines,
-    comps: state.comps,
     pieces: state.pieces,
+    showIconTags: state.showIconTags,
   };
+}
+
+// Version 3 replaced the 11 placeholder kit tags. These five changed id; the rest kept theirs.
+const RENAMED_TAGS: Record<string, string> = {
+  engage: "hard_engage",
+  enchanter: "enabler",
+  splitpush: "split_push",
+  early: "early_game",
+  // "Global" is now two tags, so we can't tell which one was meant. Keep it as the coach's own tag.
+  global: "custom-global",
+};
+
+/** Carry the coach's tag edits over to the new ids. */
+function renamePlaceholderTags(edits: TagEdits): TagEdits {
+  const rename = (id: string) => RENAMED_TAGS[id] ?? id;
+  const renameLists = (lists: TagEdits["added"]) =>
+    Object.fromEntries(Object.entries(lists).map(([champion, ids]) => [champion, [...new Set(ids.map(rename))]]));
+
+  const defs = Object.fromEntries(Object.entries(edits.defs).map(([id, def]) => [rename(id), def]));
+  const added = renameLists(edits.added);
+  if (Object.values(added).some((ids) => ids.includes("custom-global"))) {
+    defs["custom-global"] = { label: "Global", ...defs["custom-global"] };
+  } else {
+    delete defs["custom-global"];
+  }
+  return { defs, added, removed: renameLists(edits.removed) };
+}
+
+/** Version 4 renamed a line's fromBoardId and toBoardId, since lines now join containers too. */
+function renameLineEnds(lines: Record<string, unknown>): Record<string, Line> {
+  return Object.fromEntries(
+    Object.entries(lines).map(([id, value]) => {
+      const { fromBoardId, toBoardId, ...rest } = asRecord(value);
+      return [id, { ...rest, fromId: fromBoardId, toId: toBoardId } as unknown as Line];
+    }),
+  );
 }
 
 export function migratePersistedDraftState(value: unknown, version: number): PersistedDraftState {
@@ -47,12 +89,14 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
       : EMPTY_TAG_EDITS;
 
   return {
-    ...state,
     boards: asRecord(state.boards) as Record<string, Board>,
-    tagEdits,
+    tagEdits: version < 3 ? renamePlaceholderTags(tagEdits) : tagEdits,
     league: typeof state.league === "string" ? state.league : null,
-    lines: asRecord(state.lines) as Record<string, Line>,
-    comps: asRecord(state.comps) as Record<string, Comp>,
-    pieces: asRecord(state.pieces) as Record<string, Piece>,
+    tokens: asRecord(state.tokens) as Record<string, Token>,
+    containers: asRecord(state.containers) as Record<string, Container>,
+    lines: version < 4 ? renameLineEnds(asRecord(state.lines)) : (asRecord(state.lines) as Record<string, Line>),
+    // Pieces changed shape in version 4. No earlier version could create one, so there's nothing to convert.
+    pieces: version < 4 ? {} : (asRecord(state.pieces) as Record<string, Piece>),
+    showIconTags: state.showIconTags !== false,
   };
 }

@@ -2,12 +2,15 @@ import type { Party, Trigger } from "@c9/model";
 import { useDraftStore } from "../store/draftStore";
 
 export function LineEditor() {
-  const lines = useDraftStore((s) => s.lines);
+  const allLines = useDraftStore((s) => s.lines);
   const boards = useDraftStore((s) => s.boards);
+  const containers = useDraftStore((s) => s.containers);
   const selectedLineId = useDraftStore((s) => s.selectedLineId);
   const selectLine = useDraftStore((s) => s.selectLine);
   const updateLine = useDraftStore((s) => s.updateLine);
-  const line = selectedLineId ? lines[selectedLineId] : undefined;
+  const lines = Object.values(allLines).filter((l) => !l.removed);
+  const line = lines.find((l) => l.id === selectedLineId);
+  const nameOf = (id: string) => containers[id]?.name ?? boards[id]?.name ?? "Untitled";
   const trigger = line?.trigger;
 
   const setTriggerKind = (kind: Trigger["kind"]) => {
@@ -42,17 +45,17 @@ export function LineEditor() {
 
   return (
     <div className="line-editor">
-      <p className="line-hint">Draw an arrow between two draft boards with the canvas arrow tool. Complete arrows become shared Lines.</p>
-      {Object.keys(lines).length === 0 ? (
-        <p className="line-empty">No connected board lines yet.</p>
+      <p className="line-hint">Draw an arrow from one container to another: the second continues from the first. Then say when it happens.</p>
+      {lines.length === 0 ? (
+        <p className="line-empty">No containers are connected yet.</p>
       ) : (
         <label className="field">
           <span>Line</span>
-          <select value={selectedLineId ?? ""} onChange={(event) => selectLine(event.target.value || null)}>
+          <select value={line?.id ?? ""} onChange={(event) => selectLine(event.target.value || null)}>
             <option value="">Choose a line</option>
-            {Object.values(lines).map((item) => (
+            {lines.map((item) => (
               <option key={item.id} value={item.id}>
-                {boards[item.fromBoardId]?.name ?? item.fromBoardId} → {boards[item.toBoardId]?.name ?? item.toBoardId}
+                {nameOf(item.fromId)} → {nameOf(item.toId)}
               </option>
             ))}
           </select>
@@ -61,7 +64,7 @@ export function LineEditor() {
       {line && trigger && (
         <>
           <p className="line-endpoints">
-            {boards[line.fromBoardId]?.name ?? line.fromBoardId} → {boards[line.toBoardId]?.name ?? line.toBoardId}
+            {nameOf(line.fromId)} → {nameOf(line.toId)}
           </p>
           <label className="field">
             <span>When</span>

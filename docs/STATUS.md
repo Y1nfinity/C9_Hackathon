@@ -12,6 +12,8 @@ Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 | Data scope | All leagues in the GRID set (LCK, LEC, LTA, LCS; 2025-2026) | Dec 14 |
 | What ships | Aggregate stats only; per-game rows stay local (GRID license) | Dec 14 |
 | Default stat window | Last 3 patches the team played; user can narrow or widen | Dec 14 |
+| Lab model | Freeform: labelled champion tokens, and containers that each read as one draft experiment. Position means nothing; no nesting; Fearless locks sit on the container | Dec 15 |
+| Planner model | Reads Lab experiments like a chess opening book (positions, variations, main line) and holds series-wide Fearless | Dec 15 |
 | Out of scope v1 | Multiplayer, accounts, server DB, scrim log, in-app chat/LLM, post-series review (cut unless ahead) | Dec 14 |
 
 ## Done
@@ -20,7 +22,8 @@ Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 - Repo scaffold: web app (tldraw Lab + Planner placeholder), `packages/model`, `packages/engine`, `pipeline/`, agent skills, data-safety hook
 - Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts`, `evaluateTrigger`, `matchBranch`, `undoLast`, `clearBoard`, tag merging/editing (74 tests). `Board.lockedOut` is `Lockouts { us, them }`; `Trigger.by` is `Party` (`us`/`them`)
 - Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex); 30 tests
-- Lab (T03): New board, draft-board shape, champion palette with stats and tags, tag manager (rename/hide/create/assign), all saved in the browser
+- Lab: freeform canvas (T04 step 2). Champion icons with labels, containers, yellow pen, arrows between containers, label bar and keys, undo that covers labels. Palette with stats and tags, and a tag manager (T03). All saved in the browser
+- Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
 ## Not done yet (setup)
@@ -37,10 +40,10 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | --- | --- | --- | --- |
 | T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
 | T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | done, PR `t02-team-bundles` |
-| T02b | Pipeline: ban-trade pairs, pair rates, game-number splits | PyCharm | todo (after T03) |
-| T03a | Curated kit tags (dash, global, engage, poke...) for ~130 champions, human-reviewed | WebStorm | todo |
+| T02b | Pipeline: game-number splits first (G1, G2, G3+; pick and ban rates), then league-level ban pairs and champion pairs with n >= 5. Too thin per team: 4 of 44 teams have any pair at n >= 5 | PyCharm | todo (before T04 step 6) |
+| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15 (T04 step 1); **human review to do**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
-| T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | in progress: store, sketch mode and lines work (fixes listed in the spec); cards and readouts not started |
+| T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | steps 1-2 done; step 3 (readings and Fearless "already picked") is next. Earlier board work is in `b914245` |
 | T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
 | T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
 | T07 | Live draft mode | WebStorm | todo |
@@ -59,10 +62,11 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - Windows: team = last 3 patches it played (>= 10 games, median 18); league = last 3 patches (>= 60 games).
 - LCS 16.11-16.17: blue side won 52 of 74 games.
 - Trim names (`"Loki "`).
+- tldraw is 4.5.12, but `pnpm fetch-docs` downloads docs for the latest release (5.7): check APIs against `node_modules`.
 
 ## Open questions
 
-- Nothing in the app sets Fearless lockouts yet (every new board starts with none), so the locked-champion display can't be reached. Set them in the Lab, or wait for the T05 series plan?
+- tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
 
