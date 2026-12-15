@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-14. Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
+Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
 
 ## Decisions
 
@@ -18,15 +18,15 @@ Last updated: 2026-12-14. Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
 
 - Design doc: https://claude.ai/artifact/3dMnZQ3S6uwN9sqLignrnw (summary in `docs/design.md`)
 - Repo scaffold: web app (tldraw Lab + Planner placeholder), `packages/model`, `packages/engine`, `pipeline/`, agent skills, data-safety hook
-- Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts` (31 tests). `Board.lockedOut` is now `Lockouts { us, them }`
-- Pipeline: `draft.py` extracts drafts with real steps (handles skipped bans and out-of-order feeds); `export_drafts` writes local `data/derived/draft_actions.parquet` (9 tests)
-- DataGrip project `DataGripProjects/DraftGraph data`: views over GRID data + `drafts` view, 7 starter queries
+- Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts`, `evaluateTrigger`, `matchBranch`, `undoLast`, `clearBoard`, tag merging/editing (74 tests). `Board.lockedOut` is `Lockouts { us, them }`; `Trigger.by` is `Party` (`us`/`them`)
+- Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex); 30 tests
+- Lab (T03): New board, draft-board shape, champion palette with stats and tags, tag manager (rename/hide/create/assign), all saved in the browser
+- DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
 ## Not done yet (setup)
 
-- [ ] **Commit and push.** Only the initial commit is on GitHub; everything above is uncommitted
 - [ ] `pnpm fetch-docs` (tldraw docs for agents)
-- [ ] Re-run `uv run python -m pipeline.export_drafts`, then re-run the `drafts` view in `01_setup_views.sql` (adds `step`, `drafter`, `alignment`)
+- [ ] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
 
 ## Task queue
 
@@ -34,9 +34,11 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 
 | # | Task | Where | Status |
 | --- | --- | --- | --- |
-| T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | todo |
-| T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | todo |
-| T03 | Lab: shared store + DraftBoard shape + champion palette | WebStorm | todo |
+| T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
+| T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | done, PR `t02-team-bundles` |
+| T02b | Pipeline: ban-trade pairs, pair rates, game-number splits | PyCharm | todo (after T03) |
+| T03a | Curated kit tags (dash, global, engage, poke...) for ~130 champions, human-reviewed | WebStorm | todo |
+| T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
 | T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | todo |
 | T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
 | T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
@@ -52,12 +54,13 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - 1,697 valid finished games. 2026 data is LEC and LCS only. Latest patch 16.17 has only 45 games.
 - GRID drops skipped bans: use `step`, never `sequenceNumber`.
 - First Selection is in the 2026 LEC/LCS data: the first drafter was on red side in 240 of 444 games.
-- `meta/rosters.csv` row order is not role order; roles must be inferred.
+- No role field anywhere: roles are inferred per game (`roles.py`); 95-100% consistent with each player's main role.
+- Windows: team = last 3 patches it played (>= 10 games, median 18); league = last 3 patches (>= 60 games).
+- LCS 16.11-16.17: blue side won 52 of 74 games.
 - Trim names (`"Loki "`).
 
 ## Open questions
 
-- Feed player order = role order? Check across files before relying on it (T02).
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
 

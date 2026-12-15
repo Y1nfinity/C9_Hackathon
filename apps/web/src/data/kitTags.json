@@ -1,0 +1,17 @@
+{
+  "about": "Curated kit tags (what a champion's abilities do). Hand-reviewed; see docs/tasks/T03a. Champion keys are display names.",
+  "tags": [
+    { "id": "dash", "label": "Dash" },
+    { "id": "global", "label": "Global" },
+    { "id": "engage", "label": "Engage" },
+    { "id": "disengage", "label": "Disengage" },
+    { "id": "poke", "label": "Poke" },
+    { "id": "frontline", "label": "Frontline" },
+    { "id": "enchanter", "label": "Enchanter" },
+    { "id": "waveclear", "label": "Waveclear" },
+    { "id": "splitpush", "label": "Split push" },
+    { "id": "scaling", "label": "Scaling" },
+    { "id": "early", "label": "Early" }
+  ],
+  "champions": {}
+}

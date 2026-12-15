@@ -2,6 +2,33 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-14: T03 Lab draft board, palette and tag manager
+
+- **Agent:** Claude (claude.ai over the desktop bridge), for branch `t03-lab-board`
+- **Asked for:** plan and implement T03: shared store, draft-board shape, champion palette; plus coach-editable tags
+- **Did:** engine `undoLast`, `clearBoard`, tag merge/edit functions; model tag types; Zustand store persisted to IndexedDB; Data Dragon champion loader with offline fallback; tldraw `DraftBoardShapeUtil`; palette with league stats, filters and tags; tag manager
+- **Checks:** 74 engine tests; typecheck and build clean; Playwright: two boards filled (incl. a skipped ban), tags edited, page reloaded with everything kept
+- **Needed fixing by hand:** nothing; the first screenshot showed the palette pushed off-screen by a long league name and empty space under the picks, both fixed before delivery
+- **Note:** tags are referenced by id and the coach's edits are stored apart from the shipped tags, so renaming is one field and a stats rebuild never wipes customisations
+
+### 2026-12-14: T02 roles, shared SQL and stats bundles
+
+- **Agent:** Claude (claude.ai over the desktop bridge), for branch `t02-team-bundles`
+- **Asked for:** plan and implement T02: aggregate stats bundles for leagues and teams, with role inference
+- **Did:** `roles.py` + `players.py` (role inference), `game_players.parquet` export, shared `pipeline/sql/views.sql` + `stats/*.sql` + `explore.sql`, `db.py`, `build_bundles.py`, champion tags (contested, blind, late, flex); ruff added to the dev tools
+- **Checks:** 30 pipeline tests (hand-counted synthetic league); full build on real data in 20 s; three numbers spot-checked against direct queries; ruff clean
+- **Needed fixing by hand:** nothing; the agent's first role method (fixed map coordinates) swapped top and bot in some games and was replaced by anchoring bot lane on the support; a test caught junglers with fewer minion kills than supports
+- **Note:** tag thresholds were set from the real distributions, not guessed; a flex check on sampled games showed one false flex (Ashe top) from top/bot inference noise, so a top+bot split now needs a 25% share. The data has no role field at all (empty `roles`, shuffled player order), so roles come from what players did: monster kills, support items and where they stood in minutes 1-5
+
+### 2026-12-14: T01 matchBranch (test-first)
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t01-match-branch`
+- **Asked for:** plan and implement T01: which playbook branches are live, pending or broken as a draft unfolds
+- **Did:** `packages/engine/src/branch.ts` (`evaluateTrigger`, `matchBranch`) and 27 tests; `Trigger.by` changed from first/second drafter to us/them in `packages/model`
+- **Checks:** tests run red first (module missing), then 58/58 engine tests green; typecheck clean for model, engine, web; web build passes
+- **Needed fixing by hand:** nothing; 3 tests first failed on bad test data (Azir banned in setup, then picked), which the engine rightly rejected
+- **Note:** triggers say "us/them" because under First Selection our pick order can change between games of a series, and a playbook written for game 2 shouldn't break when we end up drafting second
+
 ### 2026-12-14: Draft step alignment, data findings, status and task system
 
 - **Agent:** Claude (claude.ai, working on the repo and DataGrip project over the desktop bridge)

@@ -5,11 +5,13 @@
 export type Side = "blue" | "red";
 /** Under 2026 First Selection, pick order is chosen separately from map side. */
 export type Drafter = "first" | "second";
+/** Our team or the opponent. Used where pick order may change between games. */
+export type Party = "us" | "them";
 export type ActionType = "ban" | "pick";
 export type Role = "top" | "jungle" | "mid" | "bot" | "support";
 export type FearlessMode = "full" | "soft" | "off";
 export type SeriesFormat = "bo1" | "bo3" | "bo5";
-/** Riot Data Dragon champion id, e.g. "KSante". */
+/** Champion display name as GRID and Data Dragon write it, e.g. "K'Sante". The app maps it to a Data Dragon id for icons. */
 export type ChampionId = string;
 export type BanIntent = "protect" | "target" | "pinch" | "match";
 export type CompIdentity = "engage" | "poke" | "scaling" | "split" | "pick" | "other";
@@ -85,11 +87,15 @@ export interface Comp {
   winCondition: string;
 }
 
-/** The condition that selects a branch during a live draft. */
+/**
+ * The condition that selects a branch during a live draft.
+ * `by` names a team as us/them (not first/second) so a playbook survives a change of pick
+ * order; omitted means either team.
+ */
 export type Trigger =
   | { kind: "always" }
-  | { kind: "banned"; champion: ChampionId; by?: Drafter }
-  | { kind: "picked"; champion: ChampionId; by?: Drafter }
+  | { kind: "banned"; champion: ChampionId; by?: Party }
+  | { kind: "picked"; champion: ChampionId; by?: Party }
   | { kind: "open-at"; champion: ChampionId; step: number };
 
 export interface Branch {
@@ -139,4 +145,28 @@ export interface TeamProfile {
   name: string;
   roster: RosterEntry[];
   patchWindow: string;
+}
+
+/** Where a tag comes from. Data tags are recomputed by the pipeline; kit tags ship curated. */
+export type TagSource = "data" | "kit" | "custom";
+
+/** A tag's identity is its id; the label is what the coach sees and can rename. */
+export interface TagDef {
+  id: string;
+  label: string;
+  source: TagSource;
+  color?: string;
+  hidden?: boolean;
+}
+
+/**
+ * The coach's changes on top of the shipped tags. Kept separate from the defaults so that
+ * rebuilding stats never wipes them out, and "reset" is just clearing this object.
+ */
+export interface TagEdits {
+  /** Overrides for built-in tags (rename, colour, hide) and full definitions for custom tags. */
+  defs: Record<string, Partial<TagDef>>;
+  /** Tag ids added to / removed from a champion, by champion name. */
+  added: Record<ChampionId, string[]>;
+  removed: Record<ChampionId, string[]>;
 }
