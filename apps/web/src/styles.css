@@ -1,0 +1,67 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.app-title {
+  font-weight: 600;
+}
+
+.app-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.app-nav button[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.lab-canvas {
+  position: relative;
+  height: 100%;
+}
+
+.planner {
+  padding: 24px;
+}
+
+.draft-order {
+  display: grid;
+  grid-template-columns: repeat(10, auto);
+  gap: 4px 12px;
+  padding-left: 24px;
+}
+
+.draft-order [data-type="ban"] {
+  opacity: 0.6;
+}

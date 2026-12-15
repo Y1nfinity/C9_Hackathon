@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks any commit that would include licensed GRID data.
+node scripts/check-no-data.mjs

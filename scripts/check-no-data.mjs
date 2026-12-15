@@ -1,0 +1,28 @@
+// Fails if any licensed GRID data (or a file derived from it) is tracked or staged.
+// Runs as a pre-commit hook and via `pnpm check-data`.
+import { execSync } from "node:child_process";
+
+const DATA_PATTERN =
+  /\.(zst|jsonl|parquet|sqlite|duckdb)$|stl-hackathon-2026-grid-starter|^data\/(raw|derived)\//i;
+
+function list(cmd) {
+  try {
+    return execSync(cmd, { encoding: "utf8" }).split(/\r?\n/).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+const files = new Set([
+  ...list("git ls-files"),
+  ...list("git diff --cached --name-only --diff-filter=ACMR"),
+]);
+const bad = [...files].filter((f) => DATA_PATTERN.test(f));
+
+if (bad.length > 0) {
+  console.error("Licensed hackathon data must never be committed. Found:");
+  for (const f of bad) console.error(`  ${f}`);
+  console.error("Unstage these files (git restore --staged <file>) and keep them outside the repo.");
+  process.exit(1);
+}
+console.log("check-data: no licensed data files tracked or staged.");
