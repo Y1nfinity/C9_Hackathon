@@ -1,0 +1,2671 @@
+{
+ "teamId": "47558",
+ "name": "Gen.G Esports",
+ "league": "LCK",
+ "window": {
+  "label": "15.15-15.17",
+  "patches": [
+   "15.17",
+   "15.16",
+   "15.15"
+  ],
+  "games": 34
+ },
+ "record": {
+  "value": 0.7353,
+  "k": 25,
+  "n": 34,
+  "lowEvidence": false,
+  "shrunk": 0.6818
+ },
+ "bySideAndPickOrder": [
+  {
+   "side": "blue",
+   "pickOrder": "first",
+   "winRate": {
+    "value": 0.6923,
+    "k": 9,
+    "n": 13,
+    "lowEvidence": false,
+    "shrunk": 0.6087
+   }
+  },
+  {
+   "side": "red",
+   "pickOrder": "second",
+   "winRate": {
+    "value": 0.7619,
+    "k": 16,
+    "n": 21,
+    "lowEvidence": false,
+    "shrunk": 0.6774
+   }
+  }
+ ],
+ "roster": [
+  {
+   "playerId": "21335",
+   "name": "Kiin",
+   "role": "top",
+   "games": 34,
+   "pool": [
+    {
+     "champion": "Gwen",
+     "winRate": {
+      "value": 0.7778,
+      "k": 7,
+      "n": 9,
+      "lowEvidence": false,
+      "shrunk": 0.6316
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Sion",
+     "winRate": {
+      "value": 0.6,
+      "k": 3,
+      "n": 5,
+      "lowEvidence": false,
+      "shrunk": 0.5333
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Yorick",
+     "winRate": {
+      "value": 0.75,
+      "k": 3,
+      "n": 4,
+      "lowEvidence": true,
+      "shrunk": 0.5714
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "K'Sante",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Rumble",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Aurora",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Camille",
+     "winRate": {
+      "value": 1.0,
+      "k": 2,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5833
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ornn",
+     "winRate": {
+      "value": 1.0,
+      "k": 2,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5833
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Aatrox",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ambessa",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.15"
+    },
+    {
+     "champion": "Poppy",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Renekton",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.16"
+    }
+   ]
+  },
+  {
+   "playerId": "21233",
+   "name": "Canyon",
+   "role": "jungle",
+   "games": 34,
+   "pool": [
+    {
+     "champion": "Vi",
+     "winRate": {
+      "value": 0.8571,
+      "k": 6,
+      "n": 7,
+      "lowEvidence": false,
+      "shrunk": 0.6471
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Pantheon",
+     "winRate": {
+      "value": 0.6667,
+      "k": 4,
+      "n": 6,
+      "lowEvidence": false,
+      "shrunk": 0.5625
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Xin Zhao",
+     "winRate": {
+      "value": 0.8333,
+      "k": 5,
+      "n": 6,
+      "lowEvidence": false,
+      "shrunk": 0.625
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Wukong",
+     "winRate": {
+      "value": 0.8,
+      "k": 4,
+      "n": 5,
+      "lowEvidence": false,
+      "shrunk": 0.6
+     },
+     "lastPatch": "15.16"
+    },
+    {
+     "champion": "Skarner",
+     "winRate": {
+      "value": 1.0,
+      "k": 3,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.6154
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Lee Sin",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.4167
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Qiyana",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.4167
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Jarvan IV",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Maokai",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Nocturne",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    }
+   ]
+  },
+  {
+   "playerId": "22958",
+   "name": "Chovy",
+   "role": "mid",
+   "games": 34,
+   "pool": [
+    {
+     "champion": "Galio",
+     "winRate": {
+      "value": 0.8571,
+      "k": 6,
+      "n": 7,
+      "lowEvidence": false,
+      "shrunk": 0.6471
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Annie",
+     "winRate": {
+      "value": 0.5,
+      "k": 2,
+      "n": 4,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Taliyah",
+     "winRate": {
+      "value": 1.0,
+      "k": 4,
+      "n": 4,
+      "lowEvidence": true,
+      "shrunk": 0.6429
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Orianna",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ryze",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Aurora",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.16"
+    },
+    {
+     "champion": "Azir",
+     "winRate": {
+      "value": 1.0,
+      "k": 2,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5833
+     },
+     "lastPatch": "15.16"
+    },
+    {
+     "champion": "Cassiopeia",
+     "winRate": {
+      "value": 1.0,
+      "k": 2,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5833
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ahri",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Corki",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.15"
+    },
+    {
+     "champion": "Twisted Fate",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Vex",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Viktor",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Yone",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ziggs",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.15"
+    }
+   ]
+  },
+  {
+   "playerId": "22090",
+   "name": "Ruler",
+   "role": "bot",
+   "games": 34,
+   "pool": [
+    {
+     "champion": "Corki",
+     "winRate": {
+      "value": 0.8571,
+      "k": 6,
+      "n": 7,
+      "lowEvidence": false,
+      "shrunk": 0.6471
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Jhin",
+     "winRate": {
+      "value": 0.75,
+      "k": 3,
+      "n": 4,
+      "lowEvidence": true,
+      "shrunk": 0.5714
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ezreal",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Kai'Sa",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Lucian",
+     "winRate": {
+      "value": 1.0,
+      "k": 3,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.6154
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Sivir",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Kalista",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Xayah",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Yunara",
+     "winRate": {
+      "value": 1.0,
+      "k": 2,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5833
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Ziggs",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Caitlyn",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.16"
+    },
+    {
+     "champion": "Smolder",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Zeri",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.16"
+    }
+   ]
+  },
+  {
+   "playerId": "22132",
+   "name": "Duro",
+   "role": "support",
+   "games": 34,
+   "pool": [
+    {
+     "champion": "Rakan",
+     "winRate": {
+      "value": 1.0,
+      "k": 8,
+      "n": 8,
+      "lowEvidence": false,
+      "shrunk": 0.7222
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Neeko",
+     "winRate": {
+      "value": 0.6667,
+      "k": 4,
+      "n": 6,
+      "lowEvidence": false,
+      "shrunk": 0.5625
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Rell",
+     "winRate": {
+      "value": 0.6,
+      "k": 3,
+      "n": 5,
+      "lowEvidence": false,
+      "shrunk": 0.5333
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Blitzcrank",
+     "winRate": {
+      "value": 0.6667,
+      "k": 2,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.5385
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Braum",
+     "winRate": {
+      "value": 1.0,
+      "k": 3,
+      "n": 3,
+      "lowEvidence": true,
+      "shrunk": 0.6154
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Alistar",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Bard",
+     "winRate": {
+      "value": 0.5,
+      "k": 1,
+      "n": 2,
+      "lowEvidence": true,
+      "shrunk": 0.5
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Leona",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    },
+    {
+     "champion": "Nautilus",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.15"
+    },
+    {
+     "champion": "Poppy",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.15"
+    },
+    {
+     "champion": "Pyke",
+     "winRate": {
+      "value": 1.0,
+      "k": 1,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.5455
+     },
+     "lastPatch": "15.16"
+    },
+    {
+     "champion": "Renata Glasc",
+     "winRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 1,
+      "lowEvidence": true,
+      "shrunk": 0.4545
+     },
+     "lastPatch": "15.17"
+    }
+   ]
+  }
+ ],
+ "bans": {
+  "by": {
+   "blue": [
+    {
+     "champion": "Neeko",
+     "rate": {
+      "value": 0.5385,
+      "k": 7,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Taliyah",
+     "rate": {
+      "value": 0.3846,
+      "k": 5,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Bard",
+     "rate": {
+      "value": 0.3077,
+      "k": 4,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Corki",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Poppy",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rakan",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Sivir",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Trundle",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jarvan IV",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Maokai",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Nautilus",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Xayah",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Xin Zhao",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yone",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Alistar",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ambessa",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Annie",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aurora",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Camille",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jax",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jhin",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Kai'Sa",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Karma",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lucian",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lulu",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Mel",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ornn",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Pantheon",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Renekton",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rumble",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ryze",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Syndra",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Tristana",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Varus",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Vi",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yunara",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    }
+   ],
+   "red": [
+    {
+     "champion": "Azir",
+     "rate": {
+      "value": 0.8095,
+      "k": 17,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Wukong",
+     "rate": {
+      "value": 0.4762,
+      "k": 10,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Pantheon",
+     "rate": {
+      "value": 0.2857,
+      "k": 6,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Bard",
+     "rate": {
+      "value": 0.2381,
+      "k": 5,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lulu",
+     "rate": {
+      "value": 0.2381,
+      "k": 5,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lucian",
+     "rate": {
+      "value": 0.1905,
+      "k": 4,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Alistar",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Kai'Sa",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Maokai",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Renekton",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rumble",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ryze",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yunara",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jarvan IV",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jhin",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Nautilus",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ornn",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Poppy",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Renata Glasc",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Taliyah",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Varus",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Xayah",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yone",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ambessa",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aurora",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Caitlyn",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Gwen",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ivern",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Miss Fortune",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Neeko",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Orianna",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Sion",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Sivir",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Smolder",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Trundle",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Twisted Fate",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Vi",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Viktor",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Xin Zhao",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Zoe",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    }
+   ]
+  },
+  "against": {
+   "blue": [
+    {
+     "champion": "Azir",
+     "rate": {
+      "value": 0.8462,
+      "k": 11,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Pantheon",
+     "rate": {
+      "value": 0.3846,
+      "k": 5,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Varus",
+     "rate": {
+      "value": 0.3077,
+      "k": 4,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Wukong",
+     "rate": {
+      "value": 0.3077,
+      "k": 4,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yunara",
+     "rate": {
+      "value": 0.3077,
+      "k": 4,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Alistar",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rakan",
+     "rate": {
+      "value": 0.2308,
+      "k": 3,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Annie",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aurora",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jhin",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Kai'Sa",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ornn",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rumble",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Taliyah",
+     "rate": {
+      "value": 0.1538,
+      "k": 2,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aatrox",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ahri",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Corki",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ezreal",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Galio",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "K'Sante",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Kalista",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lucian",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lulu",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Neeko",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Poppy",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Pyke",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Qiyana",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Sivir",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Smolder",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Vi",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Zeri",
+     "rate": {
+      "value": 0.0769,
+      "k": 1,
+      "n": 13,
+      "lowEvidence": false
+     }
+    }
+   ],
+   "red": [
+    {
+     "champion": "Pantheon",
+     "rate": {
+      "value": 0.4286,
+      "k": 9,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Kai'Sa",
+     "rate": {
+      "value": 0.3333,
+      "k": 7,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Sivir",
+     "rate": {
+      "value": 0.3333,
+      "k": 7,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aurora",
+     "rate": {
+      "value": 0.2857,
+      "k": 6,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Neeko",
+     "rate": {
+      "value": 0.2857,
+      "k": 6,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Gwen",
+     "rate": {
+      "value": 0.2381,
+      "k": 5,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Varus",
+     "rate": {
+      "value": 0.2381,
+      "k": 5,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Alistar",
+     "rate": {
+      "value": 0.1905,
+      "k": 4,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Galio",
+     "rate": {
+      "value": 0.1905,
+      "k": 4,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Taliyah",
+     "rate": {
+      "value": 0.1905,
+      "k": 4,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ambessa",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Bard",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Xayah",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yunara",
+     "rate": {
+      "value": 0.1429,
+      "k": 3,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Annie",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ornn",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Poppy",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Renekton",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rumble",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Trundle",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Vi",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yorick",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Ziggs",
+     "rate": {
+      "value": 0.0952,
+      "k": 2,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Aatrox",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Gragas",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jax",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Jayce",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lissandra",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Lucian",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Maokai",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Nidalee",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Orianna",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rakan",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Rell",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Skarner",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Smolder",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Twisted Fate",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Viktor",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Wukong",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Yone",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    },
+    {
+     "champion": "Zeri",
+     "rate": {
+      "value": 0.0476,
+      "k": 1,
+      "n": 21,
+      "lowEvidence": false
+     }
+    }
+   ]
+  }
+ },
+ "firstRotationPicks": {
+  "first": [
+   {
+    "champion": "Pantheon",
+    "rate": {
+     "value": 0.3846,
+     "k": 5,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 3
+   },
+   {
+    "champion": "Gwen",
+    "rate": {
+     "value": 0.3077,
+     "k": 4,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Galio",
+    "rate": {
+     "value": 0.2308,
+     "k": 3,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 3
+   },
+   {
+    "champion": "Wukong",
+    "rate": {
+     "value": 0.2308,
+     "k": 3,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Annie",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Aurora",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Braum",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Lucian",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Neeko",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Orianna",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Yunara",
+    "rate": {
+     "value": 0.1538,
+     "k": 2,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Azir",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Blitzcrank",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Cassiopeia",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Lee Sin",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Rumble",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Ryze",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Skarner",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Twisted Fate",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Vi",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Xin Zhao",
+    "rate": {
+     "value": 0.0769,
+     "k": 1,
+     "n": 13,
+     "lowEvidence": false
+    },
+    "wins": 1
+   }
+  ],
+  "second": [
+   {
+    "champion": "Vi",
+    "rate": {
+     "value": 0.2857,
+     "k": 6,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 5
+   },
+   {
+    "champion": "Corki",
+    "rate": {
+     "value": 0.1905,
+     "k": 4,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 3
+   },
+   {
+    "champion": "Galio",
+    "rate": {
+     "value": 0.1905,
+     "k": 4,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 3
+   },
+   {
+    "champion": "Rakan",
+    "rate": {
+     "value": 0.1905,
+     "k": 4,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 4
+   },
+   {
+    "champion": "Taliyah",
+    "rate": {
+     "value": 0.1905,
+     "k": 4,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 4
+   },
+   {
+    "champion": "Xin Zhao",
+    "rate": {
+     "value": 0.1905,
+     "k": 4,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 3
+   },
+   {
+    "champion": "Alistar",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Annie",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Aurora",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Gwen",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "K'Sante",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Neeko",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Ryze",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Wukong",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 2
+   },
+   {
+    "champion": "Yorick",
+    "rate": {
+     "value": 0.0952,
+     "k": 2,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Azir",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Blitzcrank",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Jarvan IV",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Kalista",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Maokai",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Nautilus",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Nocturne",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Orianna",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Ornn",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Pantheon",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Poppy",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Qiyana",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Rell",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Renekton",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Rumble",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Sion",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Skarner",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   },
+   {
+    "champion": "Viktor",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 0
+   },
+   {
+    "champion": "Yone",
+    "rate": {
+     "value": 0.0476,
+     "k": 1,
+     "n": 21,
+     "lowEvidence": false
+    },
+    "wins": 1
+   }
+  ]
+ }
+}

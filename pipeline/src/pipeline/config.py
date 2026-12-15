@@ -5,9 +5,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-DATA_DIR = Path(
-    os.environ.get("STL_DATA_DIR", REPO_ROOT.parent / "stl-hackathon-2026-grid-starter")
-).resolve()
+DATA_DIR = Path(os.environ.get("STL_DATA_DIR", REPO_ROOT.parent / "stl-hackathon-2026-grid-starter")).resolve()
 
 # Git-ignored working area for decompressed copies, DuckDB files and other extracts.
 DERIVED_DIR = REPO_ROOT / "data" / "derived"

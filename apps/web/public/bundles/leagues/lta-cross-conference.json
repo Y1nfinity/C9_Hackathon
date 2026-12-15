@@ -1,0 +1,8188 @@
+{
+ "league": "LTA Cross-Conference",
+ "window": {
+  "label": "15.3-15.18",
+  "patches": [
+   "15.18",
+   "15.3"
+  ],
+  "games": 40
+ },
+ "tagRules": {
+  "minPicks": 5,
+  "contested": {
+   "minPresence": 0.5,
+   "minWindowGames": 20
+  },
+  "blind": {
+   "minEarlyShare": 0.5,
+   "slots": [
+    "B1",
+    "R1",
+    "R2"
+   ]
+  },
+  "late": {
+   "minLateShare": 0.75,
+   "steps": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "flex": {
+   "minRoles": 2,
+   "minRoleShare": 0.15,
+   "minRolePicks": 2,
+   "topBotMinShare": 0.25
+  }
+ },
+ "sides": {
+  "blueWinRate": {
+   "value": 0.5,
+   "k": 20,
+   "n": 40,
+   "lowEvidence": false,
+   "shrunk": 0.5
+  },
+  "firstPickWinRate": {
+   "value": 0.5,
+   "k": 20,
+   "n": 40,
+   "lowEvidence": false,
+   "shrunk": 0.5
+  },
+  "firstPickOnRed": {
+   "value": 0.0,
+   "k": 0,
+   "n": 40,
+   "lowEvidence": false
+  }
+ },
+ "champions": [
+  {
+   "champion": "Poppy",
+   "tags": [
+    "contested",
+    "flex"
+   ],
+   "roles": {
+    "support": {
+     "value": 0.7143,
+     "k": 5,
+     "n": 7,
+     "lowEvidence": false
+    },
+    "jungle": {
+     "value": 0.2857,
+     "k": 2,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.725,
+    "k": 29,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.55,
+    "k": 22,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 7
+   },
+   "bans": {
+    "blue": 11,
+    "red": 11
+   },
+   "winRate": {
+    "value": 0.4286,
+    "k": 3,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.4706
+   },
+   "firstRotationPick": {
+    "value": 0.5714,
+    "k": 4,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4286,
+    "k": 3,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "R1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Yone",
+   "tags": [
+    "contested"
+   ],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.65,
+    "k": 26,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.5,
+    "k": 20,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 3
+   },
+   "bans": {
+    "blue": 9,
+    "red": 11
+   },
+   "winRate": {
+    "value": 0.3333,
+    "k": 2,
+    "n": 6,
+    "lowEvidence": false,
+    "shrunk": 0.4375
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 6,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.3333,
+    "k": 2,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Aurora",
+   "tags": [
+    "contested",
+    "flex"
+   ],
+   "roles": {
+    "mid": {
+     "value": 0.7778,
+     "k": 7,
+     "n": 9,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.2222,
+     "k": 2,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.55,
+    "k": 22,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.325,
+    "k": 13,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 5,
+    "red": 4
+   },
+   "bans": {
+    "blue": 8,
+    "red": 5
+   },
+   "winRate": {
+    "value": 0.5556,
+    "k": 5,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.5263
+   },
+   "firstRotationPick": {
+    "value": 0.5556,
+    "k": 5,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.3333,
+    "k": 3,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4444,
+    "k": 4,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B2": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Azir",
+   "tags": [
+    "contested"
+   ],
+   "roles": {
+    "mid": {
+     "value": 0.9091,
+     "k": 10,
+     "n": 11,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.0909,
+     "k": 1,
+     "n": 11,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.525,
+    "k": 21,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 7,
+    "red": 4
+   },
+   "bans": {
+    "blue": 2,
+    "red": 8
+   },
+   "winRate": {
+    "value": 0.1818,
+    "k": 2,
+    "n": 11,
+    "lowEvidence": false,
+    "shrunk": 0.3333
+   },
+   "firstRotationPick": {
+    "value": 0.6364,
+    "k": 7,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.3636,
+    "k": 4,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.3636,
+    "k": 4,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Pantheon",
+   "tags": [
+    "contested",
+    "blind",
+    "flex"
+   ],
+   "roles": {
+    "jungle": {
+     "value": 0.6667,
+     "k": 6,
+     "n": 9,
+     "lowEvidence": false
+    },
+    "support": {
+     "value": 0.3333,
+     "k": 3,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.525,
+    "k": 21,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.3,
+    "k": 12,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 5,
+    "red": 4
+   },
+   "bans": {
+    "blue": 2,
+    "red": 10
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 6,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.5789
+   },
+   "firstRotationPick": {
+    "value": 0.6667,
+    "k": 6,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5556,
+    "k": 5,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.3333,
+    "k": 3,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    },
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    }
+   }
+  },
+  {
+   "champion": "Rumble",
+   "tags": [
+    "contested",
+    "blind"
+   ],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 5,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.5,
+    "k": 20,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 5
+   },
+   "bans": {
+    "blue": 7,
+    "red": 8
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "R1": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5,
+     "lowEvidence": false,
+     "shrunk": 0.4667
+    }
+   }
+  },
+  {
+   "champion": "Alistar",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 9,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.475,
+    "k": 19,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 7,
+    "red": 2
+   },
+   "bans": {
+    "blue": 6,
+    "red": 4
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 6,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.5789
+   },
+   "firstRotationPick": {
+    "value": 0.7778,
+    "k": 7,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.1111,
+    "k": 1,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.2222,
+    "k": 2,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true,
+     "shrunk": 0.6429
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Taliyah",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 8,
+     "n": 8,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.475,
+    "k": 19,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 5
+   },
+   "bans": {
+    "blue": 7,
+    "red": 4
+   },
+   "winRate": {
+    "value": 0.75,
+    "k": 6,
+    "n": 8,
+    "lowEvidence": false,
+    "shrunk": 0.6111
+   },
+   "firstRotationPick": {
+    "value": 0.875,
+    "k": 7,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.625,
+    "k": 5,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.125,
+    "k": 1,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 0.75,
+     "k": 3,
+     "n": 4,
+     "lowEvidence": true,
+     "shrunk": 0.5714
+    }
+   }
+  },
+  {
+   "champion": "Vi",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 9,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.475,
+    "k": 19,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 7
+   },
+   "bans": {
+    "blue": 4,
+    "red": 6
+   },
+   "winRate": {
+    "value": 0.7778,
+    "k": 7,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.6316
+   },
+   "firstRotationPick": {
+    "value": 0.7778,
+    "k": 7,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.6667,
+    "k": 6,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.2222,
+    "k": 2,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 0.5,
+     "k": 2,
+     "n": 4,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Ambessa",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 0.9091,
+     "k": 10,
+     "n": 11,
+     "lowEvidence": false
+    },
+    "mid": {
+     "value": 0.0909,
+     "k": 1,
+     "n": 11,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.425,
+    "k": 17,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.3,
+    "k": 12,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 9,
+    "red": 3
+   },
+   "bans": {
+    "blue": 2,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.25,
+    "k": 3,
+    "n": 12,
+    "lowEvidence": false,
+    "shrunk": 0.3636
+   },
+   "firstRotationPick": {
+    "value": 0.75,
+    "k": 9,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.4167,
+    "k": 5,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.25,
+    "k": 3,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 4,
+     "lowEvidence": true,
+     "shrunk": 0.3571
+    },
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.3846
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Corki",
+   "tags": [
+    "flex"
+   ],
+   "roles": {
+    "bot": {
+     "value": 0.6667,
+     "k": 8,
+     "n": 12,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.1667,
+     "k": 2,
+     "n": 12,
+     "lowEvidence": false
+    },
+    "mid": {
+     "value": 0.1667,
+     "k": 2,
+     "n": 12,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.3,
+    "k": 12,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 7,
+    "red": 5
+   },
+   "bans": {
+    "blue": 2,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 6,
+    "n": 12,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.5833,
+    "k": 7,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 3,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4167,
+    "k": 5,
+    "n": 12,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B4": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Rakan",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 10,
+     "n": 10,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 6,
+    "red": 4
+   },
+   "bans": {
+    "blue": 3,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10,
+    "lowEvidence": false,
+    "shrunk": 0.45
+   },
+   "firstRotationPick": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.6,
+    "k": 6,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.3846
+    },
+    "B4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Renekton",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.325,
+    "k": 13,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 9,
+    "red": 4
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.5385
+   },
+   "firstRotationPick": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Skarner",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 7,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 4
+   },
+   "bans": {
+    "blue": 1,
+    "red": 8
+   },
+   "winRate": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.4118
+   },
+   "firstRotationPick": {
+    "value": 0.8571,
+    "k": 6,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.8571,
+    "k": 6,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1429,
+    "k": 1,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Varus",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 7,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 6
+   },
+   "bans": {
+    "blue": 3,
+    "red": 5
+   },
+   "winRate": {
+    "value": 0.375,
+    "k": 3,
+    "n": 8,
+    "lowEvidence": false,
+    "shrunk": 0.4444
+   },
+   "firstRotationPick": {
+    "value": 0.75,
+    "k": 6,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.75,
+    "k": 6,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.25,
+    "k": 2,
+    "n": 8,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5,
+     "lowEvidence": false,
+     "shrunk": 0.5333
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Wukong",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 5,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.4,
+    "k": 16,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 2
+   },
+   "bans": {
+    "blue": 4,
+    "red": 7
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Ezreal",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.9,
+     "k": 9,
+     "n": 10,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.1,
+     "k": 1,
+     "n": 10,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 7,
+    "red": 3
+   },
+   "bans": {
+    "blue": 3,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 5,
+    "n": 10,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.7,
+    "k": 7,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.3,
+    "k": 3,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.3,
+    "k": 3,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "B4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Kai'Sa",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.9091,
+     "k": 10,
+     "n": 11,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.0909,
+     "k": 1,
+     "n": 11,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 8
+   },
+   "bans": {
+    "blue": 1,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.5455,
+    "k": 6,
+    "n": 11,
+    "lowEvidence": false,
+    "shrunk": 0.5238
+   },
+   "firstRotationPick": {
+    "value": 0.5455,
+    "k": 6,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0909,
+    "k": 1,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4545,
+    "k": 5,
+    "n": 11,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R3": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Kalista",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.325,
+    "k": 13,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 0
+   },
+   "bans": {
+    "blue": 1,
+    "red": 12
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.4167
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Rell",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 10,
+     "n": 10,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 6,
+    "red": 4
+   },
+   "bans": {
+    "blue": 0,
+    "red": 5
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10,
+    "lowEvidence": false,
+    "shrunk": 0.45
+   },
+   "firstRotationPick": {
+    "value": 0.3,
+    "k": 3,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.1,
+    "k": 1,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.7,
+    "k": 7,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Sylas",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 3,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.375,
+    "k": 15,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.3,
+    "k": 12,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 6,
+    "red": 6
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.5385
+   },
+   "firstRotationPick": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Jax",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 9,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.35,
+    "k": 14,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 4,
+    "red": 5
+   },
+   "bans": {
+    "blue": 4,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.5556,
+    "k": 5,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.5263
+   },
+   "firstRotationPick": {
+    "value": 0.4444,
+    "k": 4,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.5556,
+    "k": 5,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Jayce",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true
+    },
+    "bot": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.35,
+    "k": 14,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 5,
+    "red": 6
+   },
+   "winRate": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.4615
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 3,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 1.0,
+    "k": 3,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "K'Sante",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "top": {
+     "value": 0.8571,
+     "k": 6,
+     "n": 7,
+     "lowEvidence": false
+    },
+    "bot": {
+     "value": 0.1429,
+     "k": 1,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.35,
+    "k": 14,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 4
+   },
+   "bans": {
+    "blue": 4,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.8571,
+    "k": 6,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.6471
+   },
+   "firstRotationPick": {
+    "value": 0.8571,
+    "k": 6,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5714,
+    "k": 4,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1429,
+    "k": 1,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Sejuani",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 10,
+     "n": 10,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.35,
+    "k": 14,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 7,
+    "red": 3
+   },
+   "bans": {
+    "blue": 2,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 5,
+    "n": 10,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 10,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5,
+    "k": 5,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B2": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    },
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R2": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    }
+   }
+  },
+  {
+   "champion": "Annie",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.325,
+    "k": 13,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 0
+   },
+   "bans": {
+    "blue": 5,
+    "red": 6
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Neeko",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.325,
+    "k": 13,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 4
+   },
+   "bans": {
+    "blue": 4,
+    "red": 2
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 7,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.7059
+   },
+   "firstRotationPick": {
+    "value": 0.7143,
+    "k": 5,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5714,
+    "k": 4,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Orianna",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.3,
+    "k": 12,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 4,
+    "red": 3
+   },
+   "bans": {
+    "blue": 2,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.4286,
+    "k": 3,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.4706
+   },
+   "firstRotationPick": {
+    "value": 0.8571,
+    "k": 6,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.7143,
+    "k": 5,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1429,
+    "k": 1,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Cassiopeia",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 1
+   },
+   "bans": {
+    "blue": 5,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Trundle",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.275,
+    "k": 11,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 1
+   },
+   "bans": {
+    "blue": 4,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 4,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Bard",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 7,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 6
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.4118
+   },
+   "firstRotationPick": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.7143,
+    "k": 5,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "R5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Maokai",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 7,
+     "n": 7,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 5
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.4286,
+    "k": 3,
+    "n": 7,
+    "lowEvidence": false,
+    "shrunk": 0.4706
+   },
+   "firstRotationPick": {
+    "value": 0.4286,
+    "k": 3,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2857,
+    "k": 2,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.5714,
+    "k": 4,
+    "n": 7,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R4": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Xin Zhao",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 10,
+     "n": 10,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 4,
+    "red": 6
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 5,
+    "n": 10,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.9,
+    "k": 9,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1,
+    "k": 1,
+    "n": 10,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.3846
+    },
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Ziggs",
+   "tags": [
+    "late",
+    "flex"
+   ],
+   "roles": {
+    "mid": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5,
+     "lowEvidence": false
+    },
+    "bot": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 3
+   },
+   "bans": {
+    "blue": 4,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.8,
+    "k": 4,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.6
+   },
+   "firstRotationPick": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.8,
+    "k": 4,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Zyra",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 0.75,
+     "k": 3,
+     "n": 4,
+     "lowEvidence": true
+    },
+    "support": {
+     "value": 0.25,
+     "k": 1,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.25,
+    "k": 10,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 2
+   },
+   "bans": {
+    "blue": 3,
+    "red": 3
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 4,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Braum",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 5,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 2
+   },
+   "bans": {
+    "blue": 2,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Galio",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 0.8,
+     "k": 4,
+     "n": 5,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.2,
+     "k": 1,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 2
+   },
+   "bans": {
+    "blue": 3,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.3333
+   },
+   "firstRotationPick": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Ivern",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 3,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 4,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.4615
+   },
+   "firstRotationPick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Jhin",
+   "tags": [
+    "late"
+   ],
+   "roles": {
+    "bot": {
+     "value": 0.8889,
+     "k": 8,
+     "n": 9,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.1111,
+     "k": 1,
+     "n": 9,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 6
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.4444,
+    "k": 4,
+    "n": 9,
+    "lowEvidence": false,
+    "shrunk": 0.4737
+   },
+   "firstRotationPick": {
+    "value": 0.2222,
+    "k": 2,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.1111,
+    "k": 1,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.7778,
+    "k": 7,
+    "n": 9,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 0.5,
+     "k": 2,
+     "n": 4,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Lucian",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 2
+   },
+   "bans": {
+    "blue": 3,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.4286
+   },
+   "firstRotationPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Senna",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 2
+   },
+   "bans": {
+    "blue": 2,
+    "red": 5
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5833
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Sion",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "top": {
+     "value": 0.8333,
+     "k": 5,
+     "n": 6,
+     "lowEvidence": false
+    },
+    "bot": {
+     "value": 0.1667,
+     "k": 1,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.225,
+    "k": 9,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 5,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 4,
+    "n": 6,
+    "lowEvidence": false,
+    "shrunk": 0.5625
+   },
+   "firstRotationPick": {
+    "value": 0.8333,
+    "k": 5,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1667,
+    "k": 1,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Akali",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 0.8,
+     "k": 4,
+     "n": 5,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.2,
+     "k": 1,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 5
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "R2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.4615
+    }
+   }
+  },
+  {
+   "champion": "Ashe",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.75,
+     "k": 3,
+     "n": 4,
+     "lowEvidence": true
+    },
+    "top": {
+     "value": 0.25,
+     "k": 1,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 4,
+    "red": 0
+   },
+   "bans": {
+    "blue": 2,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5714
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    }
+   }
+  },
+  {
+   "champion": "Gnar",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 0.8,
+     "k": 4,
+     "n": 5,
+     "lowEvidence": false
+    },
+    "bot": {
+     "value": 0.2,
+     "k": 1,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 2
+   },
+   "bans": {
+    "blue": 3,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.5333
+   },
+   "firstRotationPick": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Gwen",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 4,
+    "red": 0
+   },
+   "bans": {
+    "blue": 4,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 4,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B1": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    },
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Jarvan IV",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 5,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 3
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 5,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "R2": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Leona",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 5,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 2
+   },
+   "bans": {
+    "blue": 3,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.4667
+   },
+   "firstRotationPick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Nautilus",
+   "tags": [
+    "late"
+   ],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.2,
+    "k": 8,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 3
+   },
+   "bans": {
+    "blue": 2,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.1667,
+    "k": 1,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.8333,
+    "k": 5,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Aatrox",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 4
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.3333,
+    "k": 2,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Karma",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 2
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    }
+   }
+  },
+  {
+   "champion": "Ryze",
+   "tags": [
+    "blind"
+   ],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 6,
+     "n": 6,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 3
+   },
+   "bans": {
+    "blue": 0,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 4,
+    "n": 6,
+    "lowEvidence": false,
+    "shrunk": 0.5625
+   },
+   "firstRotationPick": {
+    "value": 0.8333,
+    "k": 5,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.1667,
+    "k": 1,
+    "n": 6,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R1": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true,
+     "shrunk": 0.5385
+    }
+   }
+  },
+  {
+   "champion": "Sivir",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.8,
+     "k": 4,
+     "n": 5,
+     "lowEvidence": false
+    },
+    "top": {
+     "value": 0.2,
+     "k": 1,
+     "n": 5,
+     "lowEvidence": false
+    }
+   },
+   "presence": {
+    "value": 0.175,
+    "k": 7,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 3
+   },
+   "bans": {
+    "blue": 1,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false,
+    "shrunk": 0.5333
+   },
+   "firstRotationPick": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "earlyPick": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "latePick": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "lowEvidence": false
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Miss Fortune",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 3,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 2
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 4,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.6429
+   },
+   "firstRotationPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B1": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.5833
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Nocturne",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 3,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 3,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.5385
+   },
+   "firstRotationPick": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Viktor",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.4286
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Xayah",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 3,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.15,
+    "k": 6,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 2
+   },
+   "winRate": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.5385
+   },
+   "firstRotationPick": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.6667,
+    "k": 2,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Renata Glasc",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.125,
+    "k": 5,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 0
+   },
+   "bans": {
+    "blue": 2,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.4167
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Ahri",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 4,
+     "n": 4,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Draven",
+   "tags": [],
+   "roles": {},
+   "presence": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 0
+   },
+   "bans": {
+    "blue": 4,
+    "red": 0
+   },
+   "winRate": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "bySlot": {}
+  },
+  {
+   "champion": "Hwei",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 0
+   },
+   "bans": {
+    "blue": 2,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5833
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Yorick",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.1,
+    "k": 4,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 3,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Camille",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 2,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R3": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Elise",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 1,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Gangplank",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true
+    },
+    "top": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5833
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Gragas",
+   "tags": [],
+   "roles": {},
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 0
+   },
+   "bans": {
+    "blue": 2,
+    "red": 1
+   },
+   "winRate": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "bySlot": {}
+  },
+  {
+   "champion": "Lillia",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5833
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Mel",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 1
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Ornn",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 2,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Qiyana",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 1
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R3": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Smolder",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.4167
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Yunara",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "lowEvidence": true
+    },
+    "top": {
+     "value": 0.3333,
+     "k": 1,
+     "n": 3,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.075,
+    "k": 3,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 2,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.3333,
+    "k": 1,
+    "n": 3,
+    "lowEvidence": true,
+    "shrunk": 0.4615
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 3,
+    "n": 3,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "B5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Aurelion Sol",
+   "tags": [],
+   "roles": {
+    "mid": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Cho'Gath",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true
+    },
+    "bot": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.4167
+   },
+   "firstRotationPick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R1": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    },
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Garen",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Lee Sin",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Pyke",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    },
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Urgot",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Viego",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 1
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Zeri",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.05,
+    "k": 2,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 2
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true,
+    "shrunk": 0.4167
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R4": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "lowEvidence": true,
+     "shrunk": 0.4167
+    }
+   }
+  },
+  {
+   "champion": "Caitlyn",
+   "tags": [],
+   "roles": {},
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 0
+   },
+   "bans": {
+    "blue": 1,
+    "red": 0
+   },
+   "winRate": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true,
+    "shrunk": 0.5
+   },
+   "firstRotationPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": null,
+    "k": 0,
+    "n": 0,
+    "lowEvidence": true
+   },
+   "bySlot": {}
+  },
+  {
+   "champion": "Irelia",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Lulu",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Milio",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Nami",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Nidalee",
+   "tags": [],
+   "roles": {
+    "jungle": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B2": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Olaf",
+   "tags": [],
+   "roles": {
+    "bot": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Rek'Sai",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.4545
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R5": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.4545
+    }
+   }
+  },
+  {
+   "champion": "Seraphine",
+   "tags": [],
+   "roles": {
+    "support": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Sett",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Shen",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 1,
+    "red": 0
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "B5": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  },
+  {
+   "champion": "Volibear",
+   "tags": [],
+   "roles": {
+    "top": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true
+    }
+   },
+   "presence": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "pickRate": {
+    "value": 0.025,
+    "k": 1,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "banRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 40,
+    "lowEvidence": false
+   },
+   "picks": {
+    "blue": 0,
+    "red": 1
+   },
+   "bans": {
+    "blue": 0,
+    "red": 0
+   },
+   "winRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true,
+    "shrunk": 0.5455
+   },
+   "firstRotationPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "earlyPick": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "latePick": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "lowEvidence": true
+   },
+   "bySlot": {
+    "R4": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "lowEvidence": true,
+     "shrunk": 0.5455
+    }
+   }
+  }
+ ]
+}
