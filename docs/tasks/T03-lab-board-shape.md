@@ -1,6 +1,6 @@
 # T03: Lab shared store, DraftBoard shape, champion palette
 
-**Where:** WebStorm · **Agent:** Claude Agent (UI work) · **Status:** todo
+**Where:** WebStorm · **Agent:** Claude Agent (UI work) · **Status:** done (Dec 14)
 
 ## Goal
 The first thing that looks like the product: a draft board on the canvas you can fill by clicking champions, with illegal moves explained.
@@ -25,3 +25,15 @@ The first thing that looks like the product: a draft board on the canvas you can
 
 ## Out of scope
 - Lines, comps, pieces (T04). Stats on hover (after T02).
+
+## As built
+
+- **Engine:** `undoLast`, `clearBoard` (`board.ts`); tag merging and editing (`tags.ts`: `tagDefinitions`, `resolveTags`, `renameTag`, `setTagHidden`, `createTag`, `deleteTag`, `setChampionTag`). 74 engine tests.
+- **Model:** `TagDef`, `TagSource`, `TagEdits`. `ChampionId` is the display name ("K'Sante"), matching GRID and the bundles; Data Dragon ids are only for icons.
+- **Store** (`apps/web/src/store/draftStore.ts`): Zustand persisted to IndexedDB via `idb-keyval` (simpler than Dexie for a key-value store). Boards by id, selected board, the coach's tag edits, league choice. Every move goes through `applyAction`; errors and warnings show on the board.
+- **Champions** (`src/data/champions.ts`): Data Dragon loaded at runtime, matched to GRID names by a normalised key. Offline, the palette falls back to names from the bundles.
+- **DraftBoard shape:** props `boardId`, `w`, `h`. Ban and pick slots by drafter, B1-R5 labels, side colours, gold outline on the next step, Fearless locks listed, Skip ban / Undo / Clear.
+- **Palette:** league stats picker, search, role filter (>= 15% of a champion's picks), tag filter, presence with n, taken and locked champions crossed out.
+- **Tag manager** ("Edit tags" mode): per-champion checkboxes (defaults marked), rename / hide / show built-in tags, create and delete custom tags, reset.
+- **Checked in a browser:** create two boards, fill 10 steps including a skipped ban, edit tags, reload: boards and moves persist and stay independent.
+- **Not in T03:** filling slots out of order (sketch mode, T04); stats on hover; the curated kit tag list (T03a); deleting a board's store entry when its shape is deleted (harmless orphan for now).
