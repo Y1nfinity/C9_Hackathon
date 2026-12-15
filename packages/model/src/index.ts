@@ -5,6 +5,8 @@
 export type Side = "blue" | "red";
 /** Under 2026 First Selection, pick order is chosen separately from map side. */
 export type Drafter = "first" | "second";
+/** Our team or the opponent. Used where pick order may change between games. */
+export type Party = "us" | "them";
 export type ActionType = "ban" | "pick";
 export type Role = "top" | "jungle" | "mid" | "bot" | "support";
 export type FearlessMode = "full" | "soft" | "off";
@@ -85,11 +87,15 @@ export interface Comp {
   winCondition: string;
 }
 
-/** The condition that selects a branch during a live draft. */
+/**
+ * The condition that selects a branch during a live draft.
+ * `by` names a team as us/them (not first/second) so a playbook survives a change of pick
+ * order; omitted means either team.
+ */
 export type Trigger =
   | { kind: "always" }
-  | { kind: "banned"; champion: ChampionId; by?: Drafter }
-  | { kind: "picked"; champion: ChampionId; by?: Drafter }
+  | { kind: "banned"; champion: ChampionId; by?: Party }
+  | { kind: "picked"; champion: ChampionId; by?: Party }
   | { kind: "open-at"; champion: ChampionId; step: number };
 
 export interface Branch {

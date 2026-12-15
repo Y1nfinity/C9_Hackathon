@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-14: T01 matchBranch (test-first)
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t01-match-branch`
+- **Asked for:** plan and implement T01: which playbook branches are live, pending or broken as a draft unfolds
+- **Did:** `packages/engine/src/branch.ts` (`evaluateTrigger`, `matchBranch`) and 27 tests; `Trigger.by` changed from first/second drafter to us/them in `packages/model`
+- **Checks:** tests run red first (module missing), then 58/58 engine tests green; typecheck clean for model, engine, web; web build passes
+- **Needed fixing by hand:** nothing; 3 tests first failed on bad test data (Azir banned in setup, then picked), which the engine rightly rejected
+- **Note:** triggers say "us/them" because under First Selection our pick order can change between games of a series, and a playbook written for game 2 shouldn't break when we end up drafting second
+
 ### 2026-12-14: Draft step alignment, data findings, status and task system
 
 - **Agent:** Claude (claude.ai, working on the repo and DataGrip project over the desktop bridge)
