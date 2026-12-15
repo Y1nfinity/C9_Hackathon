@@ -1,0 +1,696 @@
+{
+ "builtAt": "2026-12-15T02:51:21Z",
+ "leagues": [
+  {
+   "league": "LCK",
+   "slug": "lck",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 157
+   }
+  },
+  {
+   "league": "LCS",
+   "slug": "lcs",
+   "window": {
+    "label": "16.11-16.17",
+    "patches": [
+     "16.17",
+     "16.16",
+     "16.15",
+     "16.14",
+     "16.11"
+    ],
+    "games": 74
+   }
+  },
+  {
+   "league": "LEC",
+   "slug": "lec",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 86
+   }
+  },
+  {
+   "league": "LTA Cross-Conference",
+   "slug": "lta-cross-conference",
+   "window": {
+    "label": "15.3-15.18",
+    "patches": [
+     "15.18",
+     "15.3"
+    ],
+    "games": 40
+   }
+  },
+  {
+   "league": "LTA North",
+   "slug": "lta-north",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 60
+   }
+  },
+  {
+   "league": "LTA South",
+   "slug": "lta-south",
+   "window": {
+    "label": "15.14-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15",
+     "15.14"
+    ],
+    "games": 67
+   }
+  }
+ ],
+ "teams": [
+  {
+   "teamId": "47497",
+   "name": "100 Thieves",
+   "league": "LTA North",
+   "window": {
+    "label": "15.16-15.18",
+    "patches": [
+     "15.18",
+     "15.17",
+     "15.16"
+    ],
+    "games": 29
+   }
+  },
+  {
+   "teamId": "4035",
+   "name": "BNK FearX",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 37
+   }
+  },
+  {
+   "teamId": "47351",
+   "name": "Cloud9 Kia",
+   "league": "LCS",
+   "window": {
+    "label": "16.15-16.17",
+    "patches": [
+     "16.17",
+     "16.16",
+     "16.15"
+    ],
+    "games": 30
+   }
+  },
+  {
+   "teamId": "57774",
+   "name": "Cupid Esports",
+   "league": "LCS",
+   "window": {
+    "label": "16.17",
+    "patches": [
+     "16.17"
+    ],
+    "games": 9
+   }
+  },
+  {
+   "teamId": "3483",
+   "name": "DN FREECS",
+   "league": "LCK",
+   "window": {
+    "label": "15.14-15.16",
+    "patches": [
+     "15.16",
+     "15.15",
+     "15.14"
+    ],
+    "games": 30
+   }
+  },
+  {
+   "teamId": "47961",
+   "name": "DRX",
+   "league": "LCK",
+   "window": {
+    "label": "15.14-15.16",
+    "patches": [
+     "15.16",
+     "15.15",
+     "15.14"
+    ],
+    "games": 34
+   }
+  },
+  {
+   "teamId": "47499",
+   "name": "Dignitas",
+   "league": "LTA North",
+   "window": {
+    "label": "16.9-16.15",
+    "patches": [
+     "16.15",
+     "16.10",
+     "16.9"
+    ],
+    "games": 10
+   }
+  },
+  {
+   "teamId": "52416",
+   "name": "Disguised",
+   "league": "LCS",
+   "window": {
+    "label": "16.10-16.17",
+    "patches": [
+     "16.17",
+     "16.15",
+     "16.10"
+    ],
+    "games": 18
+   }
+  },
+  {
+   "teamId": "48179",
+   "name": "Dplus KIA",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 43
+   }
+  },
+  {
+   "teamId": "47389",
+   "name": "FURIA",
+   "league": "LTA South",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 12
+   }
+  },
+  {
+   "teamId": "48070",
+   "name": "Fluxo W7M",
+   "league": "LTA South",
+   "window": {
+    "label": "15.14-15.16",
+    "patches": [
+     "15.16",
+     "15.15",
+     "15.14"
+    ],
+    "games": 10
+   }
+  },
+  {
+   "teamId": "340",
+   "name": "FlyQuest",
+   "league": "LTA North",
+   "window": {
+    "label": "16.10-16.16",
+    "patches": [
+     "16.16",
+     "16.11",
+     "16.10"
+    ],
+    "games": 17
+   }
+  },
+  {
+   "teamId": "47376",
+   "name": "Fnatic",
+   "league": "LEC",
+   "window": {
+    "label": "16.7-16.9",
+    "patches": [
+     "16.9",
+     "16.8",
+     "16.7"
+    ],
+    "games": 18
+   }
+  },
+  {
+   "teamId": "46230",
+   "name": "Fuego",
+   "league": "LCS",
+   "window": {
+    "label": "16.17",
+    "patches": [
+     "16.17"
+    ],
+    "games": 6
+   }
+  },
+  {
+   "teamId": "47380",
+   "name": "G2 Esports",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 27
+   }
+  },
+  {
+   "teamId": "53168",
+   "name": "GIANTX",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 18
+   }
+  },
+  {
+   "teamId": "47558",
+   "name": "Gen.G Esports",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 34
+   }
+  },
+  {
+   "teamId": "406",
+   "name": "Hanwha Life Esports",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 27
+   }
+  },
+  {
+   "teamId": "54284",
+   "name": "Isurus",
+   "league": "LTA South",
+   "window": {
+    "label": "15.14-15.16",
+    "patches": [
+     "15.16",
+     "15.15",
+     "15.14"
+    ],
+    "games": 13
+   }
+  },
+  {
+   "teamId": "407",
+   "name": "KT Rolster",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 33
+   }
+  },
+  {
+   "teamId": "53165",
+   "name": "Karmine Corp",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 37
+   }
+  },
+  {
+   "teamId": "48007",
+   "name": "Karmine Corp Blue",
+   "league": "LEC",
+   "window": {
+    "label": "16.1-16.3",
+    "patches": [
+     "16.3",
+     "16.2",
+     "16.1"
+    ],
+    "games": 11
+   }
+  },
+  {
+   "teamId": "47757",
+   "name": "LEVIATÁN",
+   "league": "LTA South",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 13
+   }
+  },
+  {
+   "teamId": "47960",
+   "name": "LOUD",
+   "league": "LTA South",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 16
+   }
+  },
+  {
+   "teamId": "54198",
+   "name": "LYON",
+   "league": "LCS",
+   "window": {
+    "label": "16.10-16.17",
+    "patches": [
+     "16.17",
+     "16.11",
+     "16.10"
+    ],
+    "games": 24
+   }
+  },
+  {
+   "teamId": "54398",
+   "name": "Los Ratones",
+   "league": "LEC",
+   "window": {
+    "label": "16.1-16.3",
+    "patches": [
+     "16.3",
+     "16.2",
+     "16.1"
+    ],
+    "games": 11
+   }
+  },
+  {
+   "teamId": "20484",
+   "name": "Maryville University",
+   "league": "LCS",
+   "window": {
+    "label": "16.17",
+    "patches": [
+     "16.17"
+    ],
+    "games": 14
+   }
+  },
+  {
+   "teamId": "47619",
+   "name": "Movistar KOI",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 24
+   }
+  },
+  {
+   "teamId": "52747",
+   "name": "NONGSHIM RED FORCE",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 30
+   }
+  },
+  {
+   "teamId": "55749",
+   "name": "Natus Vincere",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 14
+   }
+  },
+  {
+   "teamId": "52817",
+   "name": "OKSavingsBank BRION",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 30
+   }
+  },
+  {
+   "teamId": "3389",
+   "name": "Pain Gaming",
+   "league": "LTA South",
+   "window": {
+    "label": "15.16-15.18",
+    "patches": [
+     "15.18",
+     "15.17",
+     "15.16"
+    ],
+    "games": 14
+   }
+  },
+  {
+   "teamId": "52573",
+   "name": "RED Kalunga",
+   "league": "LTA South",
+   "window": {
+    "label": "15.16-15.18",
+    "patches": [
+     "15.18",
+     "15.17",
+     "15.16"
+    ],
+    "games": 27
+   }
+  },
+  {
+   "teamId": "106",
+   "name": "Rogue",
+   "league": "LEC",
+   "window": {
+    "label": "15.7-15.9",
+    "patches": [
+     "15.9",
+     "15.8",
+     "15.7"
+    ],
+    "games": 15
+   }
+  },
+  {
+   "teamId": "353",
+   "name": "SK Gaming",
+   "league": "LEC",
+   "window": {
+    "label": "16.7-16.9",
+    "patches": [
+     "16.9",
+     "16.8",
+     "16.7"
+    ],
+    "games": 15
+   }
+  },
+  {
+   "teamId": "56389",
+   "name": "Sentinels",
+   "league": "LCS",
+   "window": {
+    "label": "16.9-16.17",
+    "patches": [
+     "16.17",
+     "16.11",
+     "16.10",
+     "16.9"
+    ],
+    "games": 11
+   }
+  },
+  {
+   "teamId": "52661",
+   "name": "Shifters",
+   "league": "LEC",
+   "window": {
+    "label": "16.7-16.9",
+    "patches": [
+     "16.9",
+     "16.8",
+     "16.7"
+    ],
+    "games": 19
+   }
+  },
+  {
+   "teamId": "53073",
+   "name": "Shopify Rebellion",
+   "league": "LTA North",
+   "window": {
+    "label": "16.10-16.17",
+    "patches": [
+     "16.17",
+     "16.11",
+     "16.10"
+    ],
+    "games": 11
+   }
+  },
+  {
+   "teamId": "47494",
+   "name": "T1",
+   "league": "LCK",
+   "window": {
+    "label": "15.15-15.17",
+    "patches": [
+     "15.17",
+     "15.16",
+     "15.15"
+    ],
+    "games": 37
+   }
+  },
+  {
+   "teamId": "47435",
+   "name": "Team Heretics",
+   "league": "LEC",
+   "window": {
+    "label": "16.7-16.9",
+    "patches": [
+     "16.9",
+     "16.8",
+     "16.7"
+    ],
+    "games": 15
+   }
+  },
+  {
+   "teamId": "47363",
+   "name": "Team Liquid Alienware",
+   "league": "LCS",
+   "window": {
+    "label": "16.11-16.17",
+    "patches": [
+     "16.17",
+     "16.14",
+     "16.11"
+    ],
+    "games": 19
+   }
+  },
+  {
+   "teamId": "47370",
+   "name": "Team Vitality",
+   "league": "LEC",
+   "window": {
+    "label": "16.8-16.10",
+    "patches": [
+     "16.10",
+     "16.9",
+     "16.8"
+    ],
+    "games": 14
+   }
+  },
+  {
+   "teamId": "48173",
+   "name": "Vivo Keyd Stars",
+   "league": "LTA South",
+   "window": {
+    "label": "15.16-15.18",
+    "patches": [
+     "15.18",
+     "15.17",
+     "15.16"
+    ],
+    "games": 21
+   }
+  },
+  {
+   "teamId": "46113",
+   "name": "Zeu5 Esports",
+   "league": "LCS",
+   "window": {
+    "label": "16.17",
+    "patches": [
+     "16.17"
+    ],
+    "games": 4
+   }
+  }
+ ]
+}
