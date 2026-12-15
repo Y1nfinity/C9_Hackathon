@@ -3,7 +3,7 @@
 Draft management and macro scouting platform for League of Legends coaches.
 Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026 (Category 2: LoL Macro Scouting & Draft Management System).
 
-- **The Lab:** an infinite canvas for sketching drafts, comps and "if they ban X" lines.
+- **The Lab:** an infinite canvas for exploring drafts: loose champion icons, containers that read as draft experiments, and "if they ban X" branches.
 - **The Planner:** turns those sketches into series plans and playbooks for Fearless series, then follows them live.
 
 ## Status

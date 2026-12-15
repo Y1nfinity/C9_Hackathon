@@ -14,7 +14,6 @@ export type SeriesFormat = "bo1" | "bo3" | "bo5";
 /** Champion display name as GRID and Data Dragon write it, e.g. "K'Sante". The app maps it to a Data Dragon id for icons. */
 export type ChampionId = string;
 export type BanIntent = "protect" | "target" | "pinch" | "match";
-export type CompIdentity = "engage" | "poke" | "scaling" | "split" | "pick" | "other";
 
 /** One of the 20 steps of a tournament draft, filled or not. */
 export interface DraftAction {
@@ -49,11 +48,10 @@ export interface Lockouts {
   them: ChampionId[];
 }
 
-/** A draft state on the Lab canvas. */
+/** A draft laid out slot by slot. The Lab shows these read-only (the "tidy view"). */
 export interface Board {
   id: string;
   name?: string;
-  mode?: BoardMode;
   ourSide: Side;
   ourDrafter: Drafter;
   actions: DraftAction[];
@@ -62,32 +60,61 @@ export interface Board {
   note?: string;
 }
 
-export type BoardMode = "sequential" | "sketch";
-
-/** A hypothetical "if this, then that" drawn between two boards in the Lab. */
-export interface Line {
-  id: string;
-  fromBoardId: string;
-  toBoardId: string;
-  trigger: Trigger;
-  note?: string;
+/** What a coach says about a champion on the canvas. Every part is optional. */
+export interface TokenLabels {
+  by?: Party;
+  /** "maybe" is a possible pick, by either team. */
+  as?: "pick" | "ban" | "maybe";
+  /** Draft step 1-20. Shown as "B1", "R3" or "B ban 2" (see slotLabel in the engine). */
+  step?: number;
+  role?: Role;
+  /** The coach's own words: "first pick", "bait", "only if Azir is gone". */
+  notes?: string[];
 }
 
-/** A reusable draft fragment: a pairing, an R3 block play, a ban set, a comp core. */
+/** One champion icon on the Lab canvas. The same champion can appear many times. */
+export interface Token extends TokenLabels {
+  id: string;
+  champion: ChampionId;
+  /** The container it sits in, or null when it's loose on the canvas. */
+  containerId: string | null;
+  /** Deleted from the canvas. Kept until the next load so undo can bring it back; ignore it. */
+  removed?: true;
+}
+
+/** A box on the canvas that reads as one draft experiment. Where things sit inside it means nothing. */
+export interface Container {
+  id: string;
+  name: string;
+  note?: string;
+  /** Off = greyed out and not read. */
+  enabled: boolean;
+  ourSide?: Side;
+  ourDrafter?: Drafter;
+  /** Fearless "already picked". Series-wide Fearless lives in the Planner. */
+  lockedOut: Lockouts;
+  /** See Token.removed. */
+  removed?: true;
+}
+
+/** An arrow: "to" continues from "from" when the trigger happens. Ends are container (or old board) ids. */
+export interface Line {
+  id: string;
+  fromId: string;
+  toId: string;
+  trigger: Trigger;
+  note?: string;
+  /** See Token.removed. */
+  removed?: true;
+}
+
+/** A reusable group of tokens: a pairing, an R3 block play, a ban set, a comp core. */
 export interface Piece {
   id: string;
   name: string;
   kind: "pairing" | "block-play" | "ban-set" | "comp-core";
-  actions: DraftAction[];
+  tokens: (TokenLabels & { champion: ChampionId })[];
   note?: string;
-}
-
-export interface Comp {
-  id: string;
-  name?: string;
-  champions: Partial<Record<Role, ChampionId>>;
-  identity: CompIdentity;
-  winCondition: string;
 }
 
 /**
@@ -160,6 +187,26 @@ export interface TagDef {
   source: TagSource;
   color?: string;
   hidden?: boolean;
+  /** Heading the tag sits under, e.g. "Mobility". */
+  group?: string;
+  /** A judgment call rather than a fact about the kit. The UI marks these. */
+  opinion?: boolean;
+  definition?: string;
+}
+
+/** A curated tag on one champion. */
+export interface KitTag {
+  id: string;
+  /** A main reason to draft the champion. Only core tags show on icons. */
+  core: boolean;
+  /** Ability slots responsible: P, Q, W, E, R. */
+  via?: string[];
+}
+
+/** A tag as it applies to one champion. */
+export interface ResolvedTag extends TagDef {
+  core: boolean;
+  via?: string[];
 }
 
 /**

@@ -45,11 +45,30 @@ describe("tagDefinitions", () => {
 describe("resolveTags", () => {
   it("merges data and kit tags in definition order", () => {
     const defs = tagDefinitions(BUILT_IN, EMPTY_TAG_EDITS);
-    expect(ids(resolveTags("Corki", ["flex", "contested"], ["dash"], defs, EMPTY_TAG_EDITS))).toEqual([
+    expect(ids(resolveTags("Corki", ["flex", "contested"], [{ id: "dash", core: false }], defs, EMPTY_TAG_EDITS))).toEqual([
       "contested",
       "flex",
       "dash",
     ]);
+  });
+
+  it("keeps whether a kit tag is core, and which abilities cause it", () => {
+    const defs = tagDefinitions(BUILT_IN, EMPTY_TAG_EDITS);
+    const [flex, dash] = resolveTags("Corki", ["flex"], [{ id: "dash", core: false, via: ["W"] }], defs, EMPTY_TAG_EDITS);
+    expect(flex).toMatchObject({ id: "flex", core: true }); // data tags always show
+    expect(dash).toMatchObject({ id: "dash", core: false, via: ["W"] });
+  });
+
+  it("treats a tag the coach adds as core, even if the kit lists it as minor", () => {
+    const edits = setChampionTag(EMPTY_TAG_EDITS, "Corki", "dash", true, false);
+    const defs = tagDefinitions(BUILT_IN, edits);
+    expect(resolveTags("Corki", [], [{ id: "dash", core: false }], defs, edits)[0]?.core).toBe(true);
+  });
+
+  it("lets the coach remove a kit tag from one champion", () => {
+    const edits = setChampionTag(EMPTY_TAG_EDITS, "Corki", "dash", false, true);
+    const defs = tagDefinitions(BUILT_IN, edits);
+    expect(resolveTags("Corki", [], [{ id: "dash", core: true }], defs, edits)).toEqual([]);
   });
 
   it("applies per-champion additions and removals", () => {

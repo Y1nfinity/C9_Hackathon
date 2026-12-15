@@ -1,9 +1,9 @@
-import type { Role, TagDef } from "@c9/model";
-import { DRAFT_ORDER, resolveTags, tagDefinitions } from "@c9/engine";
+import type { ResolvedTag, TagDef } from "@c9/model";
+import { resolveTags, tagDefinitions } from "@c9/engine";
 import { useEffect, useMemo, useState } from "react";
 import { type BundleIndex, type LeagueBundle, type LeagueChampion, loadIndex, loadLeague } from "../data/bundles";
 import { championKey, useChampions } from "../data/champions";
-import { BUILT_IN_TAGS, kitTagsFor } from "../data/tags";
+import { BUILT_IN_TAGS, kitTagsFor, kitTagsReviewed } from "../data/tags";
 import { useDraftStore } from "../store/draftStore";
 import { LineEditor } from "./LineEditor";
 
@@ -11,10 +11,23 @@ const ROLES = ["top", "jungle", "mid", "bot", "support"] as const;
 const ROLE_LABEL: Record<string, string> = { top: "Top", jungle: "Jungle", mid: "Mid", bot: "Bot", support: "Support" };
 const ROLE_MIN_SHARE = 0.15;
 
+/** Drag data type for a champion dragged from here to the canvas. */
+export const CHAMPION_DRAG = "application/x-draftgraph-champion";
+
 interface Row {
   name: string;
   icon: string | null;
   stats: LeagueChampion | undefined;
+}
+
+/** Tags under their headings, in definition order. */
+function groupTags(defs: readonly TagDef[]): [string, TagDef[]][] {
+  const groups = new Map<string, TagDef[]>();
+  for (const d of defs) {
+    const name = d.source === "custom" ? "Your tags" : (d.group ?? "Other");
+    groups.set(name, [...(groups.get(name) ?? []), d]);
+  }
+  return [...groups.entries()];
 }
 
 function useLeagueData() {
@@ -40,19 +53,18 @@ function useLeagueData() {
   return { index, bundle, slug, setLeague };
 }
 
-export function Palette() {
+export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boolean) => void }) {
   const { index, bundle, slug, setLeague } = useLeagueData();
   const champions = useChampions();
-  const board = useDraftStore((s) => (s.selectedBoardId ? s.boards[s.selectedBoardId] : undefined));
-  const selectedDraftSlot = useDraftStore((s) => s.selectedDraftSlot);
-  const play = useDraftStore((s) => s.play);
+  const showIconTags = useDraftStore((s) => s.showIconTags);
+  const setShowIconTags = useDraftStore((s) => s.setShowIconTags);
   const tagEdits = useDraftStore((s) => s.tagEdits);
 
   const [query, setQuery] = useState("");
   const [role, setRole] = useState<string>("");
-  const [pickRole, setPickRole] = useState<Role | "">("");
   const [tag, setTag] = useState<string>("");
-  const [mode, setMode] = useState<"pick" | "tags" | "lines">("pick");
+  const [coreOnly, setCoreOnly] = useState(true);
+  const [mode, setMode] = useState<"champions" | "tags" | "lines">("champions");
   const [inspected, setInspected] = useState<string | null>(null);
 
   const defs = useMemo(() => tagDefinitions(BUILT_IN_TAGS, tagEdits), [tagEdits]);
@@ -71,45 +83,27 @@ export function Palette() {
       .sort((a, b) => (b.stats?.presence.k ?? -1) - (a.stats?.presence.k ?? -1) || a.name.localeCompare(b.name));
   }, [bundle, champions.byKey]);
 
-  const tagsOf = (r: Row): TagDef[] => resolveTags(r.name, r.stats?.tags ?? [], kitTagsFor(r.name), defs, tagEdits);
-
-  const selectedStep =
-    board?.mode === "sketch" && selectedDraftSlot?.boardId === board.id ? selectedDraftSlot.step : undefined;
-  const target = board
-    ? selectedStep
-      ? DRAFT_ORDER[selectedStep - 1]
-      : DRAFT_ORDER.find((step) => !board.actions.some((action) => action.step === step.step))
-    : undefined;
-  const used = new Set(
-    (board?.actions ?? [])
-      .filter((action) => action.step !== selectedStep)
-      .map((action) => action.champion)
-      .filter((champion): champion is string => champion !== null),
-  );
-  const targetIsOurs = target ? target.drafter === board?.ourDrafter : false;
-  const locked = new Set(target?.type === "pick" ? (targetIsOurs ? board?.lockedOut.us : board?.lockedOut.them) : []);
-  const blockedByLaterSteps =
-    board?.mode !== "sketch" && target !== undefined && board?.actions.some((action) => action.step > target.step);
+  const tagsOf = (r: Row): ResolvedTag[] => resolveTags(r.name, r.stats?.tags ?? [], kitTagsFor(r.name), defs, tagEdits);
 
   const q = query.trim().toLowerCase();
   const shown = rows.filter((r) => {
     if (q && !r.name.toLowerCase().includes(q)) return false;
     if (role && (r.stats?.roles[role]?.value ?? 0) < ROLE_MIN_SHARE) return false;
-    if (tag && !tagsOf(r).some((t) => t.id === tag)) return false;
+    if (tag && !tagsOf(r).some((t) => t.id === tag && (t.core || !coreOnly))) return false;
     return true;
   });
 
-  const onTile = (r: Row) => {
+  const onTile = (r: Row, byKeyboard: boolean) => {
     if (mode === "tags") setInspected(r.name);
-    else if (mode === "pick") play(r.name, undefined, pickRole || undefined);
+    else onAdd(r.name, byKeyboard);
   };
 
   return (
     <aside className="palette" aria-label="Lab tools">
       <div className="palette-top">
         <div className="palette-modes" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === "pick"} onClick={() => setMode("pick")}>
-            Pick
+          <button type="button" role="tab" aria-selected={mode === "champions"} onClick={() => setMode("champions")}>
+            Champions
           </button>
           <button type="button" role="tab" aria-selected={mode === "tags"} onClick={() => setMode("tags")}>
             Edit tags
@@ -153,38 +147,32 @@ export function Palette() {
               </select>
               <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag">
                 <option value="">Any tag</option>
-                {visibleDefs.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.label}
-                  </option>
+                {groupTags(visibleDefs).map(([group, tags]) => (
+                  <optgroup key={group} label={group}>
+                    {tags.map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.label}
+                        {d.opinion ? " (opinion)" : ""}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </div>
-            <label className="field">
-              <span>Assign role to pick</span>
-              <select
-                value={pickRole}
-                onChange={(e) => setPickRole(e.target.value as Role | "")}
-                disabled={mode === "tags" || target?.type !== "pick"}
-              >
-                <option value="">No role</option>
-                {ROLES.map((r) => (
-                  <option key={r} value={r}>
-                    {ROLE_LABEL[r]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {mode === "pick" && (
-              <p className="palette-hint">
-                {!board
-                  ? "Select a board on the canvas, or create one."
-                  : blockedByLaterSteps
-                    ? "Remove later sketch steps or switch to sketch mode to continue."
-                    : target
-                      ? `${selectedStep ? "Selected" : "Next"}: step ${target.step}, ${target.drafter === board.ourDrafter ? "our" : "their"} ${target.type}${target.label ? ` (${target.label})` : ""}.`
-                      : "This draft is complete."}
-              </p>
+            {tag && (
+              <label className="check check-small">
+                <input type="checkbox" checked={coreOnly} onChange={(e) => setCoreOnly(e.target.checked)} />
+                Core tags only
+              </label>
+            )}
+            {mode === "champions" && (
+              <>
+                <p className="palette-hint">Drag a champion onto the canvas, or click to add it to the selected container.</p>
+                <label className="check check-small">
+                  <input type="checkbox" checked={showIconTags} onChange={(e) => setShowIconTags(e.target.checked)} />
+                  Show core tags on the canvas
+                </label>
+              </>
             )}
             {champions.status === "offline" && <p className="palette-note">Champion icons unavailable offline. Names still work.</p>}
           </div>
@@ -197,20 +185,23 @@ export function Palette() {
       {mode !== "lines" && (
         <ul className="tiles">
           {shown.map((r) => {
-            const taken = used.has(r.name);
-            const isLocked = locked.has(r.name);
             const tags = tagsOf(r);
-            const disabled = mode === "pick" && (taken || isLocked || !board || !target || blockedByLaterSteps);
+            const core = tags.filter((t) => t.core);
+            const minor = tags.filter((t) => !t.core);
             return (
               <li key={r.name}>
                 <button
                   type="button"
-                  className={`tile${taken ? " tile-taken" : ""}${isLocked ? " tile-locked" : ""}${inspected === r.name && mode === "tags" ? " tile-inspected" : ""}`}
-                  disabled={disabled}
-                  onClick={() => onTile(r)}
-                  title={tileTitle(r, taken, isLocked)}
+                  className={`tile${inspected === r.name && mode === "tags" ? " tile-inspected" : ""}`}
+                  draggable={mode === "champions"}
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData(CHAMPION_DRAG, r.name);
+                    e.dataTransfer.effectAllowed = "copy";
+                  }}
+                  onClick={(e) => onTile(r, e.detail === 0)}
+                  title={tileTitle(r, minor)}
                 >
-                  {r.icon ? <img src={r.icon} alt="" /> : <span className="tile-initial">{r.name.slice(0, 2)}</span>}
+                  {r.icon ? <img src={r.icon} alt="" draggable={false} /> : <span className="tile-initial">{r.name.slice(0, 2)}</span>}
                   <span className="tile-name">{r.name}</span>
                   {r.stats && (
                     <span className="tile-stat">
@@ -219,11 +210,12 @@ export function Palette() {
                   )}
                   {tags.length > 0 && (
                     <span className="tile-tags">
-                      {tags.map((t) => (
-                        <span key={t.id} className={`tag tag-${t.source}`}>
+                      {core.map((t) => (
+                        <span key={t.id} title={tagTitle(t)} className={`tag tag-${t.source}${t.opinion ? " tag-opinion" : ""}`}>
                           {t.label}
                         </span>
                       ))}
+                      {minor.length > 0 && <span className="tag tag-more">{core.length > 0 ? `+${minor.length}` : `${minor.length} minor`}</span>}
                     </span>
                   )}
                 </button>
@@ -237,41 +229,59 @@ export function Palette() {
   );
 }
 
-function tileTitle(r: Row, taken: boolean, locked: boolean): string {
-  if (taken) return `${r.name} is already picked or banned in this draft.`;
-  if (locked) return `${r.name} is locked out by Fearless for this team.`;
-  if (!r.stats) return r.name;
-  const p = r.stats.presence;
-  const w = r.stats.winRate;
-  return `${r.name}: picked or banned in ${p.k} of ${p.n} games; won ${w.k} of ${w.n} picks.`;
+function tagTitle(t: ResolvedTag): string | undefined {
+  return t.opinion ? `${t.definition} (opinion, not a fact about the kit)` : t.definition;
 }
 
-function TagManager(props: { defs: TagDef[]; inspected: string | null; rows: Row[]; tagsOf: (r: Row) => TagDef[] }) {
+function tileTitle(r: Row, minor: ResolvedTag[]): string {
+  const also = minor.length > 0 ? ` Minor tags: ${minor.map((t) => t.label).join(", ")}.` : "";
+  if (!r.stats) return `${r.name}.${also}`;
+  const p = r.stats.presence;
+  const w = r.stats.winRate;
+  return `${r.name}: picked or banned in ${p.k} of ${p.n} games; won ${w.k} of ${w.n} picks.${also}`;
+}
+
+function TagManager(props: { defs: TagDef[]; inspected: string | null; rows: Row[]; tagsOf: (r: Row) => ResolvedTag[] }) {
   const { defs, inspected, rows, tagsOf } = props;
   const s = useDraftStore();
   const [newLabel, setNewLabel] = useState("");
   const row = rows.find((r) => r.name === inspected);
   const current = new Set(row ? tagsOf(row).map((t) => t.id) : []);
-  const defaults = new Set(row ? [...(row.stats?.tags ?? []), ...kitTagsFor(row.name)] : []);
+  const kit = new Map((row ? kitTagsFor(row.name) : []).map((t) => [t.id, t]));
+  const defaults = new Set([...(row?.stats?.tags ?? []), ...kit.keys()]);
+
+  /** What sits behind a tag on this champion, or what the coach changed. */
+  const noteFor = (id: string): string => {
+    if (current.has(id) !== defaults.has(id)) return current.has(id) ? "added by you" : "removed by you";
+    const t = kit.get(id);
+    return t ? [t.core ? "core" : "minor", t.via?.join(" ")].filter(Boolean).join(", ") : "";
+  };
 
   return (
     <div className="tag-manager">
       {row ? (
         <fieldset className="champ-tags">
           <legend>Tags for {row.name}</legend>
-          {defs
-            .filter((d) => !d.hidden)
-            .map((d) => (
-              <label key={d.id} className="check">
-                <input
-                  type="checkbox"
-                  checked={current.has(d.id)}
-                  onChange={(e) => s.setChampionTag(row.name, d.id, e.target.checked, defaults.has(d.id))}
-                />
-                {d.label}
-                {defaults.has(d.id) && <span className="check-note">default</span>}
-              </label>
-            ))}
+          {!kitTagsReviewed(row.name) && <p className="champ-tags-note">Kit tags for {row.name} haven't been reviewed yet.</p>}
+          {groupTags(defs.filter((d) => !d.hidden)).map(([group, tags]) => (
+            <div key={group} role="group" aria-label={group} className="champ-tags-group">
+              <h4>{group}</h4>
+              {tags.map((d) => (
+                <label key={d.id} className="check" title={d.definition}>
+                  <input
+                    type="checkbox"
+                    checked={current.has(d.id)}
+                    onChange={(e) => s.setChampionTag(row.name, d.id, e.target.checked, defaults.has(d.id))}
+                  />
+                  <span>
+                    {d.label}
+                    {d.opinion && <span className="check-note"> opinion</span>}
+                  </span>
+                  <span className="check-note check-why">{noteFor(d.id)}</span>
+                </label>
+              ))}
+            </div>
+          ))}
         </fieldset>
       ) : (
         <p className="palette-hint">Click a champion to edit its tags.</p>
@@ -287,7 +297,7 @@ function TagManager(props: { defs: TagDef[]; inspected: string | null; rows: Row
                 defaultValue={d.label}
                 onBlur={(e) => e.target.value.trim() && e.target.value !== d.label && s.renameTag(d.id, e.target.value.trim())}
               />
-              <span className="tag-source">{d.source === "data" ? "from stats" : d.source === "kit" ? "kit" : "yours"}</span>
+              <span className="tag-source">{d.source === "data" ? "from stats" : d.source === "custom" ? "yours" : d.opinion ? "kit, opinion" : "kit"}</span>
               {d.source === "custom" ? (
                 <button type="button" onClick={() => s.deleteTag(d.id)}>
                   Delete

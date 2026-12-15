@@ -1,4 +1,4 @@
-import type { ChampionId, TagDef, TagEdits } from "@c9/model";
+import type { ChampionId, KitTag, ResolvedTag, TagDef, TagEdits } from "@c9/model";
 
 export const EMPTY_TAG_EDITS: TagEdits = Object.freeze({ defs: {}, added: {}, removed: {} }) as TagEdits;
 
@@ -19,18 +19,25 @@ export function tagDefinitions(builtIn: readonly TagDef[], edits: TagEdits): Tag
 
 /**
  * A champion's final tags: data tags + kit tags + tags the coach added, minus tags the coach
- * removed, minus hidden or unknown tags. Order follows the tag definitions.
+ * removed, minus hidden or unknown tags. Order follows the tag definitions. Data tags and tags
+ * the coach added always count as core; a kit tag is core when the curated file says so.
  */
 export function resolveTags(
   champion: ChampionId,
   dataTags: readonly string[],
-  kitTags: readonly string[],
+  kitTags: readonly KitTag[],
   defs: readonly TagDef[],
   edits: TagEdits,
-): TagDef[] {
+): ResolvedTag[] {
   const removed = new Set(edits.removed[champion] ?? []);
-  const ids = new Set([...dataTags, ...kitTags, ...(edits.added[champion] ?? [])].filter((id) => !removed.has(id)));
-  return defs.filter((d) => ids.has(d.id) && !d.hidden);
+  const always = new Set([...dataTags, ...(edits.added[champion] ?? [])]);
+  const kit = new Map(kitTags.map((t) => [t.id, t]));
+  return defs.flatMap((d) => {
+    const fromKit = kit.get(d.id);
+    if (d.hidden || removed.has(d.id) || (!fromKit && !always.has(d.id))) return [];
+    const core = always.has(d.id) || fromKit?.core === true;
+    return [{ ...d, core, ...(fromKit?.via ? { via: fromKit.via } : {}) }];
+  });
 }
 
 // ---- edit helpers (pure: each returns new TagEdits) ---------------------------------------
