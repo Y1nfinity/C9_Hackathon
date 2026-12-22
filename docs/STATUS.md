@@ -14,7 +14,7 @@ Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 
 | Default stat window | Last 3 patches the team played; user can narrow or widen | Dec 14 |
 | Lab model | Freeform: labelled champion tokens, and containers that each read as one draft experiment. Position means nothing; no nesting; Fearless locks sit on the container | Dec 15 |
 | Planner model | Reads Lab experiments like a chess opening book (positions, variations, main line) and holds series-wide Fearless | Dec 15 |
-| Playbooks | Point at Lab containers and read their arrows live; nothing copied. `Branch.response` is us/them token labels. Live mode will freeze a copy | Dec 21 (default taken; Alex to confirm) |
+| Playbooks | Point at Lab containers and read their arrows live; nothing copied. `Branch.response` is us/them token labels. Live mode will freeze a copy | Dec 21 (confirmed by Alex) |
 | Out of scope v1 | Multiplayer, accounts, server DB, scrim log, in-app chat/LLM, post-series review (cut unless ahead) | Dec 14 |
 
 ## Done
@@ -37,7 +37,8 @@ Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 
 - [x] Push `t04-lab-cards`
 - [x] PRs #3 and #4 merged into `main` (Dec 21)
 - [x] `t05-planner-series` branched from `main`
-- [ ] Run `pnpm install` after pulling `t05-planner-series`: it adds `@xyflow/react`
+- [ ] Run `pnpm install` on `t05-planner-series`: it adds `@xyflow/react`
+- [ ] Push `t05-planner-series` and open its PR (T05 + T06). `t07-live-draft` branches from it: open T07's PR against `main` after #5 merges, or against `t05-planner-series` before
 - [ ] Alex: try the Lab with real icons; review the T03a kit tags
 
 ## Task queue
@@ -54,7 +55,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
 | T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | built Dec 21 on `t05-planner-series`; needs Alex's try-out and a PR |
 | T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
-| T07 | Live draft mode | WebStorm | todo; spec ready, **next** |
+| T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | spec updated Dec 21, branch `t07-live-draft`; **next** |
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | todo; spec ready |
 
 Schedule: T04 merged by Dec 23 · T05 by Dec 29 · T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12 (submit Jan 11). If T05-T06 slip, protect Promote (T06) and cut T07's extras first.
@@ -76,6 +77,7 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 
 ## Open questions
 
+- Known engine bug, fixed first in T07: `matchBranch` marks a branch "blocked" when we made exactly its planned move.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
