@@ -187,6 +187,16 @@ export interface SeriesGamePlan {
   /** The draft as it happened, entered step by step. Its picks set Fearless for later games. */
   result?: Board;
   outcome?: GameOutcome;
+  /** The playbook as it stood when the live draft started, so Lab edits mid-draft change nothing. */
+  live?: LiveCopy;
+}
+
+export interface LiveCopy {
+  playbookId: string;
+  branches: Branch[];
+  /** Container names at the time, by branch id. */
+  names: Record<string, string>;
+  frozenAt: string;
 }
 
 export interface SeriesPlan {

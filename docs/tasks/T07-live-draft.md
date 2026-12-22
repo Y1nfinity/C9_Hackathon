@@ -1,6 +1,6 @@
 # T07: Live draft mode
 
-**Where:** WebStorm · **Agent:** Claude Agent or Junie, engine test-first · **Status:** todo; branch `t07-live-draft` (from `t05-planner-series`) · **Due:** Jan 8
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, engine test-first · **Status:** built Dec 21 on `t07-live-draft` (from `t05-planner-series`) · **Due:** Jan 8
 
 ## Goal
 One screen for draft day. The coach types bans and picks as they happen; the screen shows where the draft sits in tonight's playbook, what just broke, and what Fearless has left. Readable at a glance, driven by keyboard. In the demo this is game 2 of the Cloud9 series, following the playbook promoted in T06.
@@ -62,3 +62,12 @@ Today `matchBranch` flags a branch as blocked as soon as its planned champion ap
 
 ## Out of scope
 - Reading the draft from a broadcast or the game client. Suggested picks. Post-series review.
+
+## As built
+
+- **Engine fix:** `tokenState` and `planProgress` in `branch.ts`: done (same team, same move, any slot; a pick settles a maybe), blocked (used another way, or a pick Fearless locks), or open. `matchBranch` uses it, so a followed plan is no longer "blocked". One existing test planned "they pick Azir" and expected it blocked after they picked Azir; under the corrected rule that's done, so the test now plans the pick for us (taken by them), keeping its point about speculative boards.
+- **`live.ts`:** `livePlan` (current positions, path, next for us, blocked, off plan), `whatBroke`, `closestPositions`. "Next for us" also drops moves whose slot has passed, and slotless ones once we have no moves of that kind left. 10 tests, on the T06 example tree.
+- **Store version 6:** `SeriesGamePlan.live` holds the frozen branches and the container names at the time. `startLive` freezes or refreshes; `endLive` drops it.
+- **UI:** `planner/LiveDraft.tsx`, opened with "Start live draft" on a game (needs side and pick order; works without a playbook, as entry plus Fearless). Champion matching in `liveText.ts` (prefix, word start, initials, then anywhere; unavailable last), 6 tests.
+- **Checked in a browser at 1366x768:** 15 checks: focus, a full draft by keyboard with an illegal attempt, an undo and a skipped ban, the variation following Orianna at B1, "just broke" naming the action, no page scroll, game 2 locks, score.
+- **Not built:** anomaly flags (cut as planned: no per-team pick-timing stat).

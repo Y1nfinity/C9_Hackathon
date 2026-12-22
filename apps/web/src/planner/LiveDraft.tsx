@@ -1,0 +1,330 @@
+import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, whatBroke } from "@c9/engine";
+import type { Board, Branch, PlannedToken, SeriesGamePlan, SeriesPlan } from "@c9/model";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { LeagueBundle, TeamBundle } from "../data/bundles";
+import { championKey } from "../data/champions";
+import { useChampionNames } from "../lab/ChampionPicker";
+import { triggerText } from "../lab/lineText";
+import { useDraftStore } from "../store/draftStore";
+import { Champ } from "./common";
+import { matchChampions } from "./liveText";
+import { budgetFor, usedInSeries } from "./readouts";
+
+// Draft day: one screen, keyboard only. The coach types what happens; the screen says where the
+// draft is in tonight's playbook. Moves go through the same game entry as the series view.
+
+/** How many actions a "just broke" note stays up before folding into the list. */
+const RECENT = 3;
+
+interface Props {
+  plan: SeriesPlan;
+  game: SeriesGamePlan;
+  ours: TeamBundle | null | undefined;
+  league: LeagueBundle | null;
+  onBack: () => void;
+  onOpenPlaybook: () => void;
+}
+
+const WHO = { us: "We", them: "They" } as const;
+
+function plannedText(t: PlannedToken): string {
+  const move = t.as === "maybe" ? "maybe" : t.as;
+  return `${t.step ? `${slotLabel(t.step)}: ` : "Any time: "}${t.champion} (${move}${t.role ? `, ${t.role}` : ""})`;
+}
+
+export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: Props) {
+  const playGame = useDraftStore((s) => s.playGame);
+  const undoGame = useDraftStore((s) => s.undoGame);
+  const updateGame = useDraftStore((s) => s.updateGame);
+  const startLive = useDraftStore((s) => s.startLive);
+  const endLive = useDraftStore((s) => s.endLive);
+  const message = useDraftStore((s) => s.gameMessage);
+  const names = useChampionNames();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [text, setText] = useState("");
+  const [pick, setPick] = useState(0);
+
+  const locks = seriesLockouts(plan, game.gameNumber).lockedOut;
+  const board: Board = { ...(game.result ?? { id: "live", ourSide: game.side ?? "blue", ourDrafter: game.drafter ?? "first", actions: [] }), lockedOut: locks };
+  const actions = board.actions;
+  const next = DRAFT_ORDER[actions.length];
+  const ourTurn = next ? next.drafter === game.drafter : false;
+  const branches: Branch[] = game.live?.branches ?? [];
+  const nameOf = (id: string) => game.live?.names[id] ?? "Untitled";
+
+  const live = useMemo(() => (branches.length > 0 ? livePlan(branches, board) : undefined), [branches, board.actions, locks]); // eslint-disable-line react-hooks/exhaustive-deps
+  const broke = useMemo(() => (branches.length > 0 ? whatBroke(branches, board) : []), [branches, board.actions]); // eslint-disable-line react-hooks/exhaustive-deps
+  const closest = live?.offPlan ? closestPositions(branches, board) : [];
+
+  // Unavailable for the team on the clock: used this game, or a pick Fearless takes from them.
+  const unavailable = useMemo(() => {
+    const keys = new Set(actions.flatMap((a) => (a.champion ? [championKey(a.champion)] : [])));
+    if (next?.type === "pick") for (const c of locks[ourTurn ? "us" : "them"]) keys.add(championKey(c));
+    return keys;
+  }, [actions, next, locks, ourTurn]);
+  const matches = matchChampions(text, names, unavailable);
+
+  useEffect(() => inputRef.current?.focus(), [actions.length]);
+
+  const apply = (champion: string | null) => {
+    if (playGame(plan.id, game.gameNumber, champion)) {
+      setText("");
+      setPick(0);
+    }
+  };
+
+  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const m = matches[pick] ?? matches[0];
+      if (m) apply(m.name);
+    } else if (e.key === "Tab" && matches.length > 0) {
+      e.preventDefault();
+      setPick((p) => (p + (e.shiftKey ? matches.length - 1 : 1)) % matches.length);
+    } else if (text === "" && e.key === " ") {
+      e.preventDefault();
+      if (next?.type === "ban") apply(null);
+    } else if (text === "" && e.key === "Backspace") {
+      e.preventDefault();
+      undoGame(plan.id, game.gameNumber);
+    } else if (e.key === "Escape") {
+      setText("");
+      setPick(0);
+    }
+  };
+
+  // Fearless: our players' tier 1 and 2 champions still open, counting this game's picks and bans too.
+  const takenNow = actions.flatMap((a) => (a.champion ? [a.champion] : []));
+  const budget = ours ? budgetFor(ours, league, [...locks.us, ...takenNow], usedInSeries(plan, game.gameNumber)) : [];
+  const shown = message && message.seriesId === plan.id && message.gameNumber === game.gameNumber ? message : null;
+  const recentCut = actions.length - RECENT;
+  const recentBroke = broke.filter((b) => b.action && b.action.step > recentCut);
+  const olderBroke = broke.filter((b) => !b.action || b.action.step <= recentCut);
+
+  return (
+    <div className="live">
+      <header className="live-head">
+        <button type="button" className="panel-button" onClick={onBack}>
+          ← Series
+        </button>
+        <h2 className="live-title">Game {game.gameNumber}, live</h2>
+        <span className="live-who">
+          {game.side === "blue" ? "Blue" : "Red"} side, we pick {game.drafter}
+        </span>
+        <span className="live-spacer" />
+        {game.live ? (
+          <>
+            <span className="panel-hint">Plan frozen at {new Date(game.live.frozenAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+            <button type="button" className="panel-button" onClick={() => startLive(plan.id, game.gameNumber)}>
+              Refresh plan from Lab
+            </button>
+          </>
+        ) : (
+          <span className="panel-hint">No playbook for this game: entry and Fearless only.</span>
+        )}
+      </header>
+
+      <div className="live-strip" aria-label="Draft so far">
+        {DRAFT_ORDER.map((s) => {
+          const a = actions[s.step - 1];
+          const party = s.drafter === game.drafter ? "us" : "them";
+          const colour = party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
+          const gap = s.step === 7 || s.step === 13 || s.step === 17;
+          return (
+            <div
+              key={s.step}
+              className={`live-slot entry-${colour} entry-${party}${next?.step === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
+              title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}`}
+            >
+              <span className="entry-label">{slotLabel(s.step).replace(" ban ", " ")}</span>
+              {a ? a.champion ? <Champ name={a.champion} size={34} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="live-body">
+        <section className="live-col live-entry" aria-label="Enter the draft">
+          {next ? (
+            <>
+              <label className="live-on-clock" htmlFor="live-input">
+                {slotLabel(next.step)}: <b className={ourTurn ? "live-ours" : "live-theirs"}>{ourTurn ? "our" : "their"} {next.type}</b>
+              </label>
+              <input
+                id="live-input"
+                ref={inputRef}
+                className="live-input"
+                value={text}
+                autoComplete="off"
+                placeholder="Type a champion"
+                onChange={(e) => {
+                  setText(e.target.value);
+                  setPick(0);
+                }}
+                onKeyDown={onKey}
+              />
+              <ul className="live-matches" aria-label="Matches">
+                {matches.map((m, i) => (
+                  <li key={m.name}>
+                    <button type="button" aria-current={i === pick} className={m.unavailable ? "live-unavailable" : undefined} onClick={() => apply(m.name)}>
+                      <Champ name={m.name} size={24} dim={m.unavailable} /> {m.name}
+                      {m.unavailable && <span className="muted"> taken</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="live-keys">
+                <kbd>Enter</kbd> apply · <kbd>Tab</kbd> next match · empty field: <kbd>Space</kbd> no ban, <kbd>Backspace</kbd> undo
+              </p>
+            </>
+          ) : (
+            <div className="live-done">
+              <p>
+                <b>Draft complete.</b> How did it go?
+              </p>
+              <div className="panel-actions-inline">
+                {(["win", "loss"] as const).map((o) => (
+                  <button key={o} type="button" className="panel-button" aria-pressed={game.outcome === o} onClick={() => updateGame(plan.id, game.gameNumber, { outcome: o })}>
+                    {o === "win" ? "We won" : "We lost"}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="panel-button panel-button-strong"
+                onClick={() => {
+                  endLive(plan.id, game.gameNumber);
+                  onBack();
+                }}
+              >
+                Done, back to the series
+              </button>
+              <button type="button" className="link" onClick={() => undoGame(plan.id, game.gameNumber)}>
+                Undo the last step
+              </button>
+            </div>
+          )}
+          {shown && <p className={shown.kind === "error" ? "field-note" : "panel-warn"}>{shown.text}</p>}
+        </section>
+
+        <section className="live-col live-plan" aria-label="Where we are">
+          {!live ? (
+            <p className="panel-hint">Promote a playbook to this game to follow it here.</p>
+          ) : live.offPlan ? (
+            <div className="live-off">
+              <p className="live-off-banner">Off plan</p>
+              <p className="panel-hint">Every prepared variation has broken. Closest prepared positions:</p>
+              {closest.length === 0 ? (
+                <p className="no-data">None share a move with this draft.</p>
+              ) : (
+                <ul className="plain">
+                  {closest.map((c) => (
+                    <li key={c.branchId}>
+                      <button type="button" className="link" onClick={onOpenPlaybook}>
+                        {nameOf(c.branchId)}
+                      </button>{" "}
+                      <span className="muted">
+                        {c.shared} planned {c.shared === 1 ? "move" : "moves"} happened
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            <>
+              <p className="list-title">Position</p>
+              <h3 className="live-position">{live.current.map((b) => nameOf(b.id)).join(" / ")}</h3>
+              {live.current[0]?.note && <p className="plain">{live.current[0].note}</p>}
+              <p className="list-title">Next for us</p>
+              {live.next.length === 0 ? (
+                <p className="no-data">Nothing more planned on this line.</p>
+              ) : (
+                <ul className="live-next">
+                  {live.next.slice(0, 6).map((t) => (
+                    <li key={`${t.champion}-${t.as}`} className={t.as === "maybe" ? "live-maybe" : undefined}>
+                      <Champ name={t.champion} size={22} /> {plannedText(t)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Variations branches={branches} pending={live.match.pending} nameOf={nameOf} />
+            </>
+          )}
+          {live && live.blocked.length > 0 && (
+            <div className="live-alert">
+              <p className="list-title">Plan blocked</p>
+              {live.blocked.map((b) => (
+                <p key={b.branchId} className="panel-warn">
+                  {nameOf(b.branchId)}: {b.tokens.map((t) => t.champion).join(", ")} {b.tokens.length === 1 ? "is" : "are"} gone.
+                </p>
+              ))}
+            </div>
+          )}
+          {recentBroke.length > 0 && (
+            <div className="live-alert">
+              <p className="list-title">Just broke</p>
+              {recentBroke.map((b) => (
+                <p key={b.branchId} className="panel-warn">
+                  {nameOf(b.branchId)}, at {b.action ? `${slotLabel(b.action.step)}: ${b.action.drafter === game.drafter ? "we" : "they"} ${b.action.type === "ban" ? "banned" : "picked"} ${b.action.champion ?? "nothing"}` : "the start"}
+                </p>
+              ))}
+            </div>
+          )}
+          {olderBroke.length > 0 && (
+            <details>
+              <summary>Broken ({olderBroke.length})</summary>
+              <ul className="plain">
+                {olderBroke.map((b) => (
+                  <li key={b.branchId}>{nameOf(b.branchId)}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+
+        <section className="live-col live-fearless" aria-label="Our champions left">
+          <p className="list-title">Still open for us (5+ and 2-4 games)</p>
+          {budget.length === 0 ? (
+            <p className="no-data">No stats for our team.</p>
+          ) : (
+            budget.map((p) => {
+              const open = [...p.tiers[0], ...p.tiers[1]];
+              return (
+                <div key={p.playerId} className="live-player">
+                  <span className="live-player-name">
+                    {p.name} <span className="muted role">{p.role}</span>
+                  </span>
+                  <span className="live-player-pool">
+                    {open.length === 0 ? <span className="no-data">none left</span> : open.slice(0, 8).map((c) => <Champ key={c.champion} name={c.champion} size={24} />)}
+                  </span>
+                </div>
+              );
+            })
+          )}
+          <p className="panel-hint">
+            {locks.us.length === 0 ? "Nothing locked by earlier games yet." : `${WHO.us} can't pick ${locks.us.length} champions from earlier games.`}
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function Variations({ branches, pending, nameOf }: { branches: Branch[]; pending: Branch[]; nameOf: (id: string) => string }) {
+  if (pending.length === 0) return null;
+  const parentOf = new Map(branches.map((b) => [b.id, b.parentId]));
+  return (
+    <>
+      <p className="list-title">Waiting on</p>
+      <ul className="plain">
+        {pending.map((b) => (
+          <li key={b.id}>
+            <b>{triggerText(b.trigger)}</b> → {nameOf(b.id)}
+            {parentOf.get(b.id) ? <span className="muted"> (from {nameOf(parentOf.get(b.id) as string)})</span> : null}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

@@ -7,6 +7,7 @@ import { Advisor } from "./Advisor";
 import { Budget } from "./Budget";
 import { teamName, TeamSelect, useIndex, useLeagueOf, useTeam } from "./common";
 import { GameEntry } from "./GameEntry";
+import { LiveDraft } from "./LiveDraft";
 import { PlaybookCard } from "./PlaybookCard";
 import { PlaybookEditor } from "./PlaybookEditor";
 
@@ -25,6 +26,8 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   const target = useNav((s) => s.plannerTarget);
   const [gameNumber, setGameNumber] = useState(target?.seriesId === plan.id ? target.gameNumber : (state.nextGame ?? 1));
   const [editing, setEditing] = useState(target?.seriesId === plan.id && target.openPlaybook);
+  const [liveMode, setLiveMode] = useState(false);
+  const startLive = useDraftStore((s) => s.startLive);
 
   // A Promote from the Lab lands on its game.
   useEffect(() => {
@@ -41,6 +44,22 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   if (!game) return null;
   const locks = seriesLockouts(plan, game.gameNumber);
   const playbook = game.playbookId ? playbooks[game.playbookId] : undefined;
+
+  if (liveMode && game.side && game.drafter) {
+    return (
+      <LiveDraft
+        plan={plan}
+        game={game}
+        ours={ours}
+        league={league}
+        onBack={() => setLiveMode(false)}
+        onOpenPlaybook={() => {
+          setLiveMode(false);
+          setEditing(true);
+        }}
+      />
+    );
+  }
 
   if (editing && playbook) {
     return <PlaybookEditor plan={plan} game={game} playbook={playbook} league={league} onBack={() => setEditing(false)} />;
@@ -100,6 +119,26 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
           </button>
         ))}
       </nav>
+      <div className="live-start">
+        <button
+          type="button"
+          className="panel-button panel-button-strong"
+          disabled={!game.side || !game.drafter}
+          onClick={() => {
+            if (playbook && !game.live) startLive(plan.id, game.gameNumber);
+            setLiveMode(true);
+          }}
+        >
+          {game.live ? "Back to live draft" : "Start live draft"}
+        </button>
+        <span className="panel-hint">
+          {!game.side || !game.drafter
+            ? "Choose our side and pick order first."
+            : playbook
+              ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
+              : "No playbook for this game yet: live mode will track the draft and Fearless only."}
+        </span>
+      </div>
       <div className="game-grid">
         <div className="game-col">
           <GameEntry plan={plan} game={game} locks={locks} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Board, Branch, ChampionId, DraftAction, Drafter, PlannedToken, Trigger } from "@c9/model";
-import { evaluateTrigger, matchBranch } from "./branch";
+import { evaluateTrigger, matchBranch, planProgress, tokenState } from "./branch";
 import { applyAction, NO_LOCKOUTS } from "./draft";
 import { stepAt } from "./draftOrder";
 
@@ -168,7 +168,7 @@ describe("matchBranch", () => {
       "speculative",
       { kind: "picked", champion: "Azir", by: "them" },
       null,
-      [{ step: 12, by: "them", as: "pick", champion: "Azir" }],
+      [{ step: 12, by: "us", as: "pick", champion: "Azir" }], // ours; they took it at R1,
     );
     const board = emptyBoard({ actions: [act(8, "Azir")] });
     const match = matchBranch(playbook(speculative), board);
@@ -273,5 +273,48 @@ describe("matchBranch", () => {
   it("doesn't flag a planned ban on a locked champion", () => {
     const b = branch("ban", { kind: "always" }, null, [{ by: "us", as: "ban", champion: "Lux" }]);
     expect(matchBranch(playbook(b), emptyBoard({ lockedOut: { us: ["Lux"], them: ["Lux"] } })).blockedResponse).toEqual([]);
+  });
+});
+
+describe("following the plan", () => {
+  const ban = (champion: ChampionId, by: "us" | "them" = "us", step?: number): PlannedToken => ({ champion, by, as: "ban", ...(step ? { step } : {}) });
+  const pick = (champion: ChampionId, by: "us" | "them" = "us", as: "pick" | "maybe" = "pick"): PlannedToken => ({ champion, by, as });
+
+  it("a planned move made exactly is done, not blocked", () => {
+    const b = branch("r", { kind: "always" }, null, [ban("Azir", "us", 1)]);
+    const board = play(emptyBoard(), ["Azir"]);
+    expect(tokenState(b.response[0] as PlannedToken, board)).toBe("done");
+    expect(matchBranch([b], board).blockedResponse).toEqual([]);
+  });
+
+  it("is done when taken a slot early", () => {
+    const board = play(emptyBoard(), [...PHASE1_BANS, "Orianna"]); // we pick Orianna at B1, not B2 as planned
+    expect(tokenState({ champion: "Orianna", by: "us", as: "pick", step: 10 }, board)).toBe("done");
+  });
+
+  it("is blocked when the other team takes it, or it was banned instead of picked", () => {
+    const board = play(emptyBoard(), [...PHASE1_BANS, "Azir", "Orianna"]); // R1 (them) picks Orianna
+    expect(tokenState(pick("Orianna"), board)).toBe("blocked");
+    const banned = play(emptyBoard(), ["Orianna"]); // we banned it
+    expect(tokenState(pick("Orianna"), banned)).toBe("blocked");
+  });
+
+  it("counts a maybe as done once we pick it", () => {
+    const board = play(emptyBoard(), [...PHASE1_BANS, "Orianna"]);
+    expect(tokenState(pick("Orianna", "us", "maybe"), board)).toBe("done");
+  });
+
+  it("is blocked when Fearless locks a planned pick, and open otherwise", () => {
+    const board = emptyBoard({ lockedOut: { us: ["Lux"], them: [] } });
+    expect(tokenState(pick("Lux"), board)).toBe("blocked");
+    expect(tokenState(pick("Lux", "them"), board)).toBe("open");
+    expect(tokenState(ban("Lux"), board)).toBe("open");
+  });
+
+  it("splits a branch's plan into done, blocked and open", () => {
+    const b = branch("r", { kind: "always" }, null, [ban("Azir"), pick("Orianna"), pick("Lux")]);
+    const board = play(emptyBoard({ lockedOut: { us: ["Lux"], them: [] } }), ["Azir"]);
+    const p = planProgress(b, board);
+    expect([p.done, p.blocked, p.open].map((xs) => xs.map((t) => t.champion))).toEqual([["Azir"], ["Lux"], ["Orianna"]]);
   });
 });

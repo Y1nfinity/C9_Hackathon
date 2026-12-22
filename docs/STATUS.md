@@ -26,6 +26,7 @@ Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 
 - Engine, Lab side: `readContainer` (what an experiment says, with problems), `versionsOf`, `compareReadings`, `draftKey`, `toBoard`/`fromBoard` (127 engine tests in all)
 - Lab (T04, all 7 steps): champion icons with labels, containers, yellow pen, arrows that continue a draft when a trigger happens. Each container is read in the side panel: problems, comp, versions, Fearless "already picked", match data, opponent habits. Compare 2-4 side by side, save pieces, open as a draft board, example canvas. Palette with stats and tags, and a tag manager (T03). All saved in the browser
 - Planner (T05, T06): series setup, game-by-game draft entry through the engine, series Fearless (`seriesLockouts`, `withSeriesLocks`), champion budget, side and pick-order advisor, JSON export/import of Lab and Planner together; Promote from the Lab, React Flow playbook tree with main line and live trigger editing, three templates (`branchesOf`, `promotable`, `transpositions`). 155 engine and 81 web tests
+- Live draft (T07): keyboard screen over the game's draft, frozen copy of the playbook, where-we-are readout (`livePlan`, `whatBroke`, `closestPositions`), Fearless strip. 171 engine tests
 - Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
@@ -55,7 +56,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
 | T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | built Dec 21 on `t05-planner-series`; needs Alex's try-out and a PR |
 | T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
-| T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | spec updated Dec 21, branch `t07-live-draft`; **next** |
+| T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | built Dec 21 on `t07-live-draft`; needs Alex's try-out and a PR |
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | todo; spec ready |
 
 Schedule: T04 merged by Dec 23 · T05 by Dec 29 · T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12 (submit Jan 11). If T05-T06 slip, protect Promote (T06) and cut T07's extras first.
@@ -77,7 +78,6 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 
 ## Open questions
 
-- Known engine bug, fixed first in T07: `matchBranch` marks a branch "blocked" when we made exactly its planned move.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?

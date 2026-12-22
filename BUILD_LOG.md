@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-21: T07, live draft mode
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t07-live-draft`
+- **Asked for:** carry on with T07 (and T08)
+- **Did:** fixed `matchBranch` flagging a followed plan as blocked (`tokenState`, `planProgress`); engine `live.ts` (tests first); store version 6 with a frozen plan per game; `LiveDraft.tsx` with keyboard champion matching
+- **Checks:** typecheck and build clean; 171 engine and 89 web tests; 15 browser checks at 1366x768 on top of the 20 from T05/T06
+- **Needed fixing by hand:** nothing; the first screenshots showed the draft strip without side colours (a CSS ordering slip) and a finished draft still listing maybes whose slots had passed, which became an engine rule with its own test
+- **Note:** the blocked-plan bug was found while writing the T07 spec, by testing the T06 engine against a followed plan before building on it
+
 ### 2026-12-21: T05 and T06, the Planner
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t05-planner-series`
