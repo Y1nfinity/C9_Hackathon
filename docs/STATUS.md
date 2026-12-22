@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
+Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 
 ## Decisions
 
@@ -31,7 +31,11 @@ Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 
 - [x] `pnpm fetch-docs` (tldraw docs for agents)
 - [x] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
-- [ ] Merge T03 (PR `t03-lab-board`), then T04, then update local `main`
+- [x] T04 work committed on `t04-lab-cards` (Dec 21); typecheck, 127 engine + 65 web + 34 pipeline tests, build and `check-data` pass. Local `main` fast-forwarded to GitHub `main`
+- [ ] Push `t04-lab-cards` from WebStorm (Git > Push)
+- [ ] On GitHub, merge PR #3 (`t03-lab-board`), then PR #4 (`t04-lab-cards`). Checked: both merge with no conflicts, and `main` then equals the T04 tree
+- [ ] Locally: `git checkout main`, `git pull`, then start each new task on its own branch from `main` (`t05-planner-series`, ...)
+- [ ] Alex: try the Lab with real icons; review the T03a kit tags
 
 ## Task queue
 
@@ -45,12 +49,12 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15, ten blank champions filled in; **human review to do**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
 | T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
-| T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
-| T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
-| T07 | Live draft mode | WebStorm | todo |
-| T08 | Deploy, demo video, METHODOLOGY.md, workflow write-up | all | todo |
+| T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | todo; spec ready, **next** |
+| T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | todo; spec ready. Confirm the playbook decision first (Open questions) |
+| T07 | Live draft mode | WebStorm | todo; spec ready |
+| T08 | Deploy, first-run example, demo video, write-ups, submit | all | todo; spec ready |
 
-Schedule: T01-T03 by Dec 20 · T04 by Dec 27 · T05-T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12.
+Schedule: T04 merged by Dec 23 · T05 by Dec 29 · T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12 (submit Jan 11). If T05-T06 slip, protect Promote (T06) and cut T07's extras first.
 
 ## Data facts agents keep needing
 
@@ -68,6 +72,7 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 
 ## Open questions
 
+- **T06 playbooks: point at Lab containers (recommended) or copy them?** Pointing keeps one store and makes Lab edits show in the plan; T07 freezes a copy at draft start. Also changes `Branch.response` to us/them token labels. Details in the T06 spec.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?

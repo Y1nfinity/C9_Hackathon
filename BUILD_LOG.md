@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-21: T04 committed, merge path checked, T05-T08 specs
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** get local `main` and GitHub ready, and prepare the next tasks
+- **Did:** committed the T04 working tree (103 files); rehearsed the merges in a scratch clone (PR #3 into `main`, then `main` into T04: no conflicts, and T04 already holds everything in `main`); fast-forwarded local `main`; wrote specs T05-T08 and updated STATUS
+- **Checks:** on the exact committed content: typecheck, 127 engine + 65 web + 34 pipeline tests, build and `check-data` all pass
+- **Needed fixing by hand:** nothing
+- **Note:** the Planner specs build on the Lab's containers and arrows rather than the old board model; T06 proposes that playbooks point at containers instead of copying them, pending Alex's call
+
 ### 2026-12-15: T04 steps 3-7 and T02b, the Lab finished
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
