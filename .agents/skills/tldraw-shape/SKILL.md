@@ -17,6 +17,7 @@ The installed tldraw is **4.x**. APIs changed a lot between versions, so don't w
 
 - **Shapes hold ids, not data.** A draft board shape's props hold `boardId`; the board's actions live in the shared store (`packages/model` types). The shape reads from the store to render. This is what lets the Planner and the Lab stay in sync.
 - **Legality comes from the engine.** A board shape calls `@c9/engine` to validate a move; it never encodes draft order itself.
+- Custom shape typing in tldraw 4: augment `TLGlobalShapePropsMap` in `declare module "tldraw"` and use `TLShape<"type">` (see DraftBoardShapeUtil). Buttons inside a shape need `onPointerDown={stopEventPropagation}`.
 - One shape per file in `apps/web/src/lab/shapes/`, named `<Name>ShapeUtil.tsx`, registered in one `shapeUtils` array passed to `<Tldraw>`.
 - Declare props with tldraw's validators so saved canvases survive reloads; add a migration when props change.
 - Interactive HTML inside a shape (buttons, inputs) must stop pointer events from starting canvas drags.
@@ -26,7 +27,7 @@ The installed tldraw is **4.x**. APIs changed a lot between versions, so don't w
 
 | Shape | Props (ids and view state only) |
 | --- | --- |
-| DraftBoard | `boardId`, `w`, `h` |
+| DraftBoard | `boardId`, `w`, `h` (built in T03: `apps/web/src/lab/shapes/DraftBoardShapeUtil.tsx`, the pattern to copy) |
 | ChampionToken | `championId` |
 | LineArrow | `lineId` (uses tldraw arrow bindings between two boards) |
 | CompCard | `compId` |

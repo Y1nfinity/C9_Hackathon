@@ -10,7 +10,7 @@ export function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="app-title">Draft Lab</span>
+        <span className="app-title">DraftGraph</span>
         <nav className="app-nav" aria-label="Views">
           <button type="button" aria-pressed={view === "lab"} onClick={() => setView("lab")}>
             Lab
