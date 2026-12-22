@@ -34,6 +34,19 @@ describe("undoLast", () => {
   it("returns an empty board unchanged", () => {
     expect(undoLast(empty)).toBe(empty);
   });
+
+  it("removes the highest occupied step from a sparse board", () => {
+    const sparse: Board = {
+      ...empty,
+      actions: [
+        { step: 2, drafter: "second", type: "ban", champion: "C2" },
+        { step: 9, drafter: "second", type: "pick", champion: "C9" },
+        { step: 4, drafter: "second", type: "ban", champion: "C4" },
+      ],
+    };
+
+    expect(undoLast(sparse).actions.map((action) => action.step)).toEqual([2, 4]);
+  });
 });
 
 describe("clearBoard", () => {

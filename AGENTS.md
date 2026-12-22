@@ -6,7 +6,7 @@ Instructions for every coding agent working in this repo (Junie, Claude, Codex, 
 
 A drafting tool for League of Legends coaches, built for the Cloud9 x JetBrains hackathon (Category 2), due **Jan 12, 2027, 11:00 am PT**. Two halves:
 
-- **The Lab** (`apps/web/src/lab`): a tldraw canvas for sketching drafts: boards, lines, comps, pieces, team profiles.
+- **The Lab** (`apps/web/src/lab`): a freeform tldraw canvas: labelled champion tokens, containers that each read as one draft experiment, arrows between them, yellow ink, reusable pieces.
 - **The Planner** (`apps/web/src/planner`): turns Lab sketches into series plans and playbooks; live draft mode; post-series review.
 
 Full design: `docs/design.md`.
@@ -48,6 +48,7 @@ pnpm test             # engine tests
 pnpm typecheck
 pnpm build
 pnpm check-data       # confirm no licensed data is tracked
+pnpm import-tags      # rebuild kitTags.json from data/champion_tags.json
 pnpm fetch-docs       # download current tldraw docs to docs/vendor/
 
 cd pipeline && uv sync && uv run pytest
@@ -59,6 +60,6 @@ Run `pnpm typecheck && pnpm test` (and `uv run pytest` for pipeline changes) bef
 
 - TypeScript strict mode. No `any` without a comment saying why.
 - Small, focused changes; one feature per task.
-- tldraw: use the APIs in `docs/vendor/tldraw-llms-*.txt` for the installed version (4.x). Don't rely on memory of older tldraw versions.
+- tldraw: we run 4.5.12, but `docs/vendor/tldraw-llms-*.txt` describes the latest release (5.x). Check every API against the types in `node_modules/tldraw`, and don't rely on memory.
 - Python: type hints, stream `.zst` files line by line, tests use synthetic fixtures only.
 - Before committing: `git diff --cached --name-only`, and never `git add -A` blindly.

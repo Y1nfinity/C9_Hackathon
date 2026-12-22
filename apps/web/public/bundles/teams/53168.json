@@ -1741,5 +1741,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ezreal",
+   "b": "Karma",
+   "together": {
+    "value": 0.1667,
+    "k": 3,
+    "n": 18,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

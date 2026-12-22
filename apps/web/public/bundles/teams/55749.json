@@ -1673,5 +1673,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Lucian",
+   "b": "Milio",
+   "together": {
+    "value": 0.2143,
+    "k": 3,
+    "n": 14,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

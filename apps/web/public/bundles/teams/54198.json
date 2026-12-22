@@ -2589,5 +2589,28 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Lucian",
+   "b": "Milio",
+   "together": {
+    "value": 0.1667,
+    "k": 4,
+    "n": 24,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Lulu",
+   "b": "Yunara",
+   "together": {
+    "value": 0.125,
+    "k": 3,
+    "n": 24,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

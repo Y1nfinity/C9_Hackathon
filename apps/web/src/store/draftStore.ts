@@ -1,46 +1,47 @@
-import type { Board, ChampionId, Drafter, Side, TagEdits } from "@c9/model";
-import {
-  applyAction,
-  clearBoard,
-  createTag,
-  deleteTag,
-  DRAFT_ORDER,
-  EMPTY_TAG_EDITS,
-  NO_LOCKOUTS,
-  renameTag,
-  setChampionTag,
-  setTagHidden,
-  undoLast,
-} from "@c9/engine";
+import type { Board, ChampionId, Container, InkLink, Line, Piece, TagEdits, Token } from "@c9/model";
+import { createTag, deleteTag, EMPTY_TAG_EDITS, renameTag, setChampionTag, setTagHidden } from "@c9/engine";
 import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { BUILT_IN_TAGS } from "../data/tags";
+import { DRAFT_STORE_VERSION, migratePersistedDraftState, type PersistedDraftState, selectPersistedDraftState } from "./persistedState";
 
 // The shared store: every plan object lives here by id. Canvas shapes hold only an id and
 // read from this store, so the Lab and (later) the Planner stay in sync.
 
-export interface BoardMessage {
-  boardId: string;
-  text: string;
-  kind: "error" | "warning";
-}
+/** The records the canvas sync may change. */
+export type LabRecords = Pick<PersistedDraftState, "tokens" | "containers" | "lines">;
 
-interface DraftState {
-  boards: Record<string, Board>;
-  selectedBoardId: string | null;
-  message: BoardMessage | null;
-  tagEdits: TagEdits;
-  league: string | null;
+export type LabTab = "champions" | "reading" | "pieces" | "tags";
 
-  createBoard(opts: { ourSide: Side; ourDrafter: Drafter; name?: string }): Board;
-  selectBoard(id: string | null): void;
-  /** Fill the selected board's next step. `null` skips a ban. */
-  play(champion: ChampionId | null, boardId?: string): boolean;
-  undo(boardId: string): void;
-  clear(boardId: string): void;
-  dismissMessage(): void;
+interface DraftState extends PersistedDraftState {
+  // Not saved: what the side panel is showing.
+  tab: LabTab;
+  selectedLineId: string | null;
+  /** Keeps a reading open after a click in it selected icons elsewhere, until the selection changes. */
+  pinnedReading: { containerId: string; selection: string } | null;
+  /** Containers laid side by side. Fewer than two means none. */
+  comparing: string[];
+
+  setTab(tab: LabTab): void;
+  pinReading(containerId: string, selection: string): void;
+  compare(containerIds: string[]): void;
+  selectLine(id: string | null): void;
   setLeague(slug: string): void;
+  setShowIconTags(show: boolean): void;
+
+  /** Replace whole collections. Only the canvas code in lab/ should call this. */
+  applyLab(changes: Partial<LabRecords>): void;
+  putTokens(tokens: readonly Token[]): void;
+  putContainer(container: Container): void;
+  putLine(line: Line): void;
+  putBoard(board: Board): void;
+  setInkLinks(links: Record<string, InkLink>): void;
+
+  updateLine(id: string, changes: Partial<Omit<Line, "id">>): void;
+  createPiece(piece: Omit<Piece, "id">): Piece;
+  updatePiece(id: string, changes: Partial<Omit<Piece, "id">>): void;
+  deletePiece(id: string): void;
 
   renameTag(id: string, label: string): void;
   setTagHidden(id: string, hidden: boolean): void;
@@ -50,85 +51,114 @@ interface DraftState {
   resetTags(): void;
 }
 
-const idbStorage = createJSONStorage(() => ({
-  getItem: async (name: string) => (await get<string>(name)) ?? null,
-  setItem: (name: string, value: string) => set(name, value),
+const STORE_NAME = "draftgraph-store";
+
+// tldraw already shares the canvas between browser tabs. Without this, a second tab would keep
+// an old copy of the store and overwrite newer labels the next time it saved.
+const otherTabs = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(STORE_NAME);
+
+let lastSaved = "";
+
+const idbStorage = createJSONStorage<PersistedDraftState>(() => ({
+  getItem: async (name: string) => {
+    const value = (await get<string>(name)) ?? null;
+    lastSaved = value ?? "";
+    return value;
+  },
+  setItem: async (name: string, value: string) => {
+    if (value === lastSaved) return; // selecting a line and the like change nothing we save
+    lastSaved = value;
+    await set(name, value);
+    otherTabs?.postMessage("saved");
+  },
   removeItem: (name: string) => del(name),
 }));
 
-function newId(): string {
+export function newId(): string {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
-    : `b-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export const useDraftStore = create<DraftState>()(
-  persist(
+  persist<DraftState, [], [], PersistedDraftState>(
     (setState, getState) => ({
-      boards: {},
-      selectedBoardId: null,
-      message: null,
+      boards: {} as Record<string, Board>,
+      tokens: {},
+      containers: {},
+      lines: {},
+      pieces: {},
+      inkLinks: {},
       tagEdits: EMPTY_TAG_EDITS,
       league: null,
+      showIconTags: true,
+      tab: "champions",
+      selectedLineId: null,
+      pinnedReading: null,
+      comparing: [],
 
-      createBoard({ ourSide, ourDrafter, name }) {
-        const board: Board = { id: newId(), ourSide, ourDrafter, actions: [], lockedOut: NO_LOCKOUTS };
-        if (name) board.name = name;
-        setState((s) => ({ boards: { ...s.boards, [board.id]: board }, selectedBoardId: board.id }));
-        return board;
+      setTab(tab) {
+        setState({ tab });
       },
-
-      selectBoard(id) {
-        setState({ selectedBoardId: id });
+      pinReading(containerId, selection) {
+        setState({ pinnedReading: { containerId, selection } });
       },
-
-      play(champion, boardId) {
-        const id = boardId ?? getState().selectedBoardId;
-        const board = id ? getState().boards[id] : undefined;
-        if (!id || !board) {
-          setState({ message: { boardId: "", kind: "error", text: "Select a board on the canvas first." } });
-          return false;
-        }
-        const step = DRAFT_ORDER[board.actions.length];
-        if (!step) {
-          setState({ message: { boardId: id, kind: "error", text: "This draft is complete. Undo or clear it to change it." } });
-          return false;
-        }
-        const res = applyAction(board, { step: step.step, drafter: step.drafter, type: step.type, champion });
-        if (!res.ok) {
-          setState({ message: { boardId: id, kind: "error", text: res.error.message } });
-          return false;
-        }
-        const warning = res.warnings[0];
-        setState((s) => ({
-          boards: { ...s.boards, [id]: res.board },
-          message: warning
-            ? { boardId: id, kind: "warning", text: `${warning.champion} is already locked out for both teams.` }
-            : null,
-        }));
-        return true;
+      compare(containerIds) {
+        setState({ comparing: containerIds });
       },
-
-      undo(boardId) {
-        setState((s) => {
-          const b = s.boards[boardId];
-          return b ? { boards: { ...s.boards, [boardId]: undoLast(b) }, message: null } : s;
-        });
+      selectLine(id) {
+        setState((s) => (s.selectedLineId === id ? s : { selectedLineId: id }));
       },
-
-      clear(boardId) {
-        setState((s) => {
-          const b = s.boards[boardId];
-          return b ? { boards: { ...s.boards, [boardId]: clearBoard(b) }, message: null } : s;
-        });
-      },
-
-      dismissMessage() {
-        setState({ message: null });
-      },
-
       setLeague(slug) {
         setState({ league: slug });
+      },
+      setShowIconTags(show) {
+        setState({ showIconTags: show });
+      },
+
+      applyLab(changes) {
+        setState(changes);
+      },
+      putTokens(tokens) {
+        setState((s) => ({ tokens: { ...s.tokens, ...Object.fromEntries(tokens.map((t) => [t.id, t])) } }));
+      },
+      putContainer(container) {
+        setState((s) => ({ containers: { ...s.containers, [container.id]: container } }));
+      },
+      putLine(line) {
+        setState((s) => ({ lines: { ...s.lines, [line.id]: line } }));
+      },
+      putBoard(board) {
+        setState((s) => ({ boards: { ...s.boards, [board.id]: board } }));
+      },
+      setInkLinks(inkLinks) {
+        setState({ inkLinks });
+      },
+
+      updateLine(id, changes) {
+        setState((s) => {
+          const line = s.lines[id];
+          return line ? { lines: { ...s.lines, [id]: { ...line, ...changes } } } : s;
+        });
+      },
+      createPiece(input) {
+        const piece: Piece = { ...input, id: newId() };
+        setState((s) => ({ pieces: { ...s.pieces, [piece.id]: piece } }));
+        return piece;
+      },
+      updatePiece(id, changes) {
+        setState((s) => {
+          const piece = s.pieces[id];
+          return piece ? { pieces: { ...s.pieces, [id]: { ...piece, ...changes } } } : s;
+        });
+      },
+      deletePiece(id) {
+        setState((s) => {
+          if (!s.pieces[id]) return s;
+          const pieces = { ...s.pieces };
+          delete pieces[id];
+          return { pieces };
+        });
       },
 
       renameTag(id, label) {
@@ -153,10 +183,13 @@ export const useDraftStore = create<DraftState>()(
       },
     }),
     {
-      name: "draftgraph-store",
-      version: 1,
+      name: STORE_NAME,
+      version: DRAFT_STORE_VERSION,
       storage: idbStorage,
-      partialize: (s) => ({ boards: s.boards, tagEdits: s.tagEdits, league: s.league }),
+      partialize: selectPersistedDraftState,
+      migrate: migratePersistedDraftState,
     },
   ),
 );
+
+if (otherTabs) otherTabs.onmessage = () => void useDraftStore.persist.rehydrate();

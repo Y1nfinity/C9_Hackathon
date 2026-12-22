@@ -1735,5 +1735,28 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Lulu",
+   "b": "Yunara",
+   "together": {
+    "value": 0.2222,
+    "k": 4,
+    "n": 18,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Caitlyn",
+   "b": "K'Sante",
+   "together": {
+    "value": 0.1667,
+    "k": 3,
+    "n": 18,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

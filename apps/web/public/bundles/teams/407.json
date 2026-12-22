@@ -2422,5 +2422,98 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Jhin",
+   "b": "Trundle",
+   "together": {
+    "value": 0.1212,
+    "k": 4,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Trundle",
+   "together": {
+    "value": 0.1212,
+    "k": 4,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Jarvan IV",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Annie",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Neeko",
+   "b": "Sion",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rakan",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Taliyah",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Sion",
+   "b": "Trundle",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Sivir",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0909,
+    "k": 3,
+    "n": 33,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

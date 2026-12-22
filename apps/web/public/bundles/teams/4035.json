@@ -2737,5 +2737,118 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Braum",
+   "b": "Lucian",
+   "together": {
+    "value": 0.1622,
+    "k": 6,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rakan",
+   "b": "Rumble",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Taliyah",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Wukong",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Taliyah",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Braum",
+   "b": "Gwen",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Braum",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Gwen",
+   "b": "Lucian",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Lucian",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rakan",
+   "b": "Wukong",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

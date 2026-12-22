@@ -40,6 +40,19 @@ describe("evaluateTrigger", () => {
     expect(evaluateTrigger({ kind: "always" }, emptyBoard())).toBe("met");
   });
 
+  it("does not resolve triggers from speculative actions after a gap", () => {
+    const board = emptyBoard({ actions: [act(8, "Azir")] });
+
+    expect(evaluateTrigger({ kind: "picked", champion: "Azir", by: "them" }, board)).toBe("pending");
+    expect(evaluateTrigger({ kind: "open-at", champion: "Orianna", step: 2 }, board)).toBe("pending");
+  });
+
+  it("treats a skipped ban as an occupied step when evaluating a contiguous prefix", () => {
+    const board = emptyBoard({ actions: [act(1, null)] });
+
+    expect(evaluateTrigger({ kind: "open-at", champion: "Orianna", step: 2 }, board)).toBe("met");
+  });
+
   describe("banned", () => {
     it("is pending before the champion is used", () => {
       expect(evaluateTrigger({ kind: "banned", champion: "Azir" }, emptyBoard())).toBe("pending");
@@ -149,6 +162,21 @@ describe("matchBranch", () => {
   const oriOpen = branch("ori-open", { kind: "open-at", champion: "Orianna", step: 12 }, "ban-azir");
   const theyPickAzir = branch("pick-azir", { kind: "picked", champion: "Azir", by: "them" }, "root");
   const pb = playbook(root, theyBanAzir, oriOpen, theyPickAzir);
+
+  it("keeps later speculative picks from making a branch live but still blocks used responses", () => {
+    const speculative = branch(
+      "speculative",
+      { kind: "picked", champion: "Azir", by: "them" },
+      null,
+      [{ step: 12, drafter: "second", type: "pick", champion: "Azir" }],
+    );
+    const board = emptyBoard({ actions: [act(8, "Azir")] });
+    const match = matchBranch(playbook(speculative), board);
+
+    expect(ids(match.pending)).toEqual(["speculative"]);
+    expect(match.live).toEqual([]);
+    expect(ids(match.blockedResponse)).toEqual(["speculative"]);
+  });
 
   it("on an empty board only the root is live", () => {
     const m = matchBranch(pb, emptyBoard());

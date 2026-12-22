@@ -804,5 +804,7 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": []
 }

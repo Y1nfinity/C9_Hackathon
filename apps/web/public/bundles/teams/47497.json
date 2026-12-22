@@ -2427,5 +2427,48 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ambessa",
+   "b": "Wukong",
+   "together": {
+    "value": 0.1034,
+    "k": 3,
+    "n": 29,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "K'Sante",
+   "together": {
+    "value": 0.1034,
+    "k": 3,
+    "n": 29,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "K'Sante",
+   "together": {
+    "value": 0.1034,
+    "k": 3,
+    "n": 29,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Maokai",
+   "b": "Yone",
+   "together": {
+    "value": 0.1034,
+    "k": 3,
+    "n": 29,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

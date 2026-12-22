@@ -2278,5 +2278,48 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ambessa",
+   "b": "Vi",
+   "together": {
+    "value": 0.1111,
+    "k": 3,
+    "n": 27,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "Corki",
+   "together": {
+    "value": 0.1111,
+    "k": 3,
+    "n": 27,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Kai'Sa",
+   "b": "Neeko",
+   "together": {
+    "value": 0.1111,
+    "k": 3,
+    "n": 27,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Wukong",
+   "together": {
+    "value": 0.1111,
+    "k": 3,
+    "n": 27,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

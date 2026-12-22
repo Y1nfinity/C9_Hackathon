@@ -1,0 +1,507 @@
+import type { CompTag, PickRead, Reading, TeamRead } from "@c9/engine";
+import { continuations, draftKey, fearlessLockouts, slotLabel, toBoard, versionsOf } from "@c9/engine";
+import type { Container, Drafter, FearlessMode, Side, Token } from "@c9/model";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type Editor, useValue } from "tldraw";
+import { iconFor } from "../data/champions";
+import { loadTeam, useBundles } from "../data/bundles";
+import { useDraftStore } from "../store/draftStore";
+import { ChampionPicker } from "./ChampionPicker";
+import { loadExample } from "./example";
+import { boardToContainer, changeContainer, containerOf, openAsBoard, shapeOfContainer, showContainer, showLine, showTokens, splitVersions } from "./labActions";
+import { LineEditor } from "./LineEditor";
+import { MatchData } from "./MatchData";
+import { statusText, useReadings } from "./readings";
+import { CONTAINER } from "./shapes/ContainerShapeUtil";
+import { DRAFT_BOARD, type DraftBoardShape } from "./shapes/DraftBoardShapeUtil";
+
+// The side panel's "Reading" tab: what the selected container, arrow or board says in full, or a
+// list of every container when nothing is selected.
+
+/** Space-separated ids of the containers around the selection. */
+function selectedContainers(editor: Editor): string {
+  const ids = editor.getSelectedShapes().flatMap((s) => {
+    const container = s.type === CONTAINER ? s : containerOf(editor, s);
+    return container ? [String(container.meta.containerId)] : [];
+  });
+  return [...new Set(ids)].join(" ");
+}
+
+export function ReadingPanel({ editor }: { editor: Editor }) {
+  const readings = useReadings();
+  const lines = useDraftStore((s) => s.lines);
+  const containers = useDraftStore((s) => s.containers);
+  const lineId = useDraftStore((s) => s.selectedLineId);
+  const pinned = useDraftStore((s) => s.pinnedReading);
+  const around = useValue("selected containers", () => selectedContainers(editor), [editor]);
+  const selection = useValue("selection", () => editor.getSelectedShapeIds().join(), [editor]);
+  const board = useValue("selected board", () => {
+    const only = editor.getOnlySelectedShape();
+    return only?.type === DRAFT_BOARD ? (only as DraftBoardShape) : null;
+  }, [editor]);
+
+  const line = lineId ? lines[lineId] : undefined;
+  if (line && !line.removed) {
+    return <LineEditor line={line} ignored={continuations({ containers, lines }).ignored.find((i) => i.lineId === line.id)?.reason} />;
+  }
+  if (board) {
+    return (
+      <div className="panel-body">
+        <h2 className="panel-title">Draft board</h2>
+        <p className="panel-hint">Boards are for reading. Turn it into a container to change it.</p>
+        <button type="button" className="panel-button" onClick={() => boardToContainer(editor, board)}>
+          Turn into container
+        </button>
+      </div>
+    );
+  }
+
+  const ids = pinned && pinned.selection === selection ? [pinned.containerId] : around.split(" ").filter(Boolean);
+  const only = ids.length === 1 && ids[0] ? readings.get(ids[0]) : undefined;
+  if (only) return <FullReading key={only.container.id} editor={editor} reading={only} readings={readings} />;
+  return <Overview editor={editor} readings={readings} selected={ids} />;
+}
+
+// ---- every container ------------------------------------------------------------------------
+
+function Overview({ editor, readings, selected }: { editor: Editor; readings: Map<string, Reading>; selected: string[] }) {
+  const compare = useDraftStore((s) => s.compare);
+  const all = [...readings.values()];
+  return (
+    <div className="panel-body">
+      {all.length === 0 ? (
+        <p className="panel-hint">
+          Nothing to read yet. Press C and draw a box around some champions to make a container. Each container is read as one draft experiment.
+        </p>
+      ) : (
+        <>
+          <h2 className="panel-title">{selected.length > 1 ? `${selected.length} containers selected` : "All containers"}</h2>
+          {selected.length > 1 ? (
+            <button type="button" className="panel-button" disabled={selected.length > 4} onClick={() => compare(selected)}>
+              {selected.length > 4 ? "Select 2 to 4 to compare" : "Compare side by side"}
+            </button>
+          ) : (
+            <p className="panel-hint">Click one to read it. Shift-click two to four on the canvas to compare them.</p>
+          )}
+          <ul className="overview">
+            {all.map((r) => (
+              <li key={r.container.id}>
+                <button type="button" onClick={() => showContainer(editor, r.container.id)}>
+                  <b>{r.container.name}</b>
+                  <span>
+                    {statusText(r)}
+                    {r.status === "read" && r.problems.length > 0 && <em>, {r.problems.length} to check</em>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <button type="button" className="panel-button panel-button-quiet" onClick={() => loadExample(editor)}>
+        Add the example canvas
+      </button>
+    </div>
+  );
+}
+
+// ---- one container --------------------------------------------------------------------------
+
+interface ReadingProps {
+  editor: Editor;
+  reading: Reading;
+  readings: Map<string, Reading>;
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="panel-section">
+      <h3>{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function FullReading({ editor, reading, readings }: ReadingProps) {
+  const compare = useDraftStore((s) => s.compare);
+  const { container, resolved, problems, status, us, them, noTeam, uncounted } = reading;
+  const id = container.id;
+  const show = (tokens: readonly Token[]) => showTokens(editor, id, tokens.map((t) => t.id));
+  const others = [...readings.values()].filter((r) => r.container.id !== id);
+  const key = draftKey(reading);
+  const twins = key ? others.filter((r) => draftKey(r) === key) : [];
+  const parent = resolved.path.length > 1 ? readings.get(resolved.path[resolved.path.length - 2] ?? "") : undefined;
+  const tidy = toBoard(reading);
+
+  return (
+    <div className="panel-body">
+      <h2 className="panel-title">{container.name}</h2>
+      <p className="panel-hint">
+        {statusText(reading)}
+        {parent && (
+          <>
+            . Continues from{" "}
+            <button type="button" className="link" onClick={() => showContainer(editor, parent.container.id)}>
+              {parent.container.name}
+            </button>
+          </>
+        )}
+      </p>
+      {twins.length > 0 && <p className="panel-hint">Same draft as {twins.map((r) => r.container.name).join(", ")}.</p>}
+
+      {status === "read" && (
+        <>
+          {problems.length > 0 && (
+            <Section title="To check">
+              <ul className="problems">
+                {problems.map((p) => (
+                  <li key={p.code + p.message}>
+                    <button type="button" onClick={() => (p.lineId ? showLine(editor, p.lineId) : showTokens(editor, id, p.tokenIds))}>
+                      {p.message}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          <Team title="Us" team={us} show={show} />
+          <Team title="Them" team={them} show={show} />
+          {noTeam.length > 0 && (
+            <Section title="No team yet">
+              <Names tokens={noTeam} show={show} />
+            </Section>
+          )}
+          <VersionList editor={editor} reading={reading} />
+          {uncounted.length > 0 && (
+            <Section title="Not counted">
+              <p className="panel-hint">Label these as a pick, ban or maybe to include them.</p>
+              <Names tokens={uncounted} show={show} />
+            </Section>
+          )}
+          {resolved.replaced.length > 0 && (
+            <Section title="Changed from earlier">
+              <ul className="plain">
+                {resolved.replaced.map(({ old, by }) => (
+                  <li key={old.id}>{replacedText(old, by)}</li>
+                ))}
+              </ul>
+            </Section>
+          )}
+        </>
+      )}
+
+      <AlreadyPicked editor={editor} reading={reading} others={others} />
+      <Setup editor={editor} reading={reading} />
+      {status === "read" && <MatchData reading={reading} />}
+
+      <div className="panel-actions">
+        <select
+          aria-label="Compare with"
+          value=""
+          disabled={others.length === 0}
+          onChange={(e) => e.target.value && compare([id, e.target.value])}
+        >
+          <option value="">Compare with…</option>
+          {others.map((r) => (
+            <option key={r.container.id} value={r.container.id}>
+              {r.container.name}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className="panel-button"
+          disabled={!tidy}
+          title={tidy ? undefined : "Needs at least one slot, and to know who picks first"}
+          onClick={() => openAsBoard(editor, reading)}
+        >
+          Open as draft board
+        </button>
+      </div>
+      {tidy && tidy.leftOut.length > 0 && (
+        <p className="panel-hint">The board leaves out {tidy.leftOut.map((t) => t.champion).join(", ")}: no slot of their own.</p>
+      )}
+    </div>
+  );
+}
+
+const what = (t: Token) => [t.champion, t.as ? `(${t.as}${t.step ? `, ${slotLabel(t.step)}` : ""})` : ""].filter(Boolean).join(" ");
+const replacedText = (old: Token, by: Token) => (old.champion === by.champion ? `${what(old)} is now ${by.as ? what(by) : "unlabelled"}` : `${what(by)} replaces ${what(old)}`);
+
+function Names({ tokens, show }: { tokens: readonly Token[]; show: (t: readonly Token[]) => void }) {
+  return (
+    <p className="names">
+      {tokens.map((t) => (
+        <button key={t.id} type="button" className="chip" onClick={() => show([t])}>
+          {t.champion}
+        </button>
+      ))}
+    </p>
+  );
+}
+
+function Team({ title, team, show }: { title: string; team: TeamRead; show: (t: readonly Token[]) => void }) {
+  const { picks, bans, tags, missing } = team;
+  if (picks.length === 0 && bans.length === 0) return null;
+  return (
+    <Section title={title}>
+      {picks.length > 0 && (
+        <ul className="picks-read">
+          {picks.map((p) => (
+            <PickRow key={p.token.id} pick={p} onClick={() => show([p.token])} />
+          ))}
+        </ul>
+      )}
+      {bans.length > 0 && (
+        <p className="bans-read">
+          <span>Bans</span> {bans.map((t) => t.champion).join(", ")}
+        </p>
+      )}
+      {tags.length > 0 && (
+        <dl className="brings">
+          {tags.map((t) => (
+            <TagRow key={t.tag.id} tag={t} />
+          ))}
+        </dl>
+      )}
+      {missing.length > 0 && (
+        <p className="lacks">
+          <span>Nobody is known for</span>{" "}
+          {missing.map(({ tag, minor }) => `${tag.label.toLowerCase()}${minor.length > 0 ? ` (a little from ${minor.join(", ")})` : ""}`).join(", ")}
+        </p>
+      )}
+    </Section>
+  );
+}
+
+function PickRow({ pick, onClick }: { pick: PickRead; onClick: () => void }) {
+  const icon = iconFor(pick.token.champion);
+  return (
+    <li>
+      <button type="button" onClick={onClick}>
+        {icon ? <img src={icon} alt="" /> : <span className="mini-initial">{pick.token.champion.slice(0, 2)}</span>}
+        <b>{pick.token.champion}</b>
+        <span>{[pick.token.step && slotLabel(pick.token.step), pick.role && (pick.roleFrom === "usual" ? `usually ${pick.role}` : pick.role)].filter(Boolean).join(", ")}</span>
+      </button>
+    </li>
+  );
+}
+
+function TagRow({ tag: { tag, champions } }: { tag: CompTag }) {
+  return (
+    <div title={tag.opinion ? `${tag.definition} (opinion, not a fact about the kit)` : tag.definition}>
+      <dt>
+        {tag.label}
+        {tag.opinion && <i> opinion</i>}
+      </dt>
+      <dd>{champions.join(", ")}</dd>
+    </div>
+  );
+}
+
+const SPLIT_ALL_MAX = 6;
+
+function VersionList({ editor, reading }: { editor: Editor; reading: Reading }) {
+  const versions = useMemo(() => versionsOf(reading), [reading]);
+  const { groups, loose, list, count, exact } = versions;
+  if (groups.length === 0 && loose.length === 0) return null;
+  return (
+    <Section title={groups.length === 0 ? "Maybes" : `Versions: ${exact ? count : `at least ${count.toLocaleString()}`}`}>
+      {groups.length > 0 && (
+        <ul className="plain">
+          {groups.map((g) => (
+            <li key={g.label}>
+              <b>{g.label}:</b> {g.options.map((t) => t.champion).join(" or ")}
+            </li>
+          ))}
+        </ul>
+      )}
+      {groups.length > 0 && count === 0 && <p className="panel-warn">No combination works. The maybes are already used or Fearless-locked.</p>}
+      {list.length > 0 && (
+        <details open={list.length <= 4}>
+          <summary>{count > list.length ? `First ${list.length} versions` : list.length === 1 ? "The only version" : "Each version"}</summary>
+          {list.length > 1 && list.length <= SPLIT_ALL_MAX && count === list.length && (
+            <button type="button" className="panel-button" onClick={() => splitVersions(editor, reading, list)}>
+              Split into {list.length} containers
+            </button>
+          )}
+          <ol className="versions">
+            {list.map((v) => {
+              const text = v.choices.map((t, i) => `${groups[i]?.label} ${t.champion}`).join(", ");
+              return (
+                <li key={text}>
+                  <span>{text}</span>
+                  <button type="button" aria-label={`Make a container for ${text}`} onClick={() => splitVersions(editor, reading, [v])}>
+                    Make container
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
+      )}
+      {loose.length > 0 && (
+        <p className="panel-hint">
+          {loose.map((t) => t.champion).join(", ")}: {groups.length > 0 ? "not in any version, because they have" : "give them"} no open slot, or no team and role.
+        </p>
+      )}
+    </Section>
+  );
+}
+
+// ---- Fearless and settings ------------------------------------------------------------------
+
+type LockFor = "both" | "us" | "them";
+
+function useChange(editor: Editor, reading: Reading) {
+  return (changes: Partial<Omit<Container, "id">>) => {
+    const shape = shapeOfContainer(editor, reading.container.id);
+    if (shape) changeContainer(editor, shape.id, changes);
+  };
+}
+
+function AlreadyPicked({ editor, reading, others }: { editor: Editor; reading: Reading; others: Reading[] }) {
+  const change = useChange(editor, reading);
+  const [team, setTeam] = useState<LockFor>("both");
+  const [mode, setMode] = useState<Exclude<FearlessMode, "off">>("full");
+  const own = reading.container.lockedOut;
+  const all = reading.resolved.lockedOut;
+
+  const add = (us: readonly string[], them: readonly string[]) =>
+    change({ lockedOut: { us: [...new Set([...own.us, ...us])], them: [...new Set([...own.them, ...them])] } });
+  const addFrom = (id: string) => {
+    const from = others.find((r) => r.container.id === id);
+    if (!from) return;
+    const as = (picks: PickRead[], drafter: Drafter) => picks.map(({ token }) => ({ step: 0, drafter, type: "pick" as const, champion: token.champion }));
+    const locks = fearlessLockouts([{ ourDrafter: "first", actions: [...as(from.us.picks, "first"), ...as(from.them.picks, "second")] }], mode);
+    add(locks.us, locks.them);
+  };
+  const who = (c: string) => (all.us.includes(c) && all.them.includes(c) ? "" : all.us.includes(c) ? " (us)" : " (them)");
+  const champions = [...new Set([...all.us, ...all.them])];
+
+  return (
+    <Section title="Already picked this series">
+      {champions.length > 0 && (
+        <p className="names">
+          {champions.map((c) =>
+            own.us.includes(c) || own.them.includes(c) ? (
+              <button
+                key={c}
+                type="button"
+                className="chip"
+                aria-label={`Remove ${c}`}
+                onClick={() => change({ lockedOut: { us: own.us.filter((x) => x !== c), them: own.them.filter((x) => x !== c) } })}
+              >
+                {c}
+                {who(c)} ×
+              </button>
+            ) : (
+              <span key={c} className="chip chip-fixed" title="From the container this continues from">
+                {c}
+                {who(c)}
+              </span>
+            ),
+          )}
+        </p>
+      )}
+      <div className="two-fields">
+        <ChampionPicker label="Add a champion" value="" clearAfter onPick={(c) => c && add(team === "them" ? [] : [c], team === "us" ? [] : [c])} />
+        <label className="field">
+          <span>Locked for</span>
+          <select value={team} onChange={(e) => setTeam(e.target.value as LockFor)}>
+            <option value="both">Both teams</option>
+            <option value="us">Us</option>
+            <option value="them">Them</option>
+          </select>
+        </label>
+      </div>
+      {others.length > 0 && (
+        <div className="two-fields">
+          <label className="field">
+            <span>Add picks from</span>
+            <select value="" onChange={(e) => addFrom(e.target.value)}>
+              <option value="">A container</option>
+              {others.map((r) => (
+                <option key={r.container.id} value={r.container.id}>
+                  {r.container.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>Fearless rule</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value as "full" | "soft")}>
+              <option value="full">Full, both teams</option>
+              <option value="soft">Soft, own picks</option>
+            </select>
+          </label>
+        </div>
+      )}
+    </Section>
+  );
+}
+
+const ORDER_NAME: Record<Drafter, string> = { first: "We pick first", second: "They pick first" };
+
+function Setup({ editor, reading }: { editor: Editor; reading: Reading }) {
+  const change = useChange(editor, reading);
+  const index = useBundles((s) => s.index);
+  const { container, resolved, ourDrafter, drafterFrom } = reading;
+  const [note, setNote] = useState(container.note ?? "");
+  useEffect(() => setNote(container.note ?? ""), [container.note]);
+  useEffect(() => {
+    for (const id of [resolved.teams.us, resolved.teams.them]) if (id) loadTeam(id);
+  }, [resolved.teams.us, resolved.teams.them]);
+
+  const automatic = container.ourDrafter ? "Work it out" : ourDrafter ? `${ORDER_NAME[ourDrafter]} (${drafterFrom === "set" ? "as before" : "from slots"})` : "Not known yet";
+  const teamSelect = (label: string, by: "us" | "them") => (
+    <label className="field">
+      <span>{label}</span>
+      <select
+        value={container.teams?.[by] ?? ""}
+        disabled={!index}
+        onChange={(e) => change({ teams: { ...container.teams, [by]: e.target.value || undefined } })}
+      >
+        <option value="">{container.teams?.[by] || !resolved.teams[by] ? "Not set" : `${index?.teams.find((t) => t.teamId === resolved.teams[by])?.name} (as before)`}</option>
+        {[...new Set(index?.teams.map((t) => t.league))].sort().map((league) => (
+          <optgroup key={league} label={league}>
+            {index?.teams.filter((t) => t.league === league).map((t) => (
+              <option key={t.teamId} value={t.teamId}>
+                {t.name}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <Section title="Setup">
+      <div className="two-fields">
+        <label className="field">
+          <span>Pick order</span>
+          <select value={container.ourDrafter ?? ""} onChange={(e) => change({ ourDrafter: (e.target.value || undefined) as Drafter | undefined })}>
+            <option value="">{automatic}</option>
+            <option value="first">We pick first (B1)</option>
+            <option value="second">They pick first</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Our side</span>
+          <select value={container.ourSide ?? ""} onChange={(e) => change({ ourSide: (e.target.value || undefined) as Side | undefined })}>
+            <option value="">{resolved.ourSide && !container.ourSide ? `${resolved.ourSide === "blue" ? "Blue" : "Red"} (as before)` : "Not set"}</option>
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+          </select>
+        </label>
+        {teamSelect("Our team", "us")}
+        {teamSelect("Opponent", "them")}
+      </div>
+      <label className="field">
+        <span>Note</span>
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== (container.note ?? "") && change({ note: note || undefined })} />
+      </label>
+    </Section>
+  );
+}

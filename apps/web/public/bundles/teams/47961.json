@@ -2444,5 +2444,88 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Alistar",
+   "b": "Jhin",
+   "together": {
+    "value": 0.1176,
+    "k": 4,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "Wukong",
+   "together": {
+    "value": 0.1176,
+    "k": 4,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Gwen",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.1176,
+    "k": 4,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ryze",
+   "b": "Sivir",
+   "together": {
+    "value": 0.1176,
+    "k": 4,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Aurora",
+   "together": {
+    "value": 0.0882,
+    "k": 3,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Jarvan IV",
+   "together": {
+    "value": 0.0882,
+    "k": 3,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Braum",
+   "b": "Lucian",
+   "together": {
+    "value": 0.0882,
+    "k": 3,
+    "n": 34,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Galio",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0882,
+    "k": 3,
+    "n": 34,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Board, ChampionId, DraftAction, Drafter } from "@c9/model";
-import { applyAction, fearlessLockouts, NO_LOCKOUTS } from "./draft";
+import { removeSketchAction } from "./board";
+import { applyAction, fearlessLockouts, NO_LOCKOUTS, setSketchAction } from "./draft";
 import { DRAFT_ORDER, stepAt } from "./draftOrder";
 
 function emptyBoard(overrides: Partial<Board> = {}): Board {
@@ -96,6 +97,16 @@ describe("applyAction", () => {
     expect(res).toMatchObject({ ok: false, error: { code: "wrong-step" } });
   });
 
+  it("does not resume sequential entry while a later sketch step is occupied", () => {
+    const later = setSketchAction(emptyBoard(), act(3, "Azir"));
+    if (!later.ok) throw new Error(later.error.code);
+
+    expect(applyAction(later.board, act(1, "Corki"))).toMatchObject({
+      ok: false,
+      error: { code: "later-actions" },
+    });
+  });
+
   it("allows a no-ban step and does not count it as a duplicate", () => {
     const board = play(emptyBoard(), [null, null, "Azir"]);
     expect(board.actions.map((a) => a.champion)).toEqual([null, null, "Azir"]);
@@ -150,6 +161,71 @@ describe("applyAction", () => {
       const res = applyAction(locked, act(1, "Azir"));
       expect(res.ok && res.warnings).toEqual([]);
     });
+  });
+});
+
+describe("setSketchAction", () => {
+  it("fills arbitrary valid steps and keeps actions sorted by step", () => {
+    const atEight = setSketchAction(emptyBoard(), act(8, "Azir"));
+    if (!atEight.ok) throw new Error(atEight.error.code);
+    const atTwo = setSketchAction(atEight.board, act(2, "Corki"));
+
+    expect(atTwo).toMatchObject({ ok: true, board: { actions: [{ step: 2 }, { step: 8 }] } });
+  });
+
+  it("replaces an action in the same step but rejects duplicate champions elsewhere", () => {
+    const first = setSketchAction(emptyBoard(), act(8, "Azir"));
+    if (!first.ok) throw new Error(first.error.code);
+    const replacement = setSketchAction(first.board, act(8, "Orianna"));
+    if (!replacement.ok) throw new Error(replacement.error.code);
+
+    expect(replacement.board.actions).toEqual([act(8, "Orianna")]);
+    expect(setSketchAction(replacement.board, act(9, "Orianna"))).toMatchObject({
+      ok: false,
+      error: { code: "duplicate", champion: "Orianna" },
+    });
+  });
+
+  it("validates the draft slot's drafter and action type", () => {
+    expect(setSketchAction(emptyBoard(), { ...act(8, "Azir"), drafter: "first" })).toMatchObject({
+      ok: false,
+      error: { code: "wrong-drafter" },
+    });
+    expect(setSketchAction(emptyBoard(), { ...act(8, "Azir"), type: "ban" })).toMatchObject({
+      ok: false,
+      error: { code: "wrong-type" },
+    });
+  });
+
+  it("rejects empty picks but allows skipped bans at arbitrary ban steps", () => {
+    expect(setSketchAction(emptyBoard(), act(1, null))).toMatchObject({ ok: true });
+    expect(setSketchAction(emptyBoard(), act(7, null))).toMatchObject({
+      ok: false,
+      error: { code: "empty-pick" },
+    });
+  });
+
+  it("enforces party-specific Fearless lockouts on picks", () => {
+    const board = emptyBoard({ lockedOut: { us: ["Lux"], them: ["Gnar"] } });
+
+    expect(setSketchAction(board, act(7, "Lux"))).toMatchObject({
+      ok: false,
+      error: { code: "locked-out", champion: "Lux" },
+    });
+    expect(setSketchAction(board, act(8, "Gnar"))).toMatchObject({
+      ok: false,
+      error: { code: "locked-out", champion: "Gnar" },
+    });
+  });
+
+  it("preserves the ineffective-ban warning and removes a selected step", () => {
+    const board = emptyBoard({ lockedOut: { us: ["Lux"], them: ["Lux"] } });
+    const banned = setSketchAction(board, act(3, "Lux"));
+    if (!banned.ok) throw new Error(banned.error.code);
+
+    expect(banned.warnings).toEqual([{ code: "ban-locked-out", champion: "Lux" }]);
+    expect(removeSketchAction(banned.board, 3).actions).toEqual([]);
+    expect(removeSketchAction(board, 3)).toBe(board);
   });
 });
 

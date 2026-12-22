@@ -2722,5 +2722,118 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Poppy",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Orianna",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Poppy",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "Jhin",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "Orianna",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Braum",
+   "b": "Lucian",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Galio",
+   "b": "Poppy",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Jax",
+   "b": "Ryze",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Orianna",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Sivir",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Sivir",
+   "b": "Wukong",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

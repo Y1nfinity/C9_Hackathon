@@ -1199,5 +1199,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Corki",
+   "b": "Ryze",
+   "together": {
+    "value": 0.2727,
+    "k": 3,
+    "n": 11,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

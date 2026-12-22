@@ -2770,5 +2770,118 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ashe",
+   "b": "Seraphine",
+   "together": {
+    "value": 0.1622,
+    "k": 6,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Corki",
+   "b": "Nami",
+   "together": {
+    "value": 0.1622,
+    "k": 6,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Lulu",
+   "b": "Sivir",
+   "together": {
+    "value": 0.1081,
+    "k": 4,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Annie",
+   "b": "Rumble",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Azir",
+   "b": "Corki",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Azir",
+   "b": "Nami",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "Caitlyn",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Caitlyn",
+   "b": "Vi",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Corki",
+   "b": "Renekton",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Nami",
+   "b": "Renekton",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ryze",
+   "b": "Seraphine",
+   "together": {
+    "value": 0.0811,
+    "k": 3,
+    "n": 37,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

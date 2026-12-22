@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 days).
+Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 
 ## Decisions
 
@@ -12,6 +12,8 @@ Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 
 | Data scope | All leagues in the GRID set (LCK, LEC, LTA, LCS; 2025-2026) | Dec 14 |
 | What ships | Aggregate stats only; per-game rows stay local (GRID license) | Dec 14 |
 | Default stat window | Last 3 patches the team played; user can narrow or widen | Dec 14 |
+| Lab model | Freeform: labelled champion tokens, and containers that each read as one draft experiment. Position means nothing; no nesting; Fearless locks sit on the container | Dec 15 |
+| Planner model | Reads Lab experiments like a chess opening book (positions, variations, main line) and holds series-wide Fearless | Dec 15 |
 | Out of scope v1 | Multiplayer, accounts, server DB, scrim log, in-app chat/LLM, post-series review (cut unless ahead) | Dec 14 |
 
 ## Done
@@ -19,14 +21,21 @@ Last updated: 2026-12-14 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (29 
 - Design doc: https://claude.ai/artifact/3dMnZQ3S6uwN9sqLignrnw (summary in `docs/design.md`)
 - Repo scaffold: web app (tldraw Lab + Planner placeholder), `packages/model`, `packages/engine`, `pipeline/`, agent skills, data-safety hook
 - Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts`, `evaluateTrigger`, `matchBranch`, `undoLast`, `clearBoard`, tag merging/editing (74 tests). `Board.lockedOut` is `Lockouts { us, them }`; `Trigger.by` is `Party` (`us`/`them`)
-- Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex); 30 tests
-- Lab (T03): New board, draft-board shape, champion palette with stats and tags, tag manager (rename/hide/create/assign), all saved in the browser
+- Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex), splits by game of the series, champion pairs and ban pairs (T02b); 34 tests
+- Engine, Lab side: `readContainer` (what an experiment says, with problems), `versionsOf`, `compareReadings`, `draftKey`, `toBoard`/`fromBoard` (127 engine tests in all)
+- Lab (T04, all 7 steps): champion icons with labels, containers, yellow pen, arrows that continue a draft when a trigger happens. Each container is read in the side panel: problems, comp, versions, Fearless "already picked", match data, opponent habits. Compare 2-4 side by side, save pieces, open as a draft board, example canvas. Palette with stats and tags, and a tag manager (T03). All saved in the browser
+- Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
 ## Not done yet (setup)
 
-- [ ] `pnpm fetch-docs` (tldraw docs for agents)
-- [ ] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
+- [x] `pnpm fetch-docs` (tldraw docs for agents)
+- [x] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
+- [x] T04 work committed on `t04-lab-cards` (Dec 21); typecheck, 127 engine + 65 web + 34 pipeline tests, build and `check-data` pass. Local `main` fast-forwarded to GitHub `main`
+- [ ] Push `t04-lab-cards` from WebStorm (Git > Push)
+- [ ] On GitHub, merge PR #3 (`t03-lab-board`), then PR #4 (`t04-lab-cards`). Checked: both merge with no conflicts, and `main` then equals the T04 tree
+- [ ] Locally: `git checkout main`, `git pull`, then start each new task on its own branch from `main` (`t05-planner-series`, ...)
+- [ ] Alex: try the Lab with real icons; review the T03a kit tags
 
 ## Task queue
 
@@ -36,16 +45,16 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | --- | --- | --- | --- |
 | T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
 | T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | done, PR `t02-team-bundles` |
-| T02b | Pipeline: ban-trade pairs, pair rates, game-number splits | PyCharm | todo (after T03) |
-| T03a | Curated kit tags (dash, global, engage, poke...) for ~130 champions, human-reviewed | WebStorm | todo |
+| T02b | Pipeline: game-number splits first (G1, G2, G3+; pick and ban rates), then league-level ban pairs and champion pairs with n >= 5. Too thin per team: 4 of 44 teams have any pair at n >= 5 | PyCharm | done Dec 15, on `t04-lab-cards` |
+| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15, ten blank champions filled in; **human review to do**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
-| T04 | Lab: line arrows, comp and piece cards, team profile card | WebStorm | todo |
-| T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
-| T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
-| T07 | Live draft mode | WebStorm | todo |
-| T08 | Deploy, demo video, METHODOLOGY.md, workflow write-up | all | todo |
+| T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
+| T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | todo; spec ready, **next** |
+| T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | todo; spec ready. Confirm the playbook decision first (Open questions) |
+| T07 | Live draft mode | WebStorm | todo; spec ready |
+| T08 | Deploy, first-run example, demo video, write-ups, submit | all | todo; spec ready |
 
-Schedule: T01-T03 by Dec 20 · T04 by Dec 27 · T05-T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12.
+Schedule: T04 merged by Dec 23 · T05 by Dec 29 · T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12 (submit Jan 11). If T05-T06 slip, protect Promote (T06) and cut T07's extras first.
 
 ## Data facts agents keep needing
 
@@ -58,9 +67,13 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - Windows: team = last 3 patches it played (>= 10 games, median 18); league = last 3 patches (>= 60 games).
 - LCS 16.11-16.17: blue side won 52 of 74 games.
 - Trim names (`"Loki "`).
+- tldraw is 4.5.12, but `pnpm fetch-docs` downloads docs for the latest release (5.7): check APIs against `node_modules`.
+- Pair stats: a bundle lists a pair from 5 games up (league) or 3 (team). Not listed means "fewer", not zero.
 
 ## Open questions
 
+- **T06 playbooks: point at Lab containers (recommended) or copy them?** Pointing keeps one store and makes Lab edits show in the plan; T07 freezes a copy at draft start. Also changes `Branch.response` to us/them token labels. Details in the T06 spec.
+- tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
 

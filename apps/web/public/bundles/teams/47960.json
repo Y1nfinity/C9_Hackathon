@@ -1776,5 +1776,68 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Alistar",
+   "b": "Sivir",
+   "together": {
+    "value": 0.25,
+    "k": 4,
+    "n": 16,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Orianna",
+   "together": {
+    "value": 0.1875,
+    "k": 3,
+    "n": 16,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Rumble",
+   "together": {
+    "value": 0.1875,
+    "k": 3,
+    "n": 16,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Orianna",
+   "b": "Sivir",
+   "together": {
+    "value": 0.1875,
+    "k": 3,
+    "n": 16,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rell",
+   "b": "Volibear",
+   "together": {
+    "value": 0.1875,
+    "k": 3,
+    "n": 16,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rumble",
+   "b": "Sivir",
+   "together": {
+    "value": 0.1875,
+    "k": 3,
+    "n": 16,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

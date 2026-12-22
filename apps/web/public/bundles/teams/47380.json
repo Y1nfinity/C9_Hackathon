@@ -2580,5 +2580,18 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Lulu",
+   "b": "Yunara",
+   "together": {
+    "value": 0.1852,
+    "k": 5,
+    "n": 27,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

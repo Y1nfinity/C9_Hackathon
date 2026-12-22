@@ -1,0 +1,2174 @@
+{
+ "schema": 1,
+ "data_dragon_version": "16.24.1",
+ "notes": "Keys are Data Dragon champion ids. core=true means the tag is a main draft reason for the champion. via lists the ability slots responsible (P=passive). basis=mechanic tags follow from the kit; basis=judgment tags are opinion and should be reviewed or replaced with match data.",
+ "tags": {
+  "hard_engage": {
+   "group": "Fight start",
+   "basis": "mechanic",
+   "definition": "Can start a 5v5 on its own terms, usually from outside enemy threat range"
+  },
+  "pick": {
+   "group": "Fight start",
+   "basis": "mechanic",
+   "definition": "Catches one target from range or fog and turns it into a kill"
+  },
+  "point_click_cc": {
+   "group": "Fight start",
+   "basis": "mechanic",
+   "definition": "Targeted CC that cannot be sidestepped; answered by cleanse, spell shield or range"
+  },
+  "aoe_cc": {
+   "group": "Fight start",
+   "basis": "mechanic",
+   "definition": "Multi-target hard CC worth building a combo around"
+  },
+  "dash": {
+   "group": "Mobility",
+   "basis": "mechanic",
+   "definition": "Has a dash, leap or blink. Core = several, resetting, or very short cooldown. If no Q, W, E or P slot is listed, treat the champion as low-mobility"
+  },
+  "dash_reliant": {
+   "group": "Mobility",
+   "basis": "judgment",
+   "definition": "Damage, engage or safety collapses when its dash is denied. The other half of antidash"
+  },
+  "antidash": {
+   "group": "Mobility",
+   "basis": "mechanic",
+   "definition": "Stops, punishes or forbids dashes"
+  },
+  "disengage": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Breaks an engage after it lands or before it connects"
+  },
+  "cc_immunity": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Cleanse, spell shield or CC immunity, for itself or an ally"
+  },
+  "untargetable": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Can personally go untargetable, invulnerable or unkillable through a key ability"
+  },
+  "ally_save": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Can deny a kill on a teammate"
+  },
+  "anti_projectile": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Destroys, blocks or ignores incoming ranged damage"
+  },
+  "anti_auto": {
+   "group": "Protection",
+   "basis": "mechanic",
+   "definition": "Shuts down basic attackers: dodge, blind, attack-speed or AD reduction"
+  },
+  "isolate": {
+   "group": "Fight start",
+   "basis": "mechanic",
+   "definition": "Removes one enemy from the fight for a window, or drags them out of position"
+  },
+  "global_presence": {
+   "group": "Map",
+   "basis": "mechanic",
+   "definition": "Can move its own body across the map to create a numbers advantage"
+  },
+  "global_ult": {
+   "group": "Map",
+   "basis": "mechanic",
+   "definition": "Damage, healing or CC that reaches other lanes without moving. Core = map-wide"
+  },
+  "stealth": {
+   "group": "Map",
+   "basis": "mechanic",
+   "definition": "Invisibility or camouflage that changes how the enemy must ward"
+  },
+  "zone_control": {
+   "group": "Map",
+   "basis": "mechanic",
+   "definition": "Owns a choke or pit with terrain, area damage or traps"
+  },
+  "waveclear": {
+   "group": "Map",
+   "basis": "judgment",
+   "definition": "Can take or hold mid/side priority by clearing waves fast and safely"
+  },
+  "siege": {
+   "group": "Map",
+   "basis": "judgment",
+   "definition": "Threatens towers from range"
+  },
+  "split_push": {
+   "group": "Map",
+   "basis": "judgment",
+   "definition": "Wins or survives a side lane and forces a response"
+  },
+  "objective_secure": {
+   "group": "Map",
+   "basis": "mechanic",
+   "definition": "Secures or denies Dragon/Baron with something other than Smite"
+  },
+  "poke": {
+   "group": "Damage",
+   "basis": "judgment",
+   "definition": "Chips from range before a fight starts"
+  },
+  "burst": {
+   "group": "Damage",
+   "basis": "judgment",
+   "definition": "Kills a carry inside one rotation"
+  },
+  "tank_shred": {
+   "group": "Damage",
+   "basis": "mechanic",
+   "definition": "Max-health damage, true damage or heavy resist shred that keeps frontlines honest"
+  },
+  "scaling": {
+   "group": "Damage",
+   "basis": "judgment",
+   "definition": "Draft win condition sits at three items or later"
+  },
+  "early_game": {
+   "group": "Damage",
+   "basis": "judgment",
+   "definition": "Draft plan depends on lane, skirmish or tempo leads before 15 minutes"
+  },
+  "frontline": {
+   "group": "Team role",
+   "basis": "judgment",
+   "definition": "Absorbs the first rotation so carries can play"
+  },
+  "enabler": {
+   "group": "Team role",
+   "basis": "mechanic",
+   "definition": "Multiplies a teammate with shields, buffs or speed. Best next to a scaling carry"
+  }
+ },
+ "relations": [
+  {
+   "a": "antidash",
+   "relation": "beats",
+   "b": "dash_reliant"
+  },
+  {
+   "a": "anti_projectile",
+   "relation": "beats",
+   "b": "poke"
+  },
+  {
+   "a": "anti_projectile",
+   "relation": "beats",
+   "b": "siege"
+  },
+  {
+   "a": "anti_auto",
+   "relation": "beats",
+   "b": "auto-attack carries (use your class field)"
+  },
+  {
+   "a": "disengage",
+   "relation": "beats",
+   "b": "hard_engage"
+  },
+  {
+   "a": "cc_immunity",
+   "relation": "beats",
+   "b": "pick"
+  },
+  {
+   "a": "cc_immunity",
+   "relation": "beats",
+   "b": "point_click_cc"
+  },
+  {
+   "a": "untargetable",
+   "relation": "beats",
+   "b": "burst"
+  },
+  {
+   "a": "ally_save",
+   "relation": "beats",
+   "b": "burst"
+  },
+  {
+   "a": "ally_save",
+   "relation": "beats",
+   "b": "pick"
+  },
+  {
+   "a": "tank_shred",
+   "relation": "beats",
+   "b": "frontline"
+  },
+  {
+   "a": "hard_engage",
+   "relation": "beats",
+   "b": "poke"
+  },
+  {
+   "a": "hard_engage",
+   "relation": "beats",
+   "b": "siege"
+  },
+  {
+   "a": "waveclear",
+   "relation": "beats",
+   "b": "siege"
+  },
+  {
+   "a": "point_click_cc",
+   "relation": "beats",
+   "b": "dash"
+  },
+  {
+   "a": "burst",
+   "relation": "beats",
+   "b": "enabler"
+  },
+  {
+   "a": "global_presence",
+   "relation": "beats",
+   "b": "split_push"
+  },
+  {
+   "a": "hard_engage",
+   "relation": "pairs_with",
+   "b": "aoe_cc"
+  },
+  {
+   "a": "hard_engage",
+   "relation": "pairs_with",
+   "b": "burst"
+  },
+  {
+   "a": "enabler",
+   "relation": "pairs_with",
+   "b": "scaling"
+  },
+  {
+   "a": "disengage",
+   "relation": "pairs_with",
+   "b": "poke"
+  },
+  {
+   "a": "disengage",
+   "relation": "pairs_with",
+   "b": "scaling"
+  },
+  {
+   "a": "pick",
+   "relation": "pairs_with",
+   "b": "global_ult"
+  },
+  {
+   "a": "split_push",
+   "relation": "pairs_with",
+   "b": "global_presence"
+  },
+  {
+   "a": "zone_control",
+   "relation": "pairs_with",
+   "b": "objective_secure"
+  },
+  {
+   "a": "waveclear",
+   "relation": "pairs_with",
+   "b": "global_presence"
+  }
+ ],
+ "champions": {
+  "Aatrox": {
+   "name": "Aatrox",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["Q"]},
+    "dash": {"core": false, "via": ["E"]},
+    "waveclear": {"core": false},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Ahri": {
+   "name": "Ahri",
+   "tags": {
+    "pick": {"core": true, "via": ["E"]},
+    "dash": {"core": true, "via": ["R"]},
+    "dash_reliant": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Akali": {
+   "name": "Akali",
+   "tags": {
+    "dash": {"core": true, "via": ["E", "R"]},
+    "dash_reliant": {"core": true, "via": ["E", "R"]},
+    "stealth": {"core": false, "via": ["W"]},
+    "burst": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Akshan": {
+   "name": "Akshan",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["W"]},
+    "stealth": {"core": true, "via": ["W"]},
+    "split_push": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Alistar": {
+   "name": "Alistar",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["Q", "W"]},
+    "point_click_cc": {"core": false, "via": ["W"]},
+    "aoe_cc": {"core": true, "via": ["Q"]},
+    "dash": {"core": false, "via": ["W"]},
+    "dash_reliant": {"core": false, "via": ["W"]},
+    "disengage": {"core": true, "via": ["Q", "W"]},
+    "cc_immunity": {"core": true, "via": ["R"]},
+    "early_game": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Ambessa": {
+   "name": "Ambessa",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "dash": {"core": true, "via": ["P"]},
+    "dash_reliant": {"core": true, "via": ["P"]},
+    "isolate": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Amumu": {
+   "name": "Amumu",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["Q", "R"]},
+    "pick": {"core": false, "via": ["Q"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "tank_shred": {"core": false, "via": ["W"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Anivia": {
+   "name": "Anivia",
+   "tags": {
+    "disengage": {"core": true, "via": ["W"]},
+    "zone_control": {"core": true, "via": ["W", "R"]},
+    "waveclear": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Annie": {
+   "name": "Annie",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["P"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "burst": {"core": true}
+   }
+  },
+  "Aphelios": {
+   "name": "Aphelios",
+   "tags": {
+    "waveclear": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Ashe": {
+   "name": "Ashe",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "disengage": {"core": false, "via": ["W", "R"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "siege": {"core": false},
+    "poke": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "AurelionSol": {
+   "name": "Aurelion Sol",
+   "tags": {
+    "dash": {"core": false, "via": ["W"]},
+    "global_presence": {"core": false, "via": ["W"]},
+    "zone_control": {"core": true, "via": ["E", "R"]},
+    "waveclear": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "Aurora": {
+   "name": "Aurora",
+   "tags": {
+    "dash": {"core": true, "via": ["W", "E", "R"]},
+    "dash_reliant": {"core": false, "via": ["W", "E"]},
+    "stealth": {"core": false, "via": ["W"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Azir": {
+   "name": "Azir",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "disengage": {"core": true, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["W", "R"]},
+    "waveclear": {"core": true},
+    "siege": {"core": true, "via": ["W"]},
+    "poke": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Bard": {
+   "name": "Bard",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "pick": {"core": true, "via": ["Q"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "disengage": {"core": true, "via": ["R"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "ally_save": {"core": false, "via": ["R"]},
+    "global_presence": {"core": true, "via": ["E"]},
+    "poke": {"core": false},
+    "early_game": {"core": true},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Belveth": {
+   "name": "Bel'Veth",
+   "tags": {
+    "dash": {"core": true, "via": ["Q"]},
+    "dash_reliant": {"core": true, "via": ["Q"]},
+    "tank_shred": {"core": true, "via": ["R"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Blitzcrank": {
+   "name": "Blitzcrank",
+   "tags": {
+    "pick": {"core": true, "via": ["Q"]},
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "early_game": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Brand": {
+   "name": "Brand",
+   "tags": {
+    "zone_control": {"core": false, "via": ["W", "R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "tank_shred": {"core": true, "via": ["P"]},
+    "early_game": {"core": false}
+   }
+  },
+  "Braum": {
+   "name": "Braum",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "disengage": {"core": true, "via": ["Q", "R"]},
+    "ally_save": {"core": false, "via": ["W", "E"]},
+    "anti_projectile": {"core": true, "via": ["E"]},
+    "early_game": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Briar": {
+   "name": "Briar",
+   "tags": {
+    "pick": {"core": false, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["Q"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q", "W", "R"]},
+    "global_presence": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "early_game": {"core": false}
+   }
+  },
+  "Caitlyn": {
+   "name": "Caitlyn",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["W"]},
+    "waveclear": {"core": false},
+    "siege": {"core": true},
+    "poke": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "Camille": {
+   "name": "Camille",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "pick": {"core": true, "via": ["E", "R"]},
+    "dash": {"core": true, "via": ["E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "antidash": {"core": false, "via": ["R"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "split_push": {"core": true},
+    "burst": {"core": false},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Cassiopeia": {
+   "name": "Cassiopeia",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "antidash": {"core": true, "via": ["W"]},
+    "disengage": {"core": false, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["W"]},
+    "waveclear": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Chogath": {
+   "name": "Cho'Gath",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["Q"]},
+    "objective_secure": {"core": true, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Corki": {
+   "name": "Corki",
+   "tags": {
+    "dash": {"core": false, "via": ["W"]},
+    "waveclear": {"core": true},
+    "siege": {"core": false},
+    "poke": {"core": true},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Darius": {
+   "name": "Darius",
+   "tags": {
+    "tank_shred": {"core": false, "via": ["R"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Diana": {
+   "name": "Diana",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "burst": {"core": true}
+   }
+  },
+  "DrMundo": {
+   "name": "Dr. Mundo",
+   "tags": {
+    "cc_immunity": {"core": true, "via": ["P"]},
+    "scaling": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Draven": {
+   "name": "Draven",
+   "tags": {
+    "disengage": {"core": false, "via": ["E"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Ekko": {
+   "name": "Ekko",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["W"]},
+    "dash": {"core": false, "via": ["E", "R"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true}
+   }
+  },
+  "Elise": {
+   "name": "Elise",
+   "tags": {
+    "pick": {"core": true, "via": ["E"]},
+    "dash": {"core": false, "via": ["Q", "E"]},
+    "untargetable": {"core": true, "via": ["E"]},
+    "burst": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "Evelynn": {
+   "name": "Evelynn",
+   "tags": {
+    "pick": {"core": true, "via": ["W"]},
+    "dash": {"core": false, "via": ["E", "R"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "stealth": {"core": true, "via": ["P"]},
+    "burst": {"core": true},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Ezreal": {
+   "name": "Ezreal",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "poke": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Fiddlesticks": {
+   "name": "Fiddlesticks",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["Q"]},
+    "aoe_cc": {"core": false, "via": ["Q"]},
+    "dash": {"core": false, "via": ["R"]},
+    "disengage": {"core": false, "via": ["Q"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "burst": {"core": true}
+   }
+  },
+  "Fiora": {
+   "name": "Fiora",
+   "tags": {
+    "dash": {"core": true, "via": ["Q"]},
+    "dash_reliant": {"core": false, "via": ["Q"]},
+    "cc_immunity": {"core": true, "via": ["W"]},
+    "anti_auto": {"core": false, "via": ["W"]},
+    "split_push": {"core": true},
+    "tank_shred": {"core": true, "via": ["P"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Fizz": {
+   "name": "Fizz",
+   "tags": {
+    "dash": {"core": true, "via": ["Q", "E"]},
+    "dash_reliant": {"core": false, "via": ["Q", "E"]},
+    "untargetable": {"core": true, "via": ["E"]},
+    "burst": {"core": true}
+   }
+  },
+  "Galio": {
+   "name": "Galio",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["W", "R"]},
+    "dash": {"core": false, "via": ["E", "R"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "early_game": {"core": false},
+    "frontline": {"core": true},
+    "enabler": {"core": false, "via": ["R"]}
+   }
+  },
+  "Gangplank": {
+   "name": "Gangplank",
+   "tags": {
+    "cc_immunity": {"core": true, "via": ["W"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["E", "R"]},
+    "waveclear": {"core": true},
+    "split_push": {"core": false},
+    "poke": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Garen": {
+   "name": "Garen",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["Q"]},
+    "split_push": {"core": false},
+    "burst": {"core": false},
+    "tank_shred": {"core": true, "via": ["R"]},
+    "early_game": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Gnar": {
+   "name": "Gnar",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "split_push": {"core": false},
+    "poke": {"core": false},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Gragas": {
+   "name": "Gragas",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "disengage": {"core": true, "via": ["E", "R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Graves": {
+   "name": "Graves",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Gwen": {
+   "name": "Gwen",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "untargetable": {"core": true, "via": ["W"]},
+    "anti_projectile": {"core": false, "via": ["W"]},
+    "anti_auto": {"core": false, "via": ["W"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": true},
+    "tank_shred": {"core": true, "via": ["P"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Hecarim": {
+   "name": "Hecarim",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E", "R"]},
+    "frontline": {"core": false}
+   }
+  },
+  "Heimerdinger": {
+   "name": "Heimerdinger",
+   "tags": {
+    "disengage": {"core": false, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["Q"]},
+    "waveclear": {"core": true},
+    "siege": {"core": true, "via": ["Q"]},
+    "poke": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Hwei": {
+   "name": "Hwei",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["Q", "E"]},
+    "waveclear": {"core": true},
+    "poke": {"core": true},
+    "scaling": {"core": false},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Illaoi": {
+   "name": "Illaoi",
+   "tags": {
+    "dash": {"core": false, "via": ["W"]},
+    "zone_control": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Irelia": {
+   "name": "Irelia",
+   "tags": {
+    "dash": {"core": true, "via": ["Q"]},
+    "dash_reliant": {"core": true, "via": ["Q"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "scaling": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Ivern": {
+   "name": "Ivern",
+   "tags": {
+    "dash": {"core": false, "via": ["Q"]},
+    "ally_save": {"core": false, "via": ["E"]},
+    "zone_control": {"core": false, "via": ["W"]},
+    "early_game": {"core": false},
+    "enabler": {"core": true, "via": ["E"]}
+   }
+  },
+  "Janna": {
+   "name": "Janna",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["Q", "R"]},
+    "antidash": {"core": false, "via": ["Q"]},
+    "disengage": {"core": true, "via": ["Q", "R"]},
+    "ally_save": {"core": false, "via": ["R"]},
+    "enabler": {"core": true, "via": ["E"]}
+   }
+  },
+  "JarvanIV": {
+   "name": "Jarvan IV",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "Q", "R"]},
+    "aoe_cc": {"core": false, "via": ["Q"]},
+    "dash": {"core": false, "via": ["E", "Q", "R"]},
+    "dash_reliant": {"core": true, "via": ["E", "Q"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "burst": {"core": false},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Jax": {
+   "name": "Jax",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "anti_auto": {"core": true, "via": ["E"]},
+    "split_push": {"core": true},
+    "scaling": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Jayce": {
+   "name": "Jayce",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "waveclear": {"core": true},
+    "siege": {"core": true},
+    "split_push": {"core": false},
+    "poke": {"core": true},
+    "burst": {"core": false},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "early_game": {"core": true}
+   }
+  },
+  "Jhin": {
+   "name": "Jhin",
+   "tags": {
+    "pick": {"core": true, "via": ["W"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["E"]},
+    "poke": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Jinx": {
+   "name": "Jinx",
+   "tags": {
+    "antidash": {"core": false, "via": ["E"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "siege": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "KSante": {
+   "name": "K'Sante",
+   "tags": {
+    "dash": {"core": true, "via": ["W", "E", "R"]},
+    "cc_immunity": {"core": false, "via": ["W"]},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["P"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Kaisa": {
+   "name": "Kai'Sa",
+   "tags": {
+    "dash": {"core": false, "via": ["R"]},
+    "stealth": {"core": false, "via": ["E"]},
+    "poke": {"core": false},
+    "tank_shred": {"core": false, "via": ["P"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Kalista": {
+   "name": "Kalista",
+   "tags": {
+    "dash": {"core": true, "via": ["P"]},
+    "dash_reliant": {"core": true, "via": ["P"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "objective_secure": {"core": true, "via": ["E"]},
+    "early_game": {"core": true}
+   }
+  },
+  "Karma": {
+   "name": "Karma",
+   "tags": {
+    "pick": {"core": false, "via": ["W"]},
+    "point_click_cc": {"core": false, "via": ["W"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "waveclear": {"core": true},
+    "poke": {"core": true},
+    "early_game": {"core": true},
+    "enabler": {"core": true, "via": ["E"]}
+   }
+  },
+  "Karthus": {
+   "name": "Karthus",
+   "tags": {
+    "global_ult": {"core": true, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["W", "E"]},
+    "waveclear": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "Kassadin": {
+   "name": "Kassadin",
+   "tags": {
+    "dash": {"core": true, "via": ["R"]},
+    "dash_reliant": {"core": true, "via": ["R"]},
+    "burst": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "Katarina": {
+   "name": "Katarina",
+   "tags": {
+    "dash": {"core": true, "via": ["E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "burst": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Kayle": {
+   "name": "Kayle",
+   "tags": {
+    "untargetable": {"core": true, "via": ["R"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "split_push": {"core": false},
+    "scaling": {"core": true},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Kayn": {
+   "name": "Kayn",
+   "tags": {
+    "dash": {"core": false, "via": ["Q"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "burst": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Kennen": {
+   "name": "Kennen",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["E", "R"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Khazix": {
+   "name": "Kha'Zix",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "stealth": {"core": true, "via": ["R"]},
+    "burst": {"core": true}
+   }
+  },
+  "Kindred": {
+   "name": "Kindred",
+   "tags": {
+    "dash": {"core": false, "via": ["Q"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "objective_secure": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Kled": {
+   "name": "Kled",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "pick": {"core": false, "via": ["Q"]},
+    "dash": {"core": false, "via": ["E", "R"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "global_presence": {"core": false, "via": ["R"]},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["W"]},
+    "early_game": {"core": true}
+   }
+  },
+  "KogMaw": {
+   "name": "Kog'Maw",
+   "tags": {
+    "siege": {"core": true},
+    "poke": {"core": true},
+    "tank_shred": {"core": true, "via": ["W"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Leblanc": {
+   "name": "LeBlanc",
+   "tags": {
+    "pick": {"core": true, "via": ["E"]},
+    "dash": {"core": true, "via": ["W", "R"]},
+    "dash_reliant": {"core": true, "via": ["W"]},
+    "burst": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "LeeSin": {
+   "name": "Lee Sin",
+   "tags": {
+    "pick": {"core": true, "via": ["Q", "R"]},
+    "point_click_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": true, "via": ["Q", "W"]},
+    "dash_reliant": {"core": true, "via": ["Q", "W"]},
+    "disengage": {"core": false, "via": ["R"]},
+    "isolate": {"core": false, "via": ["R"]},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Leona": {
+   "name": "Leona",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "pick": {"core": false, "via": ["E"]},
+    "point_click_cc": {"core": false, "via": ["Q"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "early_game": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Lillia": {
+   "name": "Lillia",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "tank_shred": {"core": true, "via": ["P"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Lissandra": {
+   "name": "Lissandra",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "pick": {"core": false, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["W", "R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Locke": {
+   "name": "Locke",
+   "tags": {
+    "dash": {"core": true, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "burst": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Lucian": {
+   "name": "Lucian",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": false, "via": ["E"]},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Lulu": {
+   "name": "Lulu",
+   "tags": {
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "disengage": {"core": true, "via": ["W", "R"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "anti_auto": {"core": false, "via": ["W"]},
+    "poke": {"core": false},
+    "scaling": {"core": false},
+    "early_game": {"core": false},
+    "enabler": {"core": true, "via": ["W", "E", "R"]}
+   }
+  },
+  "Lux": {
+   "name": "Lux",
+   "tags": {
+    "pick": {"core": false, "via": ["Q"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": true},
+    "burst": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Malphite": {
+   "name": "Malphite",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["R"]},
+    "anti_auto": {"core": true, "via": ["E"]},
+    "burst": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Malzahar": {
+   "name": "Malzahar",
+   "tags": {
+    "point_click_cc": {"core": true, "via": ["R"]},
+    "cc_immunity": {"core": true, "via": ["P"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["W"]},
+    "waveclear": {"core": true},
+    "tank_shred": {"core": false, "via": ["R"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Maokai": {
+   "name": "Maokai",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["W", "R"]},
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "aoe_cc": {"core": true, "via": ["Q", "R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "disengage": {"core": true, "via": ["R"]},
+    "untargetable": {"core": false, "via": ["W"]},
+    "zone_control": {"core": false, "via": ["E"]},
+    "early_game": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "MasterYi": {
+   "name": "Master Yi",
+   "tags": {
+    "dash": {"core": false, "via": ["Q"]},
+    "untargetable": {"core": true, "via": ["Q"]},
+    "split_push": {"core": false},
+    "tank_shred": {"core": true, "via": ["E"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Mel": {
+   "name": "Mel",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "anti_projectile": {"core": true, "via": ["W"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": true},
+    "burst": {"core": false},
+    "scaling": {"core": false},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Milio": {
+   "name": "Milio",
+   "tags": {
+    "disengage": {"core": true, "via": ["Q"]},
+    "cc_immunity": {"core": true, "via": ["R"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "scaling": {"core": false},
+    "enabler": {"core": true, "via": ["W", "E"]}
+   }
+  },
+  "MissFortune": {
+   "name": "Miss Fortune",
+   "tags": {
+    "zone_control": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "MonkeyKing": {
+   "name": "Wukong",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["W", "E"]},
+    "stealth": {"core": false, "via": ["W"]},
+    "burst": {"core": false},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "early_game": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Mordekaiser": {
+   "name": "Mordekaiser",
+   "tags": {
+    "isolate": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["P"]},
+    "scaling": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Morgana": {
+   "name": "Morgana",
+   "tags": {
+    "pick": {"core": true, "via": ["Q"]},
+    "point_click_cc": {"core": false, "via": ["R"]},
+    "cc_immunity": {"core": true, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["E"]},
+    "zone_control": {"core": false, "via": ["W"]},
+    "waveclear": {"core": true}
+   }
+  },
+  "Naafiri": {
+   "name": "Naafiri",
+   "tags": {
+    "dash": {"core": true, "via": ["E", "R"]},
+    "dash_reliant": {"core": false, "via": ["E", "R"]},
+    "untargetable": {"core": false, "via": ["W"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "Nami": {
+   "name": "Nami",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["Q", "R"]},
+    "disengage": {"core": true, "via": ["Q", "R"]},
+    "poke": {"core": false},
+    "early_game": {"core": true},
+    "enabler": {"core": true, "via": ["W", "E"]}
+   }
+  },
+  "Nasus": {
+   "name": "Nasus",
+   "tags": {
+    "anti_auto": {"core": true, "via": ["W"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": true},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Nautilus": {
+   "name": "Nautilus",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["Q", "R"]},
+    "pick": {"core": true, "via": ["Q"]},
+    "point_click_cc": {"core": true, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "early_game": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Neeko": {
+   "name": "Neeko",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "pick": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "stealth": {"core": false, "via": ["P", "W"]},
+    "burst": {"core": false}
+   }
+  },
+  "Nidalee": {
+   "name": "Nidalee",
+   "tags": {
+    "pick": {"core": false, "via": ["W"]},
+    "dash": {"core": true, "via": ["W"]},
+    "poke": {"core": true},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Nilah": {
+   "name": "Nilah",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": true, "via": ["E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "ally_save": {"core": false, "via": ["W"]},
+    "anti_auto": {"core": true, "via": ["W"]},
+    "scaling": {"core": true},
+    "enabler": {"core": false, "via": ["P"]}
+   }
+  },
+  "Nocturne": {
+   "name": "Nocturne",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["E"]},
+    "dash": {"core": false, "via": ["R"]},
+    "cc_immunity": {"core": true, "via": ["W"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "burst": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "Nunu": {
+   "name": "Nunu & Willump",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["W"]},
+    "aoe_cc": {"core": false, "via": ["W", "E"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "objective_secure": {"core": true, "via": ["Q"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Olaf": {
+   "name": "Olaf",
+   "tags": {
+    "cc_immunity": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Orianna": {
+   "name": "Orianna",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "disengage": {"core": false, "via": ["W"]},
+    "ally_save": {"core": false, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["Q", "W", "R"]},
+    "waveclear": {"core": true},
+    "poke": {"core": false},
+    "burst": {"core": false},
+    "scaling": {"core": false},
+    "enabler": {"core": false, "via": ["W", "E"]}
+   }
+  },
+  "Ornn": {
+   "name": "Ornn",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "zone_control": {"core": false, "via": ["Q"]},
+    "scaling": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Pantheon": {
+   "name": "Pantheon",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["W", "R"]},
+    "pick": {"core": false, "via": ["W", "R"]},
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "dash": {"core": false, "via": ["W", "R"]},
+    "anti_projectile": {"core": false, "via": ["E"]},
+    "anti_auto": {"core": false, "via": ["E"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "burst": {"core": false},
+    "early_game": {"core": true}
+   }
+  },
+  "Poppy": {
+   "name": "Poppy",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "antidash": {"core": true, "via": ["W"]},
+    "disengage": {"core": true, "via": ["E", "R"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "early_game": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Pyke": {
+   "name": "Pyke",
+   "tags": {
+    "pick": {"core": true, "via": ["Q", "E"]},
+    "dash": {"core": false, "via": ["E"]},
+    "stealth": {"core": true, "via": ["W"]},
+    "burst": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "Qiyana": {
+   "name": "Qiyana",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": true, "via": ["W", "E"]},
+    "dash_reliant": {"core": true, "via": ["W", "E"]},
+    "stealth": {"core": false, "via": ["Q"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "Quinn": {
+   "name": "Quinn",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["E"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "split_push": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Rakan": {
+   "name": "Rakan",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["W", "R"]},
+    "aoe_cc": {"core": true, "via": ["W", "R"]},
+    "dash": {"core": true, "via": ["W", "E"]},
+    "dash_reliant": {"core": true, "via": ["W", "E"]},
+    "ally_save": {"core": false, "via": ["E"]},
+    "enabler": {"core": true, "via": ["E"]}
+   }
+  },
+  "Rammus": {
+   "name": "Rammus",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["Q", "R"]},
+    "point_click_cc": {"core": true, "via": ["E"]},
+    "dash": {"core": false, "via": ["R"]},
+    "global_presence": {"core": false, "via": ["Q"]},
+    "frontline": {"core": true}
+   }
+  },
+  "RekSai": {
+   "name": "Rek'Sai",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "global_presence": {"core": false, "via": ["E"]},
+    "burst": {"core": false},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "early_game": {"core": true}
+   }
+  },
+  "Rell": {
+   "name": "Rell",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["W", "R"]},
+    "aoe_cc": {"core": true, "via": ["W", "R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "dash_reliant": {"core": false, "via": ["W"]},
+    "early_game": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Renata": {
+   "name": "Renata Glasc",
+   "tags": {
+    "pick": {"core": false, "via": ["Q"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "disengage": {"core": true, "via": ["R"]},
+    "ally_save": {"core": true, "via": ["W"]},
+    "enabler": {"core": true, "via": ["W", "E"]}
+   }
+  },
+  "Renekton": {
+   "name": "Renekton",
+   "tags": {
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "dash": {"core": true, "via": ["E"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "burst": {"core": false},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Rengar": {
+   "name": "Rengar",
+   "tags": {
+    "pick": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["P"]},
+    "cc_immunity": {"core": false, "via": ["W"]},
+    "stealth": {"core": true, "via": ["R"]},
+    "burst": {"core": true}
+   }
+  },
+  "Riven": {
+   "name": "Riven",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["W"]},
+    "dash": {"core": true, "via": ["Q", "E"]},
+    "dash_reliant": {"core": true, "via": ["Q", "E"]},
+    "split_push": {"core": false},
+    "burst": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Rumble": {
+   "name": "Rumble",
+   "tags": {
+    "zone_control": {"core": true, "via": ["R"]},
+    "waveclear": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "Ryze": {
+   "name": "Ryze",
+   "tags": {
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "waveclear": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "Samira": {
+   "name": "Samira",
+   "tags": {
+    "dash": {"core": true, "via": ["P", "E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "anti_projectile": {"core": true, "via": ["W"]},
+    "burst": {"core": false},
+    "scaling": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Sejuani": {
+   "name": "Sejuani",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["Q", "R"]},
+    "pick": {"core": false, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "dash_reliant": {"core": false, "via": ["Q"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Senna": {
+   "name": "Senna",
+   "tags": {
+    "pick": {"core": false, "via": ["W"]},
+    "ally_save": {"core": false, "via": ["R"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "stealth": {"core": true, "via": ["E"]},
+    "siege": {"core": false},
+    "poke": {"core": true},
+    "scaling": {"core": true},
+    "enabler": {"core": false, "via": ["Q", "R"]}
+   }
+  },
+  "Seraphine": {
+   "name": "Seraphine",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "disengage": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "scaling": {"core": false},
+    "enabler": {"core": true, "via": ["W"]}
+   }
+  },
+  "Sett": {
+   "name": "Sett",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "point_click_cc": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "isolate": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["W"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Shaco": {
+   "name": "Shaco",
+   "tags": {
+    "dash": {"core": false, "via": ["Q"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "stealth": {"core": true, "via": ["Q"]},
+    "zone_control": {"core": false, "via": ["W"]},
+    "burst": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Shen": {
+   "name": "Shen",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "anti_auto": {"core": true, "via": ["W"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "split_push": {"core": false},
+    "frontline": {"core": true},
+    "enabler": {"core": false, "via": ["R"]}
+   }
+  },
+  "Shyvana": {
+   "name": "Shyvana",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["Q"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Singed": {
+   "name": "Singed",
+   "tags": {
+    "point_click_cc": {"core": true, "via": ["E"]},
+    "antidash": {"core": true, "via": ["W"]},
+    "zone_control": {"core": false, "via": ["Q"]},
+    "waveclear": {"core": true},
+    "split_push": {"core": false},
+    "scaling": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Sion": {
+   "name": "Sion",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["Q", "R"]},
+    "cc_immunity": {"core": false, "via": ["R"]},
+    "global_presence": {"core": false, "via": ["R"]},
+    "waveclear": {"core": true},
+    "split_push": {"core": true},
+    "scaling": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Sivir": {
+   "name": "Sivir",
+   "tags": {
+    "disengage": {"core": false, "via": ["R"]},
+    "cc_immunity": {"core": true, "via": ["E"]},
+    "waveclear": {"core": true},
+    "siege": {"core": false},
+    "scaling": {"core": false},
+    "enabler": {"core": true, "via": ["R"]}
+   }
+  },
+  "Skarner": {
+   "name": "Skarner",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "pick": {"core": true, "via": ["E", "R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Smolder": {
+   "name": "Smolder",
+   "tags": {
+    "waveclear": {"core": false},
+    "siege": {"core": false},
+    "poke": {"core": false},
+    "tank_shred": {"core": true, "via": ["Q"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Sona": {
+   "name": "Sona",
+   "tags": {
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "poke": {"core": false},
+    "scaling": {"core": true},
+    "enabler": {"core": true, "via": ["W", "E"]}
+   }
+  },
+  "Soraka": {
+   "name": "Soraka",
+   "tags": {
+    "disengage": {"core": false, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "global_ult": {"core": true, "via": ["R"]},
+    "enabler": {"core": true, "via": ["W"]}
+   }
+  },
+  "Swain": {
+   "name": "Swain",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "scaling": {"core": false},
+    "frontline": {"core": true}
+   }
+  },
+  "Sylas": {
+   "name": "Sylas",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "dash": {"core": true, "via": ["E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "burst": {"core": false}
+   }
+  },
+  "Syndra": {
+   "name": "Syndra",
+   "tags": {
+    "pick": {"core": true, "via": ["E"]},
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "waveclear": {"core": false},
+    "poke": {"core": false},
+    "burst": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "TahmKench": {
+   "name": "Tahm Kench",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Taliyah": {
+   "name": "Taliyah",
+   "tags": {
+    "antidash": {"core": true, "via": ["E"]},
+    "disengage": {"core": true, "via": ["W", "E"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["E", "R"]},
+    "waveclear": {"core": true},
+    "early_game": {"core": true}
+   }
+  },
+  "Talon": {
+   "name": "Talon",
+   "tags": {
+    "dash": {"core": true, "via": ["Q", "E"]},
+    "global_presence": {"core": false, "via": ["E"]},
+    "stealth": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "Taric": {
+   "name": "Taric",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["E"]},
+    "untargetable": {"core": false, "via": ["R"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "frontline": {"core": false},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Teemo": {
+   "name": "Teemo",
+   "tags": {
+    "anti_auto": {"core": true, "via": ["Q"]},
+    "stealth": {"core": true, "via": ["P"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "poke": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Thresh": {
+   "name": "Thresh",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["Q"]},
+    "pick": {"core": true, "via": ["Q"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "disengage": {"core": true, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["W"]},
+    "zone_control": {"core": false, "via": ["R"]},
+    "early_game": {"core": false},
+    "frontline": {"core": false},
+    "enabler": {"core": false, "via": ["W"]}
+   }
+  },
+  "Tristana": {
+   "name": "Tristana",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["W"]},
+    "dash_reliant": {"core": false, "via": ["W"]},
+    "disengage": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "siege": {"core": true, "via": ["E"]},
+    "burst": {"core": false},
+    "scaling": {"core": false},
+    "early_game": {"core": false}
+   }
+  },
+  "Trundle": {
+   "name": "Trundle",
+   "tags": {
+    "disengage": {"core": false, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["E"]},
+    "split_push": {"core": true},
+    "tank_shred": {"core": true, "via": ["R"]},
+    "early_game": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Tryndamere": {
+   "name": "Tryndamere",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "anti_auto": {"core": false, "via": ["W"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "TwistedFate": {
+   "name": "Twisted Fate",
+   "tags": {
+    "pick": {"core": true, "via": ["W", "R"]},
+    "point_click_cc": {"core": true, "via": ["W"]},
+    "dash": {"core": false, "via": ["R"]},
+    "global_presence": {"core": true, "via": ["R"]},
+    "waveclear": {"core": true},
+    "split_push": {"core": false},
+    "burst": {"core": false}
+   }
+  },
+  "Twitch": {
+   "name": "Twitch",
+   "tags": {
+    "stealth": {"core": true, "via": ["Q"]},
+    "siege": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Udyr": {
+   "name": "Udyr",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "cc_immunity": {"core": false, "via": ["E"]},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["R"]},
+    "early_game": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Urgot": {
+   "name": "Urgot",
+   "tags": {
+    "pick": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "isolate": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": false},
+    "early_game": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Varus": {
+   "name": "Varus",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "siege": {"core": false},
+    "poke": {"core": true},
+    "tank_shred": {"core": true, "via": ["W"]},
+    "early_game": {"core": false}
+   }
+  },
+  "Vayne": {
+   "name": "Vayne",
+   "tags": {
+    "point_click_cc": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["Q"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "stealth": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": true, "via": ["W"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Veigar": {
+   "name": "Veigar",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["E"]},
+    "antidash": {"core": false, "via": ["E"]},
+    "disengage": {"core": true, "via": ["E"]},
+    "zone_control": {"core": true, "via": ["E"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true},
+    "scaling": {"core": true}
+   }
+  },
+  "Velkoz": {
+   "name": "Vel'Koz",
+   "tags": {
+    "disengage": {"core": false, "via": ["E"]},
+    "waveclear": {"core": false},
+    "poke": {"core": true},
+    "tank_shred": {"core": false, "via": ["P"]}
+   }
+  },
+  "Vex": {
+   "name": "Vex",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["P"]},
+    "dash": {"core": false, "via": ["R"]},
+    "antidash": {"core": true, "via": ["P"]},
+    "disengage": {"core": true, "via": ["P"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true}
+   }
+  },
+  "Vi": {
+   "name": "Vi",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["Q", "R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q", "R"]},
+    "burst": {"core": false},
+    "early_game": {"core": false},
+    "frontline": {"core": false}
+   }
+  },
+  "Viego": {
+   "name": "Viego",
+   "tags": {
+    "dash": {"core": false, "via": ["W", "R"]},
+    "stealth": {"core": false, "via": ["E"]},
+    "tank_shred": {"core": true, "via": ["Q"]},
+    "scaling": {"core": true}
+   }
+  },
+  "Viktor": {
+   "name": "Viktor",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["W"]},
+    "disengage": {"core": false, "via": ["W"]},
+    "zone_control": {"core": true, "via": ["W", "R"]},
+    "waveclear": {"core": true},
+    "poke": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Vladimir": {
+   "name": "Vladimir",
+   "tags": {
+    "untargetable": {"core": true, "via": ["W"]},
+    "waveclear": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Volibear": {
+   "name": "Volibear",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "point_click_cc": {"core": false, "via": ["Q"]},
+    "dash": {"core": false, "via": ["R"]},
+    "split_push": {"core": false},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Warwick": {
+   "name": "Warwick",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "pick": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["Q", "R"]},
+    "isolate": {"core": true, "via": ["R"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Xayah": {
+   "name": "Xayah",
+   "tags": {
+    "untargetable": {"core": true, "via": ["R"]},
+    "waveclear": {"core": true},
+    "scaling": {"core": false}
+   }
+  },
+  "Xerath": {
+   "name": "Xerath",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "waveclear": {"core": false},
+    "siege": {"core": false},
+    "poke": {"core": true},
+    "burst": {"core": false}
+   }
+  },
+  "XinZhao": {
+   "name": "Xin Zhao",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "point_click_cc": {"core": false, "via": ["Q"]},
+    "aoe_cc": {"core": false, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "disengage": {"core": true, "via": ["R"]},
+    "anti_projectile": {"core": false, "via": ["R"]},
+    "early_game": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Yasuo": {
+   "name": "Yasuo",
+   "tags": {
+    "dash": {"core": true, "via": ["E", "R"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "anti_projectile": {"core": true, "via": ["W"]},
+    "waveclear": {"core": false},
+    "scaling": {"core": false}
+   }
+  },
+  "Yone": {
+   "name": "Yone",
+   "tags": {
+    "hard_engage": {"core": false, "via": ["R"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": true, "via": ["Q", "E", "R"]},
+    "dash_reliant": {"core": false, "via": ["E", "R"]},
+    "waveclear": {"core": false},
+    "tank_shred": {"core": false, "via": ["W"]},
+    "scaling": {"core": false}
+   }
+  },
+  "Yorick": {
+   "name": "Yorick",
+   "tags": {
+    "zone_control": {"core": false, "via": ["W"]},
+    "waveclear": {"core": false},
+    "split_push": {"core": true},
+    "frontline": {"core": false}
+   }
+  },
+  "Yunara": {
+   "name": "Yunara",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "waveclear": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Yuumi": {
+   "name": "Yuumi",
+   "tags": {
+    "dash": {"core": false, "via": ["W"]},
+    "untargetable": {"core": true, "via": ["W"]},
+    "scaling": {"core": false},
+    "enabler": {"core": true, "via": ["W", "E"]}
+   }
+  },
+  "Zaahen": {
+   "name": "Zaahen",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "split_push": {"core": false},
+    "tank_shred": {"core": false, "via": ["E"]},
+    "scaling": {"core": true},
+    "frontline": {"core": true}
+   }
+  },
+  "Zac": {
+   "name": "Zac",
+   "tags": {
+    "hard_engage": {"core": true, "via": ["E", "R"]},
+    "pick": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "dash": {"core": false, "via": ["E"]},
+    "dash_reliant": {"core": true, "via": ["E"]},
+    "frontline": {"core": true}
+   }
+  },
+  "Zed": {
+   "name": "Zed",
+   "tags": {
+    "dash": {"core": true, "via": ["W", "R"]},
+    "untargetable": {"core": true, "via": ["R"]},
+    "waveclear": {"core": false},
+    "burst": {"core": true},
+    "early_game": {"core": false}
+   }
+  },
+  "Zeri": {
+   "name": "Zeri",
+   "tags": {
+    "dash": {"core": false, "via": ["E"]},
+    "waveclear": {"core": false},
+    "scaling": {"core": true}
+   }
+  },
+  "Ziggs": {
+   "name": "Ziggs",
+   "tags": {
+    "dash": {"core": false, "via": ["W"]},
+    "disengage": {"core": false, "via": ["W"]},
+    "global_ult": {"core": false, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["E", "R"]},
+    "waveclear": {"core": true},
+    "siege": {"core": true, "via": ["W"]},
+    "poke": {"core": true}
+   }
+  },
+  "Zilean": {
+   "name": "Zilean",
+   "tags": {
+    "aoe_cc": {"core": false, "via": ["Q"]},
+    "disengage": {"core": false, "via": ["E"]},
+    "ally_save": {"core": true, "via": ["R"]},
+    "enabler": {"core": true, "via": ["E"]}
+   }
+  },
+  "Zoe": {
+   "name": "Zoe",
+   "tags": {
+    "pick": {"core": true, "via": ["E"]},
+    "dash": {"core": false, "via": ["R"]},
+    "poke": {"core": true},
+    "burst": {"core": true}
+   }
+  },
+  "Zyra": {
+   "name": "Zyra",
+   "tags": {
+    "pick": {"core": false, "via": ["E"]},
+    "aoe_cc": {"core": true, "via": ["R"]},
+    "disengage": {"core": false, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["W", "R"]},
+    "poke": {"core": false},
+    "early_game": {"core": false}
+   }
+  }
+ }
+}

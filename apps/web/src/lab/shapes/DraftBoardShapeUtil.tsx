@@ -1,11 +1,11 @@
 import type { Board, DraftAction, Drafter } from "@c9/model";
 import { DRAFT_ORDER, type DraftStep } from "@c9/engine";
-import { BaseBoxShapeUtil, HTMLContainer, type RecordProps, stopEventPropagation, T, type TLShape } from "tldraw";
+import { BaseBoxShapeUtil, HTMLContainer, type RecordProps, T, type TLShape, type TLShapeUtilCanBindOpts } from "tldraw";
 import { iconFor, useChampions } from "../../data/champions";
 import { useDraftStore } from "../../store/draftStore";
 
-// A draft board on the Lab canvas. The shape stores only the board's id (plus size); the
-// board itself lives in the shared store and every move goes through the engine.
+// A draft laid out slot by slot, for reading only. Boards made before the freeform Lab still show
+// up this way, and T04 step 7 will use it as the "tidy view" of a container.
 
 export const DRAFT_BOARD = "draft-board";
 
@@ -32,9 +32,13 @@ export class DraftBoardShapeUtil extends BaseBoxShapeUtil<DraftBoardShape> {
     return false;
   }
 
+  override canBind({ bindingType }: TLShapeUtilCanBindOpts) {
+    return bindingType === "arrow";
+  }
+
   override component(shape: DraftBoardShape) {
     return (
-      <HTMLContainer style={{ width: shape.props.w, height: shape.props.h, pointerEvents: "all" }}>
+      <HTMLContainer style={{ width: shape.props.w, height: shape.props.h }}>
         <DraftBoardView boardId={shape.props.boardId} />
       </HTMLContainer>
     );
@@ -56,65 +60,28 @@ function sideOf(board: Board, drafter: Drafter) {
 
 function DraftBoardView({ boardId }: { boardId: string }) {
   const board = useDraftStore((s) => s.boards[boardId]);
-  const selected = useDraftStore((s) => s.selectedBoardId === boardId);
-  const message = useDraftStore((s) => (s.message?.boardId === boardId ? s.message : null));
-  const undo = useDraftStore((s) => s.undo);
-  const clear = useDraftStore((s) => s.clear);
-  const play = useDraftStore((s) => s.play);
   useChampions((s) => s.status); // re-render when icons arrive
 
-  if (!board) {
-    return <div className="board board-missing">This board's data is missing. Delete it and create a new one.</div>;
-  }
-
-  const next = DRAFT_ORDER[board.actions.length];
-  const done = !next;
-  const nextOwner = next ? (next.drafter === board.ourDrafter ? "us" : "them") : null;
+  if (!board) return <div className="board board-missing">This board's data is missing. Delete it.</div>;
 
   return (
-    <div className={`board${selected ? " board-selected" : ""}`}>
+    <div className="board">
       <header className="board-head">
         <span className="board-name">{board.name ?? "Untitled draft"}</span>
-        <span className="board-status">
-          {done
-            ? "Draft complete"
-            : `Step ${next.step}: ${nextOwner === "us" ? "our" : "their"} ${next.type}${next.label ? ` (${next.label})` : ""}`}
-        </span>
+        <span className="board-status">{board.actions.length} of 20 steps</span>
       </header>
       <div className="board-columns">
         {(["first", "second"] as const).map((drafter) => (
-          <DrafterColumn key={drafter} board={board} drafter={drafter} next={next} />
+          <DrafterColumn key={drafter} board={board} drafter={drafter} />
         ))}
       </div>
-      <footer className="board-foot">
-        {message ? (
-          <span className={`board-msg board-msg-${message.kind}`} role="status">
-            {message.text}
-          </span>
-        ) : (
-          <span className="board-hint">{selected ? "Pick from the palette to fill the highlighted slot." : "Select this board to fill it."}</span>
-        )}
-        <span className="board-actions">
-          <button type="button" onPointerDown={stopEventPropagation} disabled={next?.type !== "ban"} onClick={() => play(null, boardId)}>
-            Skip ban
-          </button>
-          <button type="button" onPointerDown={stopEventPropagation} disabled={board.actions.length === 0} onClick={() => undo(boardId)}>
-            Undo
-          </button>
-          <button type="button" onPointerDown={stopEventPropagation} disabled={board.actions.length === 0} onClick={() => clear(boardId)}>
-            Clear
-          </button>
-        </span>
-      </footer>
     </div>
   );
 }
 
-function DrafterColumn({ board, drafter, next }: { board: Board; drafter: Drafter; next: DraftStep | undefined }) {
+function DrafterColumn({ board, drafter }: { board: Board; drafter: Drafter }) {
   const { ours, side } = sideOf(board, drafter);
   const byStep = new Map<number, DraftAction>(board.actions.map((a) => [a.step, a]));
-  const bans = stepsFor(drafter, "ban");
-  const picks = stepsFor(drafter, "pick");
   const locked = ours ? board.lockedOut.us : board.lockedOut.them;
 
   return (
@@ -126,15 +93,15 @@ function DrafterColumn({ board, drafter, next }: { board: Board; drafter: Drafte
         </span>
       </h3>
       <div className="bans">
-        {bans.map((s, i) => (
-          <Slot key={s.step} step={s} action={byStep.get(s.step)} isNext={next?.step === s.step} gapBefore={i === 3} />
+        {stepsFor(drafter, "ban").map((s, i) => (
+          <Slot key={s.step} step={s} action={byStep.get(s.step)} gapBefore={i === 3} />
         ))}
       </div>
       <ol className="picks">
-        {picks.map((s) => (
+        {stepsFor(drafter, "pick").map((s) => (
           <li key={s.step}>
             <span className="pick-label">{s.label}</span>
-            <Slot step={s} action={byStep.get(s.step)} isNext={next?.step === s.step} wide />
+            <Slot step={s} action={byStep.get(s.step)} wide />
           </li>
         ))}
       </ol>
@@ -143,25 +110,23 @@ function DrafterColumn({ board, drafter, next }: { board: Board; drafter: Drafte
   );
 }
 
-function Slot(props: { step: DraftStep; action: DraftAction | undefined; isNext: boolean; wide?: boolean; gapBefore?: boolean }) {
-  const { step, action, isNext, wide, gapBefore } = props;
+function Slot(props: { step: DraftStep; action: DraftAction | undefined; wide?: boolean; gapBefore?: boolean }) {
+  const { step, action, wide, gapBefore } = props;
   const champ = action?.champion ?? null;
   const skipped = action !== undefined && champ === null;
   const icon = iconFor(champ);
-  const cls = [
-    "slot",
-    `slot-${step.type}`,
-    wide ? "slot-wide" : "",
-    isNext ? "slot-next" : "",
-    skipped ? "slot-skipped" : "",
-    gapBefore ? "slot-gap" : "",
-  ]
+  const cls = ["slot", `slot-${step.type}`, wide ? "slot-wide" : "", skipped ? "slot-skipped" : "", gapBefore ? "slot-gap" : ""]
     .filter(Boolean)
     .join(" ");
   return (
     <span className={cls} title={`Step ${step.step}`}>
       {icon && <img src={icon} alt="" draggable={false} />}
-      {wide || !icon ? <span className="slot-name">{slotText(champ, skipped, wide)}</span> : null}
+      {wide || !icon ? (
+        <span className="slot-name">
+          {slotText(champ, skipped, wide)}
+          {action?.role && <span className="slot-role"> · {action.role}</span>}
+        </span>
+      ) : null}
     </span>
   );
 }

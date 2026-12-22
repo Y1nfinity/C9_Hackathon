@@ -2,6 +2,60 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-21: T04 committed, merge path checked, T05-T08 specs
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** get local `main` and GitHub ready, and prepare the next tasks
+- **Did:** committed the T04 working tree (103 files); rehearsed the merges in a scratch clone (PR #3 into `main`, then `main` into T04: no conflicts, and T04 already holds everything in `main`); fast-forwarded local `main`; wrote specs T05-T08 and updated STATUS
+- **Checks:** on the exact committed content: typecheck, 127 engine + 65 web + 34 pipeline tests, build and `check-data` all pass
+- **Needed fixing by hand:** nothing
+- **Note:** the Planner specs build on the Lab's containers and arrows rather than the old board model; T06 proposes that playbooks point at containers instead of copying them, pending Alex's call
+
+### 2026-12-15: T04 steps 3-7 and T02b, the Lab finished
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** finish everything left in T03 and T04, then outline the route to `main`
+- **Did:** engine `reading.ts`, `versions.ts`, `compare.ts`, `tidy.ts`; side panel with readings, Fearless "already picked", versions, match data and opponent habits; arrow triggers drawn on the canvas; comparison table; pieces; draft board view and back; example canvas. Pipeline: splits by game of the series, champion pairs and ban pairs, bundles rebuilt with every existing number unchanged. Ten blank champions got the suggested core tags
+- **Checks:** typecheck and build clean; 127 engine, 65 web and 34 pipeline tests; 63 new browser checks plus the step 2 ones; about 60 frames a second with 60 icons. Stand-in icons were used, because Riot's server wasn't reachable. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex hasn't tried it
+- **Note:** adding a piece to a container crashed the canvas although typecheck and every unit test passed; only the browser run caught it
+
+### 2026-12-15: T04 step 2, the free canvas
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** two tag fixes, suggestions for the ten champions with no core tag, then build step 2 and remove the old slot-filling Lab
+- **Did:** champion tokens, containers, label bar and keys, yellow pen, arrows that join containers; `labSync.ts` keeps store and canvas in step; store version 4; `experiment.ts` started in the engine; old boards are read-only. Tag suggestions are in the T03a spec, not applied
+- **Checks:** typecheck and build clean; 95 engine and 50 web tests; 40 browser checks (labels, undo and redo, copies, delete, nesting, reload, an old save, two tabs, keyboard only); about 60 frames a second with 60 icons in 6 containers. Real champion icons weren't reachable from the test machine, so stand-in images were used. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex hasn't tried it
+- **Note:** unit tests passed from the start, and the browser run then found seven real problems, including black ink, strokes cut off at container edges, and a drag that moved the container instead of the icon
+
+### 2026-12-15: T04 step 1, kit tags imported and old design cleared out
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** import Alex's 29-tag file, and remove what the freeform redesign makes unnecessary
+- **Did:** `scripts/import-kit-tags.mjs` (`pnpm import-tags`), new `kitTags.json`, core/minor/opinion tags in the engine, palette and tag editor; store version 3. Removed the `Comp` type and its store actions and the 11 placeholder tags; updated AGENTS, README, design and the tldraw skill; archived Junie's old T04 plan
+- **Checks:** typecheck and build clean; 88 engine and 22 web tests; in a browser, a save made with the old build opened in the new one with its board and tag edits intact. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex still has to review the tags (193 core tags on the top 60 champions first)
+- **Note:** the old board stays until step 2, because removing it now would leave the Lab with nothing to use
+
+### 2026-12-15: T04 spec rewritten as a freeform Lab
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** rewrite the T04 spec around Alex's redesign: free champion icons, containers as draft experiments, yellow lines
+- **Did:** new `docs/tasks/T04-lab-cards.md` (7 steps); `docs/STATUS.md` decisions and queue updated; no code changed
+- **Checks:** container approach tried in a throwaway project on tldraw 4.5.12 (9 behaviours, all worked); T02b sample sizes measured on the real data
+- **Needed fixing by hand:** Alex rejected the slot-by-slot board as too restrictive and set the new direction
+- **Note:** the agent first planned around a tldraw class that only exists in newer versions, because the vendored docs are ahead of the installed package; checking the installed code caught it
+
+### 2026-12-15: T03/T04 audit
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`; the T04 code so far is Junie's (WebStorm)
+- **Asked for:** decide what is finished in T03 and T04 and what still needs building
+- **Did:** no code changes; progress and remaining work added to `docs/tasks/T04-lab-cards.md`, `docs/STATUS.md` updated
+- **Checks:** on a copy of the working tree: typecheck and build clean, 85 engine + 13 web + 30 pipeline tests pass; Playwright run of sketch mode, lines, copy, delete, undo and reload. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; 7 sketch and line fixes listed in the spec
+- **Note:** all tests were green while arrows drawn from a pick slot did nothing; only the browser run showed it
+
 ### 2026-12-14: T03 Lab draft board, palette and tag manager
 
 - **Agent:** Claude (claude.ai over the desktop bridge), for branch `t03-lab-board`
