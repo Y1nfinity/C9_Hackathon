@@ -29,5 +29,6 @@ export function importAll(text: string): void {
     // The snapshot type is internal to tldraw; the file was written by getSnapshot above.
     loadSnapshot(editor.store, { document: canvas as ReturnType<typeof getSnapshot>["document"] });
     editor.clearHistory();
+    editor.zoomToFit();
   }
 }
