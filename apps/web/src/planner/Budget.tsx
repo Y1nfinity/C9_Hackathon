@@ -1,6 +1,6 @@
 import type { Lockouts, SeriesGamePlan, SeriesPlan } from "@c9/model";
 import type { LeagueBundle, TeamBundle } from "../data/bundles";
-import { type BudgetChampion, budgetFor, type PlayerBudget, usedInSeries } from "./budget";
+import { type BudgetChampion, budgetFor, type PlayerBudget, usedInSeries } from "./readouts";
 import { Champ } from "./common";
 
 // What each player still has under Fearless. Tiers come from games played, never win rate: almost

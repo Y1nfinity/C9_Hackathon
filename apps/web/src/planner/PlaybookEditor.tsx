@@ -9,7 +9,7 @@ import { LineEditor } from "../lab/LineEditor";
 import { triggerText } from "../lab/lineText";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
-import { bucketOf } from "./budget";
+import { bucketOf } from "./readouts";
 import { Champ, Ev } from "./common";
 import { pathTo, type PlaybookView, usePlaybook } from "./playbookData";
 

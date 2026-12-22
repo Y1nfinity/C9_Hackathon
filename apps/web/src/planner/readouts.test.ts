@@ -1,7 +1,7 @@
 import type { Board, SeriesPlan } from "@c9/model";
 import { describe, expect, it } from "vitest";
 import type { Evidence, LeagueBundle, TeamBundle } from "../data/bundles";
-import { advisorOptions, budgetFor, bucketOf, contestedInGame, usedInSeries } from "./budget";
+import { advisorOptions, budgetFor, bucketOf, contestedInGame, usedInSeries } from "./readouts";
 
 const ev = (k: number, n: number): Evidence => ({ value: n === 0 ? null : k / n, k, n, lowEvidence: n < 5 });
 const window = { label: "16.15-16.17", patches: ["16.17", "16.16", "16.15"], games: 30 };

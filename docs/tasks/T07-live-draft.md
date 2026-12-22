@@ -9,7 +9,7 @@ One screen for draft day. The coach types bans and picks as they happen; the scr
 - `docs/STATUS.md`; `docs/tasks/T05-planner-series.md` and `T06-planner-playbook.md`, both "As built"
 - Skills: `draft-rules`, `stat-evidence`, `frontend-design`, `webapp-testing`, `build-log`
 - Engine: `branch.ts` (`matchBranch`), `playbook.ts` (`branchesOf`), `series.ts` (`seriesLockouts`, `withSeriesLocks`)
-- Web: `store/draftStore.ts` (`playGame`, `undoGame`, `clearGame` already enter a game's draft through the engine with the series locks), `planner/{SeriesView,GameEntry,PlaybookEditor,playbookData,budget}.ts*`, `nav.ts`
+- Web: `store/draftStore.ts` (`playGame`, `undoGame`, `clearGame` already enter a game's draft through the engine with the series locks), `planner/{SeriesView,GameEntry,PlaybookEditor,playbookData,readouts}.ts*`, `nav.ts`
 
 ## What already exists (don't rebuild it)
 - Entering a game's draft, legal moves only, with Fearless from earlier games: `playGame` and friends. Live mode is a second screen over the **same** `SeriesGamePlan.result`, not a second copy of the draft.

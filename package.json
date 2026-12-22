@@ -10,12 +10,13 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "test": "node scripts/check-file-names.mjs && pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "check-data": "node scripts/check-no-data.mjs",
     "import-tags": "node scripts/import-kit-tags.mjs",
     "sync-skills": "node scripts/sync-skills.mjs",
     "fetch-docs": "node scripts/fetch-tldraw-docs.mjs",
-    "prepare": "node scripts/setup-hooks.mjs && node scripts/sync-skills.mjs"
+    "prepare": "node scripts/setup-hooks.mjs && node scripts/sync-skills.mjs",
+    "check-names": "node scripts/check-file-names.mjs"
   }
 }

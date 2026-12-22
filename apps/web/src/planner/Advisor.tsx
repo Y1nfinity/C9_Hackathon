@@ -2,7 +2,7 @@ import type { SeriesGamePlan, SeriesPlan } from "@c9/model";
 import type { LeagueBundle, TeamBundle } from "../data/bundles";
 import { evidenceText } from "../lab/evidence";
 import { useDraftStore } from "../store/draftStore";
-import { advisorOptions, contestedInGame } from "./budget";
+import { advisorOptions, contestedInGame } from "./readouts";
 import { Champ, Ev } from "./common";
 
 // The four side and pick-order choices side by side. No score and no "recommended": the coach
