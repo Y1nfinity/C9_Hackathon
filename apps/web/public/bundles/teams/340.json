@@ -1947,5 +1947,7 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": []
 }

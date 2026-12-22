@@ -9,23 +9,23 @@
 - **Left out:** the source's "relations" (beats, pairs with), which are opinion too. One points to a tag that doesn't exist.
 
 ## How to review
-1. Work down the table. These 60 champions make up 86% of all picks in the data, with 193 core tags between them.
+1. Work down the table. These 60 champions make up 86% of all picks in the data, with 195 core tags between them.
 2. Fix mistakes in `data/champion_tags.json`.
 3. Add `"reviewed": true` next to the champion's `"name"`. The app stops showing "haven't been reviewed yet".
 4. Run `pnpm import-tags`, then `pnpm test`.
 
 ## Check these first
-- **No core tag, so nothing shows on the icon:** the ten champions in the table below.
+- **The ten champions below** had no core tag, and now have the suggested ones.
 - **Both Scaling and Early game:** Corki, Irelia, Kindred, Lulu, Samira, Tristana.
 - **Shyvana:** Hard engage is minor. Her 2026 rework gave her ultimate a fear, so it may be core.
 - **CC immunity:** Sion's ultimate counts, but Malphite's and Vi's don't. Pick one rule.
 
 - **Fixed Dec 15:** Zilean has AoE CC (Q), and Jarvan IV's dash lists E, Q and R.
 
-### Suggested core tags for the ten blank champions
-Not applied yet: Alex decides. Every one is already on the champion as a minor tag, so accepting it means changing `"core": false` to `true`. \* = opinion.
+### Core tags added for the ten blank champions
+Applied Dec 15, not reviewed. Each was already a minor tag; to undo one, change `"core": true` back to `false` and run `pnpm import-tags`. \* = opinion.
 
-| Champion | Suggested core | Why |
+| Champion | Core | Why |
 | --- | --- | --- |
 | Aatrox | AoE CC (Q), Early game* | Knock-ups in every fight, drafted to win lane |
 | Viego | Tank shred (Q), Scaling* | Percent-health hits and resets that grow with items |
@@ -89,7 +89,7 @@ Letters are the abilities behind the tag (P = passive). \* = opinion.
 | Annie | 165 | Hard engage (R), Point-and-click CC (P), AoE CC (R), Burst* | |
 | Maokai | 161 | Hard engage (W R), Point-and-click CC (W), AoE CC (Q R), Disengage (R), Frontline* | |
 | Jax | 158 | Anti-auto (E), Split push*, Scaling* | |
-| Aatrox | 157 | **none** | |
+| Aatrox | 157 | AoE CC (Q), Early game* | |
 | Sivir | 156 | CC immunity (E), Waveclear*, Enabler (R) | |
 | Trundle | 151 | Zone control (E), Split push*, Tank shred (R) | |
 | Nocturne | 149 | Pick threat (R), Point-and-click CC (E), CC immunity (W), Global presence (R), Burst* | |

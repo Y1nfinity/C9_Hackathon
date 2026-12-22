@@ -2580,5 +2580,28 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Bard",
+   "b": "Orianna",
+   "together": {
+    "value": 0.1481,
+    "k": 4,
+    "n": 27,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "Jarvan IV",
+   "together": {
+    "value": 0.1111,
+    "k": 3,
+    "n": 27,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

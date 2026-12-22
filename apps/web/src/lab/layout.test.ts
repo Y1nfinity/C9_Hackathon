@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Box, freeCell } from "./layout";
+import { besides, type Box, freeCell } from "./layout";
 
 const cell = { w: 100, h: 140 };
 const from = { x: 0, y: 0 };
@@ -17,5 +17,16 @@ describe("freeCell", () => {
 
   it("still works in a space narrower than one cell", () => {
     expect(freeCell([{ x: 0, y: 0, w: 50, h: 50 }], from, 40, cell)).toMatchObject({ x: 0, y: 140 });
+  });
+});
+
+describe("besides", () => {
+  const size = { w: 100, h: 50 };
+  const from = { x: 0, y: 0, w: 200, h: 100 };
+
+  it("goes to the right, then down past whatever is there", () => {
+    expect(besides(from, [from], size)).toEqual({ x: 330, y: 0 });
+    const a = { x: 330, y: 0, w: 100, h: 50 };
+    expect(besides(from, [from, a, { ...a, y: 100 }], size)).toEqual({ x: 330, y: 191 });
   });
 });

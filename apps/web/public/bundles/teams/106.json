@@ -1671,5 +1671,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Jayce",
+   "b": "Maokai",
+   "together": {
+    "value": 0.2,
+    "k": 3,
+    "n": 15,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-15: T04 steps 3-7 and T02b, the Lab finished
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`
+- **Asked for:** finish everything left in T03 and T04, then outline the route to `main`
+- **Did:** engine `reading.ts`, `versions.ts`, `compare.ts`, `tidy.ts`; side panel with readings, Fearless "already picked", versions, match data and opponent habits; arrow triggers drawn on the canvas; comparison table; pieces; draft board view and back; example canvas. Pipeline: splits by game of the series, champion pairs and ban pairs, bundles rebuilt with every existing number unchanged. Ten blank champions got the suggested core tags
+- **Checks:** typecheck and build clean; 127 engine, 65 web and 34 pipeline tests; 63 new browser checks plus the step 2 ones; about 60 frames a second with 60 icons. Stand-in icons were used, because Riot's server wasn't reachable. `pnpm check-data` not run (it calls git)
+- **Needed fixing by hand:** nothing yet; Alex hasn't tried it
+- **Note:** adding a piece to a container crashed the canvas although typecheck and every unit test passed; only the browser run caught it
+
 ### 2026-12-15: T04 step 2, the free canvas
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`

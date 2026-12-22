@@ -285,10 +285,10 @@
   "Aatrox": {
    "name": "Aatrox",
    "tags": {
-    "aoe_cc": {"core": false, "via": ["Q"]},
+    "aoe_cc": {"core": true, "via": ["Q"]},
     "dash": {"core": false, "via": ["E"]},
     "waveclear": {"core": false},
-    "early_game": {"core": false},
+    "early_game": {"core": true},
     "frontline": {"core": false}
    }
   },
@@ -704,9 +704,9 @@
     "point_click_cc": {"core": false, "via": ["Q"]},
     "split_push": {"core": false},
     "burst": {"core": false},
-    "tank_shred": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": true, "via": ["R"]},
     "early_game": {"core": false},
-    "frontline": {"core": false}
+    "frontline": {"core": true}
    }
   },
   "Gnar": {
@@ -792,9 +792,9 @@
    "name": "Illaoi",
    "tags": {
     "dash": {"core": false, "via": ["W"]},
-    "zone_control": {"core": false, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["R"]},
     "waveclear": {"core": false},
-    "split_push": {"core": false},
+    "split_push": {"core": true},
     "frontline": {"core": false}
    }
   },
@@ -973,8 +973,8 @@
    "name": "Kayn",
    "tags": {
     "dash": {"core": false, "via": ["Q"]},
-    "untargetable": {"core": false, "via": ["R"]},
-    "burst": {"core": false},
+    "untargetable": {"core": true, "via": ["R"]},
+    "burst": {"core": true},
     "scaling": {"core": false}
    }
   },
@@ -1013,14 +1013,14 @@
   "Kled": {
    "name": "Kled",
    "tags": {
-    "hard_engage": {"core": false, "via": ["E", "R"]},
+    "hard_engage": {"core": true, "via": ["E", "R"]},
     "pick": {"core": false, "via": ["Q"]},
     "dash": {"core": false, "via": ["E", "R"]},
     "dash_reliant": {"core": false, "via": ["E"]},
     "global_presence": {"core": false, "via": ["R"]},
     "split_push": {"core": false},
     "tank_shred": {"core": false, "via": ["W"]},
-    "early_game": {"core": false}
+    "early_game": {"core": true}
    }
   },
   "KogMaw": {
@@ -1719,11 +1719,11 @@
    "name": "Swain",
    "tags": {
     "pick": {"core": false, "via": ["E"]},
-    "zone_control": {"core": false, "via": ["R"]},
+    "zone_control": {"core": true, "via": ["R"]},
     "waveclear": {"core": false},
     "poke": {"core": false},
     "scaling": {"core": false},
-    "frontline": {"core": false}
+    "frontline": {"core": true}
    }
   },
   "Sylas": {
@@ -1876,8 +1876,8 @@
     "cc_immunity": {"core": false, "via": ["E"]},
     "split_push": {"core": false},
     "tank_shred": {"core": false, "via": ["R"]},
-    "early_game": {"core": false},
-    "frontline": {"core": false}
+    "early_game": {"core": true},
+    "frontline": {"core": true}
    }
   },
   "Urgot": {
@@ -1888,8 +1888,8 @@
     "isolate": {"core": false, "via": ["R"]},
     "waveclear": {"core": false},
     "split_push": {"core": false},
-    "early_game": {"core": false},
-    "frontline": {"core": false}
+    "early_game": {"core": true},
+    "frontline": {"core": true}
    }
   },
   "Varus": {
@@ -1965,8 +1965,8 @@
    "tags": {
     "dash": {"core": false, "via": ["W", "R"]},
     "stealth": {"core": false, "via": ["E"]},
-    "tank_shred": {"core": false, "via": ["Q"]},
-    "scaling": {"core": false}
+    "tank_shred": {"core": true, "via": ["Q"]},
+    "scaling": {"core": true}
    }
   },
   "Viktor": {
@@ -2096,8 +2096,8 @@
     "dash": {"core": false, "via": ["E"]},
     "split_push": {"core": false},
     "tank_shred": {"core": false, "via": ["E"]},
-    "scaling": {"core": false},
-    "frontline": {"core": false}
+    "scaling": {"core": true},
+    "frontline": {"core": true}
    }
   },
   "Zac": {

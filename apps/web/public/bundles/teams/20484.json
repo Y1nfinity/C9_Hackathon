@@ -1562,5 +1562,18 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ezreal",
+   "b": "Ryze",
+   "together": {
+    "value": 0.2143,
+    "k": 3,
+    "n": 14,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

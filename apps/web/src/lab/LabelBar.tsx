@@ -3,9 +3,9 @@ import type { Role, Token } from "@c9/model";
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useEditor, useValue } from "tldraw";
 import { useDraftStore } from "../store/draftStore";
-import { containSelected, labelSelected, looseSelection, selectedTokens, stepInOrOut } from "./labActions";
+import { containerOf, containSelected, labelSelected, looseSelection, selectedTokens, stepInOrOut } from "./labActions";
 import type { LabelChange } from "./labels";
-import { CONTAINER, renaming } from "./shapes/ContainerShapeUtil";
+import { CONTAINER, HEADER_H, renaming } from "./shapes/ContainerShapeUtil";
 
 const ROLES: Role[] = ["top", "jungle", "mid", "bot", "support"];
 
@@ -43,7 +43,12 @@ export function LabelBar() {
       const top = editor.pageToViewport({ x: bounds.midX, y: bounds.y });
       const bottom = editor.pageToViewport({ x: bounds.midX, y: bounds.maxY });
       const view = editor.getViewportScreenBounds();
-      return { x: top.x, above: top.y, below: bottom.y, width: view.w };
+      // Keep clear of the header of the container the icons sit in: it has buttons too.
+      const first = selectedTokens(editor)[0];
+      const container = first && containerOf(editor, first);
+      const box = container && editor.getShapePageBounds(container);
+      const header = box && { top: editor.pageToViewport(box).y, bottom: editor.pageToViewport({ x: box.x, y: box.y + HEADER_H }).y };
+      return { x: top.x, above: top.y, below: bottom.y, width: view.w, header };
     },
     [editor],
   );
@@ -56,7 +61,8 @@ export function LabelBar() {
     if (!el || !place) return;
     const half = el.offsetWidth / 2;
     el.style.left = `${Math.max(half + 8, Math.min(place.width - half - 8, place.x))}px`;
-    const above = place.above - el.offsetHeight - 12;
+    let above = place.above - el.offsetHeight - 12;
+    if (place.header && above < place.header.bottom && above + el.offsetHeight > place.header.top) above = place.header.top - el.offsetHeight - 8;
     el.style.top = `${above >= 8 ? above : place.below + 12}px`;
   });
 
@@ -167,6 +173,11 @@ export function LabelBar() {
       {canContain && (
         <button type="button" title="Make container (Shift+C)" onClick={() => containSelected(editor)}>
           Make container
+        </button>
+      )}
+      {tokens.length > 1 && (
+        <button type="button" onClick={() => useDraftStore.getState().setTab("pieces")}>
+          Save as piece
         </button>
       )}
     </div>

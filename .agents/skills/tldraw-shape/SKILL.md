@@ -30,7 +30,6 @@ The installed tldraw is **4.5.12**. APIs changed a lot between versions, so don'
 | ChampionToken | `tokenId`, `rev`, `w`, `h` |
 | Container | tldraw's built-in `frame`, with `meta.containerId` and `meta.rev` (subclass `FrameShapeUtil`) |
 | Line | tldraw's built-in `arrow`, with `meta.lineId` |
-| TeamProfileCard | `teamId` |
 | DraftBoard | `boardId`, `w`, `h` (built in T03; kept for the tidy view) |
 
 How these fit together, including undo and copies: `docs/tasks/T04-lab-cards.md`.
@@ -41,6 +40,9 @@ How these fit together, including undo and copies: `docs/tasks/T04-lab-cards.md`
 - **A frame can only be grabbed by its edge or a "label".** The container header is two label rectangles on purpose: with exactly one, a single click starts an edit and swallows every shortcut.
 - **Dragging a child of a selected frame drags the frame.** `startContainerGestures` deselects the container first.
 - **Two `setStyleForNextShapes` calls inside a reaction lose the first one.** Set both in one `updateInstanceState`.
+- **Labels over the canvas** (arrow triggers, ink stats) are drawn from the store in `CanvasNotes.tsx`, through tldraw's `OnTheCanvas` slot. Don't copy their text into shapes.
+- **Spreading a bigger object into a shape can pass typecheck and then crash.** tldraw rejects unknown keys when it runs, so pick out `x` and `y`.
+- **Containers, arrows and icons made by code** go through `createContainer`, `continueFrom` and `addTokens` in `labActions.ts`, with one `markHistoryStoppingPoint` for the whole action.
 - **Check in a browser.** All of these passed the unit tests.
 
 ## Done means

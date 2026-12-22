@@ -2074,5 +2074,38 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Lucian",
+   "b": "Milio",
+   "together": {
+    "value": 0.2778,
+    "k": 5,
+    "n": 18,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Lucian",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.1667,
+    "k": 3,
+    "n": 18,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Milio",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.1667,
+    "k": 3,
+    "n": 18,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

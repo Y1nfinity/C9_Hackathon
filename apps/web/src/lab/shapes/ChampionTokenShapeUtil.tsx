@@ -76,7 +76,7 @@ const TokenView = memo(function TokenView({ tokenId }: { tokenId: string }) {
   if (!token) return <div className="token token-missing">Champion data is missing. Delete this icon.</div>;
 
   const icon = iconFor(token.champion);
-  const summary = describeLabels(token);
+  const summary = describeLabels(token, { withSlot: false });
   return (
     <div className={`token token-${token.by ?? "none"} token-${token.as ?? "open"}`}>
       <span className="token-icon">

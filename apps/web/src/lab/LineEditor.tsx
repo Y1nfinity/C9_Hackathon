@@ -1,115 +1,73 @@
-import type { Party, Trigger } from "@c9/model";
+import type { Line, Party, Trigger } from "@c9/model";
+import { DRAFT_ORDER, type IgnoredLine, slotLabel } from "@c9/engine";
 import { useDraftStore } from "../store/draftStore";
+import { ChampionPicker } from "./ChampionPicker";
+import { WHY_IGNORED } from "./lineText";
 
-export function LineEditor() {
-  const allLines = useDraftStore((s) => s.lines);
+/** What an arrow between two containers means: the second continues from the first, if this happens. */
+export function LineEditor({ line, ignored }: { line: Line; ignored?: IgnoredLine["reason"] }) {
   const boards = useDraftStore((s) => s.boards);
   const containers = useDraftStore((s) => s.containers);
-  const selectedLineId = useDraftStore((s) => s.selectedLineId);
-  const selectLine = useDraftStore((s) => s.selectLine);
   const updateLine = useDraftStore((s) => s.updateLine);
-  const lines = Object.values(allLines).filter((l) => !l.removed);
-  const line = lines.find((l) => l.id === selectedLineId);
   const nameOf = (id: string) => containers[id]?.name ?? boards[id]?.name ?? "Untitled";
-  const trigger = line?.trigger;
+  const { trigger } = line;
+  const set = (next: Trigger) => updateLine(line.id, { trigger: next });
 
-  const setTriggerKind = (kind: Trigger["kind"]) => {
-    if (!line) return;
-    const next: Trigger =
-      kind === "always"
-        ? { kind }
-        : kind === "open-at"
-          ? trigger?.kind === "open-at"
-            ? trigger
-            : { kind, champion: "", step: 1 }
-          : trigger?.kind === kind
-            ? trigger
-            : { kind, champion: "" };
-    updateLine(line.id, { trigger: next });
-  };
-
-  const updateChampion = (champion: string) => {
-    if (!line || !trigger || trigger.kind === "always") return;
-    updateLine(line.id, { trigger: { ...trigger, champion } });
-  };
-
-  const updateParty = (party: Party | "either") => {
-    if (!line || !trigger || (trigger.kind !== "banned" && trigger.kind !== "picked")) return;
-    updateLine(line.id, { trigger: { ...trigger, by: party === "either" ? undefined : party } });
-  };
-
-  const updateOpenAtStep = (step: number) => {
-    if (!line || trigger?.kind !== "open-at" || !Number.isInteger(step) || step < 1 || step > 20) return;
-    updateLine(line.id, { trigger: { ...trigger, step } });
+  const setKind = (kind: Trigger["kind"]) => {
+    const champion = trigger.kind === "always" ? "" : trigger.champion;
+    if (kind === "always") set({ kind });
+    else if (kind === "open-at") set({ kind, champion, step: 7 });
+    else set({ kind, champion, by: "by" in trigger ? trigger.by : "them" });
   };
 
   return (
-    <div className="line-editor">
-      <p className="line-hint">Draw an arrow from one container to another: the second continues from the first. Then say when it happens.</p>
-      {lines.length === 0 ? (
-        <p className="line-empty">No containers are connected yet.</p>
-      ) : (
+    <div className="panel-body">
+      <h2 className="panel-title">
+        {nameOf(line.fromId)} → {nameOf(line.toId)}
+      </h2>
+      {ignored && <p className="panel-warn">This arrow is {WHY_IGNORED[ignored]}.</p>}
+      <p className="panel-hint">
+        {nameOf(line.toId)} starts with everything in {nameOf(line.fromId)}. Say when you'd go there.
+      </p>
+      <label className="field">
+        <span>When</span>
+        <select value={trigger.kind} onChange={(e) => setKind(e.target.value as Trigger["kind"])}>
+          <option value="always">Always</option>
+          <option value="banned">A champion is banned</option>
+          <option value="picked">A champion is picked</option>
+          <option value="open-at">A champion is still open</option>
+        </select>
+      </label>
+      {trigger.kind !== "always" && <ChampionPicker key={line.id} label="Champion" value={trigger.champion} onPick={(champion) => set({ ...trigger, champion })} />}
+      {(trigger.kind === "banned" || trigger.kind === "picked") && (
         <label className="field">
-          <span>Line</span>
-          <select value={line?.id ?? ""} onChange={(event) => selectLine(event.target.value || null)}>
-            <option value="">Choose a line</option>
-            {lines.map((item) => (
-              <option key={item.id} value={item.id}>
-                {nameOf(item.fromId)} → {nameOf(item.toId)}
+          <span>By</span>
+          <select
+            value={trigger.by ?? "either"}
+            onChange={(e) => set({ ...trigger, by: e.target.value === "either" ? undefined : (e.target.value as Party) })}
+          >
+            <option value="them">Them</option>
+            <option value="us">Us</option>
+            <option value="either">Either team</option>
+          </select>
+        </label>
+      )}
+      {trigger.kind === "open-at" && (
+        <label className="field">
+          <span>When this slot comes up</span>
+          <select value={trigger.step} onChange={(e) => set({ ...trigger, step: Number(e.target.value) })}>
+            {DRAFT_ORDER.map((s) => (
+              <option key={s.step} value={s.step}>
+                {slotLabel(s.step)}
               </option>
             ))}
           </select>
         </label>
       )}
-      {line && trigger && (
-        <>
-          <p className="line-endpoints">
-            {nameOf(line.fromId)} → {nameOf(line.toId)}
-          </p>
-          <label className="field">
-            <span>When</span>
-            <select value={trigger.kind} onChange={(event) => setTriggerKind(event.target.value as Trigger["kind"])}>
-              <option value="always">Always</option>
-              <option value="banned">Champion banned</option>
-              <option value="picked">Champion picked</option>
-              <option value="open-at">Champion open at step</option>
-            </select>
-          </label>
-          {trigger.kind !== "always" && (
-            <label className="field">
-              <span>Champion</span>
-              <input value={trigger.champion} onChange={(event) => updateChampion(event.target.value)} />
-            </label>
-          )}
-          {(trigger.kind === "banned" || trigger.kind === "picked") && (
-            <label className="field">
-              <span>Team</span>
-              <select value={trigger.by ?? "either"} onChange={(event) => updateParty(event.target.value as Party | "either")}>
-                <option value="either">Either team</option>
-                <option value="us">Us</option>
-                <option value="them">Them</option>
-              </select>
-            </label>
-          )}
-          {trigger.kind === "open-at" && (
-            <label className="field">
-              <span>Open at step (1–20)</span>
-              <input
-                type="number"
-                min={1}
-                max={20}
-                step={1}
-                value={trigger.step}
-                onChange={(event) => updateOpenAtStep(Number(event.target.value))}
-              />
-            </label>
-          )}
-          <label className="field">
-            <span>Coach note</span>
-            <textarea value={line.note ?? ""} onChange={(event) => updateLine(line.id, { note: event.target.value || undefined })} />
-          </label>
-        </>
-      )}
+      <label className="field">
+        <span>Note</span>
+        <textarea value={line.note ?? ""} onChange={(e) => updateLine(line.id, { note: e.target.value || undefined })} />
+      </label>
     </div>
   );
 }

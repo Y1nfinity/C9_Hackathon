@@ -107,6 +107,7 @@ describe("migratePersistedDraftState", () => {
       showIconTags: false,
       lines: { [line.id]: line },
       pieces: { [piece.id]: piece },
+      inkLinks: {},
     };
 
     expect(selectPersistedDraftState(state)).toEqual(state);

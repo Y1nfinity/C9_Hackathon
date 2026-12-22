@@ -1,4 +1,4 @@
-import type { Board, ChampionId, Container, Line, Piece, TagEdits, Token } from "@c9/model";
+import type { Board, ChampionId, Container, InkLink, Line, Piece, TagEdits, Token } from "@c9/model";
 import { createTag, deleteTag, EMPTY_TAG_EDITS, renameTag, setChampionTag, setTagHidden } from "@c9/engine";
 import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
@@ -12,9 +12,20 @@ import { DRAFT_STORE_VERSION, migratePersistedDraftState, type PersistedDraftSta
 /** The records the canvas sync may change. */
 export type LabRecords = Pick<PersistedDraftState, "tokens" | "containers" | "lines">;
 
-interface DraftState extends PersistedDraftState {
-  selectedLineId: string | null;
+export type LabTab = "champions" | "reading" | "pieces" | "tags";
 
+interface DraftState extends PersistedDraftState {
+  // Not saved: what the side panel is showing.
+  tab: LabTab;
+  selectedLineId: string | null;
+  /** Keeps a reading open after a click in it selected icons elsewhere, until the selection changes. */
+  pinnedReading: { containerId: string; selection: string } | null;
+  /** Containers laid side by side. Fewer than two means none. */
+  comparing: string[];
+
+  setTab(tab: LabTab): void;
+  pinReading(containerId: string, selection: string): void;
+  compare(containerIds: string[]): void;
   selectLine(id: string | null): void;
   setLeague(slug: string): void;
   setShowIconTags(show: boolean): void;
@@ -23,6 +34,9 @@ interface DraftState extends PersistedDraftState {
   applyLab(changes: Partial<LabRecords>): void;
   putTokens(tokens: readonly Token[]): void;
   putContainer(container: Container): void;
+  putLine(line: Line): void;
+  putBoard(board: Board): void;
+  setInkLinks(links: Record<string, InkLink>): void;
 
   updateLine(id: string, changes: Partial<Omit<Line, "id">>): void;
   createPiece(piece: Omit<Piece, "id">): Piece;
@@ -74,11 +88,24 @@ export const useDraftStore = create<DraftState>()(
       containers: {},
       lines: {},
       pieces: {},
+      inkLinks: {},
       tagEdits: EMPTY_TAG_EDITS,
       league: null,
       showIconTags: true,
+      tab: "champions",
       selectedLineId: null,
+      pinnedReading: null,
+      comparing: [],
 
+      setTab(tab) {
+        setState({ tab });
+      },
+      pinReading(containerId, selection) {
+        setState({ pinnedReading: { containerId, selection } });
+      },
+      compare(containerIds) {
+        setState({ comparing: containerIds });
+      },
       selectLine(id) {
         setState((s) => (s.selectedLineId === id ? s : { selectedLineId: id }));
       },
@@ -97,6 +124,15 @@ export const useDraftStore = create<DraftState>()(
       },
       putContainer(container) {
         setState((s) => ({ containers: { ...s.containers, [container.id]: container } }));
+      },
+      putLine(line) {
+        setState((s) => ({ lines: { ...s.lines, [line.id]: line } }));
+      },
+      putBoard(board) {
+        setState((s) => ({ boards: { ...s.boards, [board.id]: board } }));
+      },
+      setInkLinks(inkLinks) {
+        setState({ inkLinks });
       },
 
       updateLine(id, changes) {

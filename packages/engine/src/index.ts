@@ -6,6 +6,26 @@ export { evaluateTrigger, matchBranch } from "./branch";
 export type { BoardState, BranchMatch, TriggerState } from "./branch";
 export { countTokens, inferOurDrafter, nthStep, slotLabel } from "./experiment";
 export type { TokenCounts } from "./experiment";
+export { continuations, draftKey, partyOfToken, readContainer, resolveContainer } from "./reading";
+export type {
+  ChampionFacts,
+  CompTag,
+  Continuations,
+  IgnoredLine,
+  LabData,
+  PickRead,
+  Problem,
+  ProblemCode,
+  Reading,
+  Resolved,
+  TeamRead,
+} from "./reading";
+export { VERSION_LIMIT, versionsOf } from "./versions";
+export type { Version, VersionGroup, Versions } from "./versions";
+export { compareReadings } from "./compare";
+export type { CompareCell, CompareRow } from "./compare";
+export { fromBoard, toBoard } from "./tidy";
+export type { Tidy } from "./tidy";
 export { clearBoard, removeSketchAction, undoLast } from "./board";
 export {
   createTag,

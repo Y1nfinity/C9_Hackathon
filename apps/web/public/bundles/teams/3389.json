@@ -1650,5 +1650,28 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Nautilus",
+   "b": "Varus",
+   "together": {
+    "value": 0.2143,
+    "k": 3,
+    "n": 14,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Trundle",
+   "b": "Varus",
+   "together": {
+    "value": 0.2143,
+    "k": 3,
+    "n": 14,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

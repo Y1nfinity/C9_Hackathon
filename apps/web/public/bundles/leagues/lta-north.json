@@ -61,6 +61,390 @@
    "lowEvidence": false
   }
  },
+ "gamesByBucket": {
+  "G1": 18,
+  "G2": 18,
+  "G3+": 24
+ },
+ "minPairGames": 5,
+ "pairs": [
+  {
+   "a": "Wukong",
+   "b": "Yunara",
+   "together": {
+    "value": 0.1167,
+    "k": 7,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Vi",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Sion",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Rumble",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Alistar",
+   "b": "Taliyah",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Kai'Sa",
+   "b": "Renekton",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Neeko",
+   "b": "Orianna",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Neeko",
+   "b": "Rumble",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Rakan",
+   "b": "Xayah",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Taliyah",
+   "b": "Xin Zhao",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Viktor",
+   "b": "Yunara",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   }
+  }
+ ],
+ "banPairs": [
+  {
+   "a": "Pantheon",
+   "b": "Yone",
+   "together": {
+    "value": 0.3833,
+    "k": 23,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 23.3
+  },
+  {
+   "a": "Annie",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.35,
+    "k": 21,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 20.4
+  },
+  {
+   "a": "Azir",
+   "b": "Yone",
+   "together": {
+    "value": 0.35,
+    "k": 21,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 13.7
+  },
+  {
+   "a": "Pantheon",
+   "b": "Poppy",
+   "together": {
+    "value": 0.3333,
+    "k": 20,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 20.4
+  },
+  {
+   "a": "Aurora",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.25,
+    "k": 15,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 13.6
+  },
+  {
+   "a": "Gwen",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.2,
+    "k": 12,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 11.8
+  },
+  {
+   "a": "Pantheon",
+   "b": "Vi",
+   "together": {
+    "value": 0.2,
+    "k": 12,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 11.7
+  },
+  {
+   "a": "Poppy",
+   "b": "Varus",
+   "together": {
+    "value": 0.2,
+    "k": 12,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 7.1
+  },
+  {
+   "a": "Azir",
+   "b": "Poppy",
+   "together": {
+    "value": 0.1833,
+    "k": 11,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 12.0
+  },
+  {
+   "a": "Annie",
+   "b": "Azir",
+   "together": {
+    "value": 0.1667,
+    "k": 10,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 11.9
+  },
+  {
+   "a": "Azir",
+   "b": "Vi",
+   "together": {
+    "value": 0.1667,
+    "k": 10,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 6.9
+  },
+  {
+   "a": "Azir",
+   "b": "Gwen",
+   "together": {
+    "value": 0.15,
+    "k": 9,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 7.0
+  },
+  {
+   "a": "Pantheon",
+   "b": "Trundle",
+   "together": {
+    "value": 0.1167,
+    "k": 7,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 6.8
+  },
+  {
+   "a": "Varus",
+   "b": "Yone",
+   "together": {
+    "value": 0.1167,
+    "k": 7,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 8.1
+  },
+  {
+   "a": "Annie",
+   "b": "Gwen",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 3.8
+  },
+  {
+   "a": "Aurora",
+   "b": "Varus",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 4.8
+  },
+  {
+   "a": "Pantheon",
+   "b": "Taliyah",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 5.9
+  },
+  {
+   "a": "Poppy",
+   "b": "Vi",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 3.2
+  },
+  {
+   "a": "Poppy",
+   "b": "Yunara",
+   "together": {
+    "value": 0.1,
+    "k": 6,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 3.4
+  },
+  {
+   "a": "Annie",
+   "b": "Yunara",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 3.4
+  },
+  {
+   "a": "Azir",
+   "b": "Trundle",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 4.0
+  },
+  {
+   "a": "Gwen",
+   "b": "Vi",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 3.2
+  },
+  {
+   "a": "Neeko",
+   "b": "Pantheon",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 4.9
+  },
+  {
+   "a": "Pantheon",
+   "b": "Yunara",
+   "together": {
+    "value": 0.0833,
+    "k": 5,
+    "n": 60,
+    "lowEvidence": false
+   },
+   "expected": 4.0
+  }
+ ],
  "champions": [
   {
    "champion": "Pantheon",
@@ -133,6 +517,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 1.0,
+      "k": 18,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 1.0,
+      "k": 18,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 1.0,
+      "k": 18,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 1.0,
+      "k": 18,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 1.0,
+      "k": 24,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.9583,
+      "k": 23,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -222,6 +668,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.9444,
+      "k": 17,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.625,
+      "k": 15,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5417,
+      "k": 13,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -331,6 +839,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.9444,
+      "k": 17,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.7778,
+      "k": 14,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.4167,
+      "k": 10,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -442,6 +1012,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.5833,
+      "k": 14,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.4583,
+      "k": 11,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -543,6 +1175,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.6667,
+      "k": 16,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 12,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -659,6 +1353,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.625,
+      "k": 15,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 12,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -777,6 +1533,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.7778,
+      "k": 14,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.4583,
+      "k": 11,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.375,
+      "k": 9,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -886,6 +1704,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.8889,
+      "k": 16,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -1017,6 +1897,68 @@
      "lowEvidence": true,
      "shrunk": 0.5
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.5417,
+      "k": 13,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -1119,6 +2061,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.8333,
+      "k": 15,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.6667,
+      "k": 12,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -1236,6 +2240,68 @@
      "lowEvidence": true,
      "shrunk": 0.5385
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -1345,6 +2411,68 @@
      "n": 9,
      "lowEvidence": false,
      "shrunk": 0.5263
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.7778,
+      "k": 14,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.375,
+      "k": 9,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -1461,6 +2589,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -1585,6 +2775,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.4583,
+      "k": 11,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -1706,6 +2958,68 @@
      "lowEvidence": true,
      "shrunk": 0.3846
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -1805,6 +3119,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.5833,
+      "k": 14,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.375,
+      "k": 9,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -1908,6 +3284,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -2000,6 +3438,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.4615
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.4167,
+      "k": 10,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2102,6 +3602,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.5
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.8889,
+      "k": 16,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2209,6 +3771,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.5385
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2325,6 +3949,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2454,6 +4140,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -2561,6 +4309,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.6111,
+      "k": 11,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2676,6 +4486,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.5,
+      "k": 9,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -2784,6 +4656,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.8333,
+      "k": 15,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.7222,
+      "k": 13,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -2913,6 +4847,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.5556,
+      "k": 10,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3034,6 +5030,68 @@
      "lowEvidence": true,
      "shrunk": 0.5
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3154,6 +5212,68 @@
      "lowEvidence": true,
      "shrunk": 0.5
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3248,6 +5368,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.4615
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.5833,
+      "k": 14,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -3351,6 +5533,68 @@
      "lowEvidence": true,
      "shrunk": 0.6154
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3453,6 +5697,68 @@
      "lowEvidence": true,
      "shrunk": 0.5
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3547,6 +5853,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.4444,
+      "k": 8,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -3648,6 +6016,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -3756,6 +6186,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.6154
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -3873,6 +6365,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.375,
+      "k": 9,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -3965,6 +6519,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3333,
+      "k": 6,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2778,
+      "k": 5,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -4073,6 +6689,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4180,6 +6858,68 @@
      "lowEvidence": true,
      "shrunk": 0.5385
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.3889,
+      "k": 7,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4266,6 +7006,68 @@
      "lowEvidence": true,
      "shrunk": 0.4167
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4344,6 +7146,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.375,
+      "k": 9,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -4439,6 +7303,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.4167
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -4554,6 +7480,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4654,6 +7642,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4747,6 +7797,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -4827,6 +7939,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.5385
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -4927,6 +8101,68 @@
      "n": 3,
      "lowEvidence": true,
      "shrunk": 0.5385
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5035,6 +8271,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 3,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5113,6 +8411,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.5833
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.2222,
+      "k": 4,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5199,6 +8559,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5293,6 +8715,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5371,6 +8855,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.5833
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.25,
+      "k": 6,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5479,6 +9025,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.3333,
+      "k": 8,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.2917,
+      "k": 7,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5564,6 +9172,68 @@
      "lowEvidence": true,
      "shrunk": 0.5833
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5642,6 +9312,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5731,6 +9463,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5817,6 +9611,68 @@
      "lowEvidence": true,
      "shrunk": 0.4167
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -5888,6 +9744,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -5974,6 +9892,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.2083,
+      "k": 5,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6052,6 +10032,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.5
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -6146,6 +10188,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6217,6 +10321,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -6297,6 +10463,68 @@
      "lowEvidence": true,
      "shrunk": 0.5
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6375,6 +10603,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.1667,
+      "k": 4,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -6462,6 +10752,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6534,6 +10886,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.1111,
+      "k": 2,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6605,6 +11019,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -6698,6 +11174,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6777,6 +11315,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.125,
+      "k": 3,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6848,6 +11448,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -6928,6 +11590,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -6999,6 +11723,68 @@
      "n": 2,
      "lowEvidence": true,
      "shrunk": 0.5
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7079,19 +11865,81 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
    "champion": "Rek'Sai",
    "tags": [],
    "roles": {
-    "jungle": {
+    "top": {
      "value": 0.5,
      "k": 1,
      "n": 2,
      "lowEvidence": true
     },
-    "top": {
+    "jungle": {
      "value": 0.5,
      "k": 1,
      "n": 2,
@@ -7164,6 +12012,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -7221,7 +12131,69 @@
     "n": 0,
     "lowEvidence": true
    },
-   "bySlot": {}
+   "bySlot": {},
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
+   }
   },
   {
    "champion": "Syndra",
@@ -7292,6 +12264,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7365,6 +12399,68 @@
      "lowEvidence": true,
      "shrunk": 0.4167
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -7422,7 +12518,69 @@
     "n": 0,
     "lowEvidence": true
    },
-   "bySlot": {}
+   "bySlot": {},
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
+   }
   },
   {
    "champion": "Tryndamere",
@@ -7493,6 +12651,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7566,6 +12786,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0833,
+      "k": 2,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -7637,6 +12919,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7710,6 +13054,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -7781,6 +13187,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7854,6 +13322,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -7925,6 +13455,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -7998,6 +13590,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -8070,6 +13724,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -8127,7 +13843,69 @@
     "n": 0,
     "lowEvidence": true
    },
-   "bySlot": {}
+   "bySlot": {},
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
+   }
   },
   {
    "champion": "Seraphine",
@@ -8184,7 +13962,69 @@
     "n": 0,
     "lowEvidence": true
    },
-   "bySlot": {}
+   "bySlot": {},
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
+   }
   },
   {
    "champion": "Shen",
@@ -8241,7 +14081,69 @@
     "n": 0,
     "lowEvidence": true
    },
-   "bySlot": {}
+   "bySlot": {},
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
+   }
   },
   {
    "champion": "Singed",
@@ -8312,6 +14214,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.5455
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0556,
+      "k": 1,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   },
@@ -8385,6 +14349,68 @@
      "lowEvidence": true,
      "shrunk": 0.5455
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -8457,6 +14483,68 @@
      "lowEvidence": true,
      "shrunk": 0.4545
     }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
+    }
    }
   },
   {
@@ -8528,6 +14616,68 @@
      "n": 1,
      "lowEvidence": true,
      "shrunk": 0.4545
+    }
+   },
+   "byGame": {
+    "G1": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G2": {
+     "presence": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 18,
+      "lowEvidence": false
+     }
+    },
+    "G3+": {
+     "presence": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "pickRate": {
+      "value": 0.0417,
+      "k": 1,
+      "n": 24,
+      "lowEvidence": false
+     },
+     "banRate": {
+      "value": 0.0,
+      "k": 0,
+      "n": 24,
+      "lowEvidence": false
+     }
     }
    }
   }

@@ -3107,5 +3107,128 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ahri",
+   "b": "Vi",
+   "together": {
+    "value": 0.093,
+    "k": 4,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "Corki",
+   "together": {
+    "value": 0.093,
+    "k": 4,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "Jarvan IV",
+   "together": {
+    "value": 0.093,
+    "k": 4,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Corki",
+   "b": "Trundle",
+   "together": {
+    "value": 0.093,
+    "k": 4,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Ambessa",
+   "b": "Bard",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Annie",
+   "b": "Jhin",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Aurora",
+   "b": "Trundle",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Bard",
+   "b": "Jhin",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Braum",
+   "b": "Lucian",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Jarvan IV",
+   "b": "Orianna",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Nautilus",
+   "b": "Trundle",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Orianna",
+   "b": "Ornn",
+   "together": {
+    "value": 0.0698,
+    "k": 3,
+    "n": 43,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

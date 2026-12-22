@@ -346,6 +346,113 @@ def test_team_first_rotation_picks(bundles: Path) -> None:
     assert first["Azir"]["wins"] == 1
 
 
+# ---- pairs and game-of-series splits --------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def series_bundles(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Seven games: three game 1s, two game 2s, one game 3, one game 4. A always drafts first."""
+    root = tmp_path_factory.mktemp("pairs")
+    data, derived, out = root / "data", root / "derived", root / "out"
+    numbers = [1, 2, 3, 4, 1, 2, 1]
+    games, drafts = [], []
+    for i, number in enumerate(numbers):
+        gid = f"{i}0000000-0000-0000-0000-000000000000"
+        champs = [f"C{i}{s:02d}" for s in range(20)]
+        if i < 6:
+            champs[6], champs[9] = "Lucian", "Milio"  # both A's picks (B1, B2) in six games
+        if i < 5:
+            champs[0], champs[1] = "Azir", "Vi"  # A bans Azir, B bans Vi, in five games
+        if i == 5:
+            champs[0] = "Azir"  # Azir banned once more, without Vi
+        if i == 6:
+            champs[6], champs[7] = "Lucian", "Milio"  # on opposite teams: not a pair
+        games.append(
+            ["lol", f"s{i}", gid, number, "SR", "16.9", f"2026-05-0{i + 1}T18:00:00Z", "true", A]
+            + [A, "Team A", "blue", 0, B, "Team B", "red", 0, 1, "true"]
+        )
+        for step, ((drafter, action), champ) in enumerate(zip(DRAFT_ORDER, champs, strict=True), start=1):
+            drafts.append(
+                {
+                    "series_id": f"s{i}",
+                    "game_id": gid,
+                    "session": 1,
+                    "sequence": step,
+                    "action": action,
+                    "team_id": A if drafter == "first" else B,
+                    "champion": champ,
+                    "step": step,
+                    "drafter": drafter,
+                    "alignment": "exact",
+                }
+            )
+    _write_csv(
+        data / "lol" / "series.csv",
+        ["series_id", "event", "stage", "scheduled_start", "teams", "file"],
+        [[f"s{i}", "LCS - Split 2", "Regular", "2026-05-01", "A vs B", "x"] for i in range(7)],
+    )
+    _write_csv(
+        data / "meta" / "games.csv",
+        "title series_id game_id game_number map patch started_at finished winner_team_id team1_id team1_name "
+        "team1_side team1_score team2_id team2_name team2_side team2_score session session_valid".split(),
+        games,
+    )
+    _write_csv(
+        data / "meta" / "rosters.csv",
+        "title series_id game_id game_number team_id team_name side player_id player_name character_id "
+        "character_name participation_status session".split(),
+        [["lol", "s0", games[0][2], 1, A, "Team A", "blue", "p", "P", "", "Lucian", "active", 1]],
+    )
+    _write_csv(
+        data / "meta" / "teams.csv",
+        "title team_id name other_names series_count events first_seen last_seen".split(),
+        [["lol", A, "Team A", "", 4, "LCS", "", ""], ["lol", B, "Team B", "", 4, "LCS", "", ""]],
+    )
+    _write_csv(
+        data / "meta" / "players.csv",
+        "title player_id name other_names latest_team_id latest_team_name team_ids series_count first_seen "
+        "last_seen".split(),
+        [["lol", "p", "P", "", A, "Team A", A, 1, "", ""]],
+    )
+    derived.mkdir(parents=True)
+    pl.DataFrame(drafts).write_parquet(derived / "draft_actions.parquet")
+    player = {"series_id": "s0", "game_id": games[0][2], "session": 1, "team_id": A, "side": "blue", "player_id": "p"}
+    rest = {"player_name": "P", "champion": "Lucian", "role": "bot", "role_method": "signals"}
+    counts = {"minion_kills": 0, "monster_kills": 0, "early_samples": 0}
+    pl.DataFrame([{**player, **rest, **counts}]).write_parquet(derived / "game_players.parquet")
+    build(connect(data, derived), out, min_patches=1, min_team_games=1, min_league_games=1)
+    return out
+
+
+def test_splits_by_game_of_the_series(series_bundles: Path) -> None:
+    lcs = _load(series_bundles / "leagues" / "lcs.json")
+    assert lcs["gamesByBucket"] == {"G1": 3, "G2": 2, "G3+": 2}  # games 3 and 4 share a bucket
+    azir = next(c for c in lcs["champions"] if c["champion"] == "Azir")["byGame"]
+    assert [(azir[b]["banRate"]["k"], azir[b]["banRate"]["n"]) for b in ("G1", "G2", "G3+")] == [(2, 3), (2, 2), (2, 2)]
+    assert azir["G1"]["pickRate"]["k"] == 0 and azir["G1"]["presence"]["k"] == 2
+
+
+def test_a_champion_absent_from_a_bucket_is_zero_of_the_games_played(series_bundles: Path) -> None:
+    lcs = _load(series_bundles / "leagues" / "lcs.json")
+    once = next(c for c in lcs["champions"] if c["champion"] == "C002")["byGame"]
+    assert (once["G2"]["presence"]["k"], once["G2"]["presence"]["n"]) == (0, 2)
+
+
+def test_champion_pairs_are_same_team_and_need_five_games(series_bundles: Path) -> None:
+    lcs = _load(series_bundles / "leagues" / "lcs.json")
+    pairs = [(p["a"], p["b"], p["together"]["k"], p["together"]["n"]) for p in lcs["pairs"]]
+    assert pairs == [("Lucian", "Milio", 6, 7)]
+    team_a = _load(series_bundles / "teams" / f"{A}.json")
+    assert [(p["a"], p["b"], p["together"]["k"]) for p in team_a["pairs"]] == [("Lucian", "Milio", 6)]
+    assert _load(series_bundles / "teams" / f"{B}.json")["pairs"] == []
+
+
+def test_ban_pairs_compare_with_chance(series_bundles: Path) -> None:
+    lcs = _load(series_bundles / "leagues" / "lcs.json")
+    assert [(p["a"], p["b"], p["together"]["k"]) for p in lcs["banPairs"]] == [("Azir", "Vi", 5)]
+    assert lcs["banPairs"][0]["expected"] == 4.3  # Azir 6 of 7 first, Vi 5 of 7 second: 6 x 5 / 7
+
+
 # ---- safety ---------------------------------------------------------------------------------
 
 

@@ -1,4 +1,4 @@
-import type { Board, Container, Line, Piece, TagEdits, Token } from "@c9/model";
+import type { Board, Container, InkLink, Line, Piece, TagEdits, Token } from "@c9/model";
 import { EMPTY_TAG_EDITS } from "@c9/engine";
 
 export interface PersistedDraftState {
@@ -10,6 +10,8 @@ export interface PersistedDraftState {
   containers: Record<string, Container>;
   lines: Record<string, Line>;
   pieces: Record<string, Piece>;
+  /** Pen strokes that touch two or more tokens, worked out from the canvas. */
+  inkLinks: Record<string, InkLink>;
   /** Show core kit tags under the icons on the canvas. */
   showIconTags: boolean;
 }
@@ -33,6 +35,7 @@ export function selectPersistedDraftState(state: PersistedDraftState): Persisted
     containers: state.containers,
     lines: state.lines,
     pieces: state.pieces,
+    inkLinks: state.inkLinks,
     showIconTags: state.showIconTags,
   };
 }
@@ -97,6 +100,7 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
     lines: version < 4 ? renameLineEnds(asRecord(state.lines)) : (asRecord(state.lines) as Record<string, Line>),
     // Pieces changed shape in version 4. No earlier version could create one, so there's nothing to convert.
     pieces: version < 4 ? {} : (asRecord(state.pieces) as Record<string, Piece>),
+    inkLinks: asRecord(state.inkLinks) as Record<string, InkLink>,
     showIconTags: state.showIconTags !== false,
   };
 }

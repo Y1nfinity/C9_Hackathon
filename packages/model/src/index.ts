@@ -32,6 +32,8 @@ export interface EvidenceRef {
   value: number;
   /** Sample size. Always shown next to the value. */
   n: number;
+  /** How many of the n, when the value is a share. */
+  k?: number;
   /** e.g. "26.1-26.3" */
   patchWindow: string;
   teamId?: string;
@@ -91,6 +93,8 @@ export interface Container {
   enabled: boolean;
   ourSide?: Side;
   ourDrafter?: Drafter;
+  /** Team ids from the stats bundles, for showing their habits next to the draft. */
+  teams?: { us?: string; them?: string };
   /** Fearless "already picked". Series-wide Fearless lives in the Planner. */
   lockedOut: Lockouts;
   /** See Token.removed. */
@@ -108,13 +112,22 @@ export interface Line {
   removed?: true;
 }
 
-/** A reusable group of tokens: a pairing, an R3 block play, a ban set, a comp core. */
+/** Derived from a pen stroke: the tokens it touches. `id` is the stroke's shape id. */
+export interface InkLink {
+  id: string;
+  tokenIds: string[];
+}
+
+/** A reusable group of tokens: a pairing, an R3 block play, a ban set, a comp core, a whole comp. */
 export interface Piece {
   id: string;
   name: string;
-  kind: "pairing" | "block-play" | "ban-set" | "comp-core";
+  kind: "pairing" | "block-play" | "ban-set" | "comp-core" | "comp";
   tokens: (TokenLabels & { champion: ChampionId })[];
   note?: string;
+  /** Only for kind "comp": what the comp is, and how it wins. */
+  identity?: string;
+  winCondition?: string;
 }
 
 /**

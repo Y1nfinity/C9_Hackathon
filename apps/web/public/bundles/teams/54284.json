@@ -1698,5 +1698,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Alistar",
+   "b": "Viktor",
+   "together": {
+    "value": 0.2308,
+    "k": 3,
+    "n": 13,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

@@ -2277,5 +2277,18 @@
     "wins": 1
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ashe",
+   "b": "Seraphine",
+   "together": {
+    "value": 0.125,
+    "k": 3,
+    "n": 24,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

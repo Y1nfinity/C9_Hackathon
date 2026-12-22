@@ -62,9 +62,9 @@ export function changeLabels(tokens: readonly Token[], change: LabelChange, draf
   }
 }
 
-/** The line under an icon: "us pick B2, mid". */
-export function describeLabels(t: TokenLabels): string {
-  const slot = t.step === undefined ? undefined : slotLabel(t.step);
+/** A token's labels in words: "us pick B2, mid". The icon itself shows the slot as a badge instead. */
+export function describeLabels(t: TokenLabels, { withSlot = true } = {}): string {
+  const slot = t.step === undefined || !withSlot ? undefined : slotLabel(t.step);
   const isBan = t.as === "ban" && slot !== undefined; // the slot name already says "ban"
   const what = [t.by, isBan ? undefined : t.as, slot].filter(Boolean).join(" ");
   return [what, t.role].filter(Boolean).join(", ");

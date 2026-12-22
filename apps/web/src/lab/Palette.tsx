@@ -1,11 +1,11 @@
 import type { ResolvedTag, TagDef } from "@c9/model";
 import { resolveTags, tagDefinitions } from "@c9/engine";
-import { useEffect, useMemo, useState } from "react";
-import { type BundleIndex, type LeagueBundle, type LeagueChampion, loadIndex, loadLeague } from "../data/bundles";
+import { useMemo, useState } from "react";
+import { type LeagueChampion, useBundles } from "../data/bundles";
 import { championKey, useChampions } from "../data/champions";
 import { BUILT_IN_TAGS, kitTagsFor, kitTagsReviewed } from "../data/tags";
 import { useDraftStore } from "../store/draftStore";
-import { LineEditor } from "./LineEditor";
+import { useLeague } from "./readings";
 
 const ROLES = ["top", "jungle", "mid", "bot", "support"] as const;
 const ROLE_LABEL: Record<string, string> = { top: "Top", jungle: "Jungle", mid: "Mid", bot: "Bot", support: "Support" };
@@ -30,31 +30,10 @@ function groupTags(defs: readonly TagDef[]): [string, TagDef[]][] {
   return [...groups.entries()];
 }
 
-function useLeagueData() {
-  const league = useDraftStore((s) => s.league);
+export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (champion: string, byKeyboard: boolean) => void }) {
+  const { slug, league: bundle } = useLeague();
+  const index = useBundles((s) => s.index);
   const setLeague = useDraftStore((s) => s.setLeague);
-  const [index, setIndex] = useState<BundleIndex | null | undefined>(undefined);
-  const [bundle, setBundle] = useState<LeagueBundle | null>(null);
-
-  useEffect(() => {
-    void loadIndex().then(setIndex);
-  }, []);
-
-  const slug = league ?? index?.leagues.find((l) => l.league === "LCS")?.slug ?? index?.leagues[0]?.slug ?? null;
-  useEffect(() => {
-    if (!slug) return;
-    let live = true;
-    void loadLeague(slug).then((b) => live && setBundle(b));
-    return () => {
-      live = false;
-    };
-  }, [slug]);
-
-  return { index, bundle, slug, setLeague };
-}
-
-export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boolean) => void }) {
-  const { index, bundle, slug, setLeague } = useLeagueData();
   const champions = useChampions();
   const showIconTags = useDraftStore((s) => s.showIconTags);
   const setShowIconTags = useDraftStore((s) => s.setShowIconTags);
@@ -64,7 +43,6 @@ export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boole
   const [role, setRole] = useState<string>("");
   const [tag, setTag] = useState<string>("");
   const [coreOnly, setCoreOnly] = useState(true);
-  const [mode, setMode] = useState<"champions" | "tags" | "lines">("champions");
   const [inspected, setInspected] = useState<string | null>(null);
 
   const defs = useMemo(() => tagDefinitions(BUILT_IN_TAGS, tagEdits), [tagEdits]);
@@ -99,21 +77,9 @@ export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boole
   };
 
   return (
-    <aside className="palette" aria-label="Lab tools">
+    <>
       <div className="palette-top">
-        <div className="palette-modes" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === "champions"} onClick={() => setMode("champions")}>
-            Champions
-          </button>
-          <button type="button" role="tab" aria-selected={mode === "tags"} onClick={() => setMode("tags")}>
-            Edit tags
-          </button>
-          <button type="button" role="tab" aria-selected={mode === "lines"} onClick={() => setMode("lines")}>
-            Lines
-          </button>
-        </div>
-        {mode !== "lines" && (
-          <div className="palette-controls">
+        <div className="palette-controls">
             <label className="field">
               <span>Stats from</span>
               <select value={slug ?? ""} onChange={(e) => setLeague(e.target.value)} disabled={!index}>
@@ -175,15 +141,11 @@ export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boole
               </>
             )}
             {champions.status === "offline" && <p className="palette-note">Champion icons unavailable offline. Names still work.</p>}
-          </div>
-        )}
+        </div>
       </div>
 
       {mode === "tags" && <TagManager defs={defs} inspected={inspected} rows={rows} tagsOf={tagsOf} />}
-      {mode === "lines" && <LineEditor />}
-
-      {mode !== "lines" && (
-        <ul className="tiles">
+      <ul className="tiles">
           {shown.map((r) => {
             const tags = tagsOf(r);
             const core = tags.filter((t) => t.core);
@@ -222,10 +184,9 @@ export function Palette({ onAdd }: { onAdd: (champion: string, byKeyboard: boole
               </li>
             );
           })}
-          {shown.length === 0 && <li className="tiles-empty">No champions match. Clear the search or filters.</li>}
-        </ul>
-      )}
-    </aside>
+        {shown.length === 0 && <li className="tiles-empty">No champions match. Clear the search or filters.</li>}
+      </ul>
+    </>
   );
 }
 
@@ -236,9 +197,10 @@ function tagTitle(t: ResolvedTag): string | undefined {
 function tileTitle(r: Row, minor: ResolvedTag[]): string {
   const also = minor.length > 0 ? ` Minor tags: ${minor.map((t) => t.label).join(", ")}.` : "";
   if (!r.stats) return `${r.name}.${also}`;
-  const p = r.stats.presence;
-  const w = r.stats.winRate;
-  return `${r.name}: picked or banned in ${p.k} of ${p.n} games; won ${w.k} of ${w.n} picks.${also}`;
+  const { pickRate, banRate, byGame = {} } = r.stats;
+  const games = Object.entries(byGame).map(([bucket, g]) => `${g.presence.k} of ${g.presence.n} in game ${bucket.replace("G", "")}`);
+  const split = games.length > 0 ? ` Picked or banned in ${games.join(", ")}.` : "";
+  return `${r.name}: picked in ${pickRate.k} and banned in ${banRate.k} of ${pickRate.n} games.${split}${also}`;
 }
 
 function TagManager(props: { defs: TagDef[]; inspected: string | null; rows: Row[]; tagsOf: (r: Row) => ResolvedTag[] }) {

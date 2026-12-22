@@ -17,3 +17,14 @@ export function freeCell(taken: readonly Box[], from: { x: number; y: number }, 
     if (!taken.some((t) => overlaps(t, box))) return box;
   }
 }
+
+/** A clear place for something `size` big: right of `from`, or further down if that's taken. */
+export function besides(from: Box, taken: readonly Box[], size: { w: number; h: number }, gap = 130): { x: number; y: number } {
+  const x = from.x + from.w + gap;
+  let y = from.y;
+  for (;;) {
+    const hit = taken.find((t) => overlaps(t, { x: x - 20, y: y - 20, w: size.w + 40, h: size.h + 40 }));
+    if (!hit) return { x, y };
+    y = hit.y + hit.h + 41;
+  }
+}

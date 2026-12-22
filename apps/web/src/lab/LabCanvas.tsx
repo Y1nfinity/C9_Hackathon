@@ -30,10 +30,15 @@ import {
 import "tldraw/tldraw.css";
 import { loadChampions } from "../data/champions";
 import { type LabRecords, newId, useDraftStore } from "../store/draftStore";
-import { addChampion, containerOf, memoryOf } from "./labActions";
+import { CanvasNotes } from "./CanvasNotes";
+import { Comparison } from "./Comparison";
+import { touchedBy } from "./ink";
+import { addTokens, containerOf, memoryOf } from "./labActions";
 import { LabelBar } from "./LabelBar";
 import { dropRemoved, type Placed, type PlacedArrow, syncLab } from "./labSync";
-import { CHAMPION_DRAG, Palette } from "./Palette";
+import { CHAMPION_DRAG } from "./Palette";
+import { PIECE_DRAG } from "./PiecesPanel";
+import { SidePanel } from "./SidePanel";
 import { CHAMPION_TOKEN, ChampionTokenShapeUtil } from "./shapes/ChampionTokenShapeUtil";
 import { CONTAINER, ContainerShapeUtil, ContainerTool, HEADER_H, isCollapsed, renaming } from "./shapes/ContainerShapeUtil";
 import { DRAFT_BOARD, DraftBoardShapeUtil } from "./shapes/DraftBoardShapeUtil";
@@ -60,6 +65,7 @@ const overrides: TLUiOverrides = {
 
 const components: TLComponents = {
   InFrontOfTheCanvas: LabelBar,
+  OnTheCanvas: CanvasNotes,
   Toolbar: () => (
     <DefaultToolbar>
       <SelectToolbarItem />
@@ -194,6 +200,43 @@ function startSync(editor: Editor): () => void {
   };
 }
 
+const INK_DELAY = 250;
+/** The part of a token a line has to cross: the icon and name, not the empty corners. */
+const ICON = { x: 16, y: 0, w: 64, h: 74 };
+
+/** Note which icons each pen stroke runs over, a moment after the canvas stops changing. */
+function startInk(editor: Editor): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const measure = () => {
+    const shapes = editor.store.query.records("shape").get();
+    const icons = shapes.flatMap((s) => {
+      if (s.type !== CHAMPION_TOKEN) return [];
+      const { x, y } = editor.getShapePageTransform(s).point();
+      return [{ id: s.props.tokenId, page: editor.getAncestorPageId(s), x: x + ICON.x, y: y + ICON.y, w: ICON.w, h: ICON.h }];
+    });
+    const links = shapes.flatMap((s) => {
+      if (s.type !== "draw") return [];
+      const stroke = editor.getShapePageTransform(s).applyToPoints(editor.getShapeGeometry(s).vertices);
+      const page = editor.getAncestorPageId(s);
+      const tokenIds = touchedBy(stroke, icons.filter((i) => i.page === page));
+      return tokenIds.length > 1 ? [[s.id, { id: s.id, tokenIds }] as const] : [];
+    });
+    const next = Object.fromEntries(links);
+    const { inkLinks, setInkLinks } = useDraftStore.getState();
+    if (JSON.stringify(next) !== JSON.stringify(inkLinks)) setInkLinks(next);
+  };
+  const later = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => (useDraftStore.persist.hasHydrated() ? measure() : later()), INK_DELAY);
+  };
+  later();
+  const stop = editor.store.listen(later, { scope: "document" });
+  return () => {
+    clearTimeout(timer);
+    stop();
+  };
+}
+
 /** The pen draws thick yellow lines. Other tools keep whatever colour was set before. */
 function startYellowPen(editor: Editor): () => void {
   type InkStyle = { color: TLDefaultColorStyle; size: TLDefaultSizeStyle };
@@ -263,35 +306,54 @@ export function LabCanvas() {
     void loadChampions();
   }, []);
 
+  // Undo works from the side panel and label bar too, not only when the canvas has the focus.
+  useEffect(() => {
+    if (!editor) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== "z") return;
+      if ((e.target as HTMLElement | null)?.closest("input, textarea, [contenteditable=true]")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.shiftKey) editor.redo();
+      else editor.undo();
+    };
+    document.addEventListener("keydown", onKey, { capture: true });
+    return () => document.removeEventListener("keydown", onKey, { capture: true });
+  }, [editor]);
+
   const onMount = (mounted: Editor) => {
     setEditor(mounted);
     const stopSync = startSync(mounted);
+    const stopInk = startInk(mounted);
     const stopPen = startYellowPen(mounted);
     const stopGestures = startContainerGestures(mounted);
     return () => {
       stopSync();
+      stopInk();
       stopPen();
       stopGestures();
       setEditor(null);
     };
   };
 
-  const isChampion = (e: DragEvent) => e.dataTransfer.types.includes(CHAMPION_DRAG);
+  const isOurs = (e: DragEvent) => e.dataTransfer.types.includes(CHAMPION_DRAG) || e.dataTransfer.types.includes(PIECE_DRAG);
   return (
     <div className="lab">
       <div
         className="lab-canvas"
         onDragOverCapture={(e) => {
-          if (!isChampion(e)) return;
+          if (!isOurs(e)) return;
           e.preventDefault();
           e.stopPropagation();
           e.dataTransfer.dropEffect = "copy";
         }}
         onDropCapture={(e) => {
-          if (!editor || !isChampion(e)) return;
+          if (!editor || !isOurs(e)) return;
           e.preventDefault();
           e.stopPropagation();
-          addChampion(editor, e.dataTransfer.getData(CHAMPION_DRAG), editor.screenToPage({ x: e.clientX, y: e.clientY }));
+          const champion = e.dataTransfer.getData(CHAMPION_DRAG);
+          const piece = useDraftStore.getState().pieces[e.dataTransfer.getData(PIECE_DRAG)];
+          addTokens(editor, champion ? [{ champion }] : (piece?.tokens ?? []), editor.screenToPage({ x: e.clientX, y: e.clientY }));
           editor.focus();
         }}
       >
@@ -306,14 +368,9 @@ export function LabCanvas() {
           onMount={onMount}
           licenseKey={licenseKey}
         />
+        <Comparison />
       </div>
-      <Palette
-        onAdd={(champion, byKeyboard) => {
-          if (!editor) return;
-          addChampion(editor, champion);
-          if (!byKeyboard) editor.focus(); // so the label keys and Delete work straight away
-        }}
-      />
+      <SidePanel editor={editor} />
     </div>
   );
 }

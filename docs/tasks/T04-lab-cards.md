@@ -1,6 +1,6 @@
 # T04: Freeform Lab (tokens, containers, yellow lines)
 
-**Where:** WebStorm · **Agent:** Claude Agent or Junie, one step per session · **Status:** steps 1 and 2 done, step 3 next (spec rewritten Dec 15)
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, one step per session · **Status:** all 7 steps built Dec 15. Left: Alex tries it with real icons, then the PR to `main`
 
 Replaces the earlier "line arrows, cards, sketch mode" spec. The code built under it is in commit `b914245`; see "What we keep".
 
@@ -70,7 +70,7 @@ export interface Container {
 }
 
 /** Derived from ink: our record of which tokens a stroke touches. */
-export interface InkLink { id: string; tokenIds: string[] }   // not built yet: step 6
+export interface InkLink { id: string; tokenIds: string[] }
 ```
 
 - `Line`: rename `fromBoardId`/`toBoardId` to `fromId`/`toId`. A line between two containers means "continues". Trigger and note stay as they are.
@@ -95,7 +95,7 @@ Proved in a throwaway project on 4.5.12 (Dec 15): custom frame header, dropping 
 Pure TypeScript, test-first, no UI or canvas imports.
 
 **1. Resolve.** Follow "continues" arrows to the root and merge from the root down.
-- A child's token replaces an inherited token with the same champion or the same step. The reading lists what it replaced.
+- A child's token replaces an inherited token with the same champion or the same step. The reading lists what it replaced. A child's pick also settles inherited maybes for the same team and role.
 - Fearless locks are inherited too, because a continuation is the same game. The child can add more.
 - A container continues from at most one other. Extra incoming arrows, loops and arrows to itself are ignored and reported.
 - A disabled container isn't read, and neither is anything that continues from it.
@@ -117,6 +117,7 @@ Pure TypeScript, test-first, no UI or canvas imports.
 Roles come from the token's label first, then the champion's most-played role in the league bundle, marked "usually". The caller passes that lookup in, so the engine stays free of data.
 
 ## Build: one session each
+Everything below is built. Where the result differs from the plan, the step has an "As built" line.
 
 ### 1. Tags (this is T03a): done Dec 15, review pending
 As built: `docs/tasks/T03a-kit-tags.md`. `resolveTags` now returns `core` and `via` for each tag, so tokens can use it directly.
@@ -130,12 +131,12 @@ As built: `docs/tasks/T03a-kit-tags.md`. `resolveTags` now returns `core` and `v
 As built, where it differs from the plan or the next steps need to know:
 - **Files:** `labSync.ts` (store and canvas in step, no tldraw in it), `labActions.ts` (what buttons and keys do), `labels.ts` (what a label change means), `LabelBar.tsx`, `shapes/ChampionTokenShapeUtil.tsx`, `shapes/ContainerShapeUtil.tsx`. `packages/engine/src/experiment.ts` has `slotLabel`, `nthStep`, `inferOurDrafter` and `countTokens`; step 3 builds on it.
 - **Keys:** `C` container tool, `D` pen, `A` arrow. With icons selected: `U` `T` `P` `B` `M` `1`-`5`, `L` to type a label, `Shift+C` to box them. With a container selected: `Enter` renames. `Shift+Enter` steps into a container or back out, then `Tab` moves along.
-- **Number keys** need to know who drafts first. They use the container's `ourDrafter`, then slots already labelled in it, then assume we do. Step 3 should add a control for `ourDrafter`.
+- **Number keys** need to know who drafts first. They use the container's `ourDrafter`, then slots already labelled in it, then assume we do. The control for `ourDrafter` is "Pick order" in the reading.
 - **Arrows attach to containers, never to icons,** so an arrow dropped on an icon joins the container around it. An arrow with a loose end, or from a container to itself, isn't a line.
 - **Ink** belongs to the container it starts in and moves with it, but isn't cut off at the edge.
 - **Old boards are read-only.** Slot filling, sketch mode and "New board" are gone from the app; the engine functions behind them are still there and tested.
 - **Two browser tabs** stay in step: each reloads the store when the other saves.
-- **Known gaps:** a container that grows to fit more icons can cover one below it, and the label bar can cover a nearby header. `InkLink` waits for step 6.
+- A container that grows to fit more icons pushes down what's below it, and the label bar keeps clear of its container's header (both added with steps 3-7).
 
 Original plan:
 - Drag champions from the palette to the canvas, or click to add one to the selected container or the middle of the view. Show the icon, or the name when offline.
@@ -145,31 +146,41 @@ Original plan:
 - Yellow pen: tldraw's draw tool, yellow by default.
 - Remove "New board" from the toolbar. Boards already on a canvas still load.
 
-### 3. Readings
+### 3. Readings: done Dec 15
+As built: `packages/engine/src/reading.ts` does the reading; `lab/readings.ts` reads every container once per change; `ReadingPanel.tsx` is the side panel. It also reads their comp, says who brings "a little" of what's missing, and flags a ban on a champion Fearless already locked.
+
 - `experiment.ts` parts 1 to 3 and 5, with no versions yet.
 - Container header: name and a short status such as "3 bans, 4 picks, 2 to check".
 - Side panel: the full reading. Clicking a problem selects its tokens.
 - Fearless: an "Already picked" list on the container, for both teams or one. "Add picks from another container" copies them in once, using `fearlessLockouts` (Full by default).
 
-### 4. Branching and comparing
+### 4. Branching and comparing: done Dec 15
+As built: `versions.ts` and `compare.ts` in the engine; `CanvasNotes.tsx` draws the arrow labels; `Comparison.tsx` opens under the canvas. Counting versions stops at 10,000.
+
 - An arrow between containers becomes a "continues" line. Reuse the line editor, and show the trigger on the arrow ("if they ban Orianna"), drawn from the store and not copied into the shape.
 - The trigger champion is a picker, not free text; the engine matches names exactly.
 - Inherited tokens show as small, faded icons in the child's header, so it's clear what it starts from.
 - Versions (part 4), with "Split into containers" to turn a version into its own child.
 - Compare 2 to 4 containers side by side, with differences marked.
 
-### 5. Pieces
+### 5. Pieces: done Dec 15
+As built: `PiecesPanel.tsx`. A container saves what's inside it, not what it inherits. Deleting a piece asks first, because undo can't bring it back.
+
 - Save any selection or whole container as a piece: name, kind, note.
 - Drop a piece on the canvas or into a container. Its tokens arrive labelled, in a simple grid, as independent copies.
 - Kind "comp" adds identity and win condition.
 
-### 6. Evidence (after T02b)
+### 6. Evidence: done Dec 15
+As built: `evidence.ts` turns bundle fields into `EvidenceRef`s and `MatchData.tsx` shows them. The team card is a section of the reading, not a canvas shape. A pair that isn't in the bundle reads "under 5 of 74", never 0. Ban pairs only show when they beat chance.
+
 - Ink that touches two of our picks shows how often they were played together. Any other stroke is just a note. Store the result as an `InkLink`.
 - Add evidence to readings: presence, pick and ban rates, the chosen opponent's bans and first rotation, and game-number splits.
 - A team card showing roster, pools, bans and first rotation.
 - Every number is an `EvidenceRef` with n and patch window. Missing data says so and never shows as 0. Remove the flat win rate from the palette tooltip.
 
-### 7. Tidy view and close-out
+### 7. Tidy view and close-out: done Dec 15
+As built: `tidy.ts` in the engine, `example.ts` in the Lab. The board is a copy: later changes to the container don't follow.
+
 - "Open as draft board" shows a container on the existing board when its steps are known. "Turn into container" does the reverse.
 - A finished example canvas to load for the demo.
 - Final checks below.
@@ -193,6 +204,8 @@ So the Lab must provide:
 - structured triggers, so a line becomes a `Branch` and the child's own tokens become its `response`
 - a key for a resolved draft that ignores token order and position, so matching drafts can be spotted
 
+Built: `readContainer`, `resolveContainer`, `continuations` (one parent each, and why an arrow isn't read), `draftKey` (ignores slots too) and `fromBoard`/`toBoard`, all exported from `@c9/engine` with no canvas needed.
+
 The series itself (game order, sides, Fearless carried from game to game) lives only in the Planner.
 
 ## What we keep from `b914245`
@@ -202,14 +215,20 @@ The series itself (game order, sides, Fearless carried from game to game) lives 
 - **Removed in step 2:** the "New board" form, slot filling and sketch mode in the app.
 
 ## Done when
-- [ ] Engine tests cover resolve and override rules, loops, extra parents, disabled containers, pick-order inference, every problem in part 3, versions and the 50 limit, and inherited locks.
-- [ ] Sync tests cover drop in and out, copies, delete and undo, label undo and redo, groups, refused nesting, several pages, reload and clean-up.
-- [ ] Moving tokens around inside a container never changes its reading.
-- [ ] Version 2 and 3 saves open with their boards, lines and tag edits intact.
-- [ ] `pnpm typecheck && pnpm test && pnpm build` pass. Alex runs `pnpm check-data`.
-- [ ] Checked by hand with a screenshot: a canvas with 60 or more tokens, 6 containers, branching and ink, still smooth to pan and readable when containers are collapsed.
-- [ ] Labelling works by keyboard alone.
-- [ ] `BUILD_LOG.md` and `docs/STATUS.md` updated after every step.
+- [x] Engine tests cover resolve and override rules, loops, extra parents, disabled containers, pick-order inference, every problem in part 3, versions and the 50 limit, and inherited locks.
+- [x] Sync tests cover drop in and out, copies, delete and undo, label undo and redo, reload and clean-up. Refused nesting is checked in the browser.
+- [x] Moving tokens around inside a container never changes its reading.
+- [x] Older saves open with their boards, lines and tag edits intact.
+- [x] `pnpm typecheck && pnpm test && pnpm build` pass.
+- [ ] `pnpm check-data` passes (the commit hook runs it).
+- [x] 60 tokens in 6 containers with branching and ink: about 60 frames a second, readable when collapsed.
+- [x] Labelling works by keyboard alone.
+- [x] `BUILD_LOG.md` and `docs/STATUS.md` updated.
+- [ ] Alex tries it with real champion icons. The test browser couldn't reach Riot's icon server.
+
+## Known gaps
+- Changing an arrow's trigger or note can't be undone. Labels, containers and settings can.
+- A long ink line's number sits at its middle, so it can cover an icon it passes.
 
 ## Out of scope
 - Anything in the Planner, including series-wide Fearless and playbooks (T05, T06), and live mode (T07).

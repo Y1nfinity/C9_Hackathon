@@ -21,8 +21,9 @@ Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 - Design doc: https://claude.ai/artifact/3dMnZQ3S6uwN9sqLignrnw (summary in `docs/design.md`)
 - Repo scaffold: web app (tldraw Lab + Planner placeholder), `packages/model`, `packages/engine`, `pipeline/`, agent skills, data-safety hook
 - Engine: `DRAFT_ORDER`, `applyAction`, `fearlessLockouts`, `evaluateTrigger`, `matchBranch`, `undoLast`, `clearBoard`, tag merging/editing (74 tests). `Board.lockedOut` is `Lockouts { us, them }`; `Trigger.by` is `Party` (`us`/`them`)
-- Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex); 30 tests
-- Lab: freeform canvas (T04 step 2). Champion icons with labels, containers, yellow pen, arrows between containers, label bar and keys, undo that covers labels. Palette with stats and tags, and a tag manager (T03). All saved in the browser
+- Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex), splits by game of the series, champion pairs and ban pairs (T02b); 34 tests
+- Engine, Lab side: `readContainer` (what an experiment says, with problems), `versionsOf`, `compareReadings`, `draftKey`, `toBoard`/`fromBoard` (127 engine tests in all)
+- Lab (T04, all 7 steps): champion icons with labels, containers, yellow pen, arrows that continue a draft when a trigger happens. Each container is read in the side panel: problems, comp, versions, Fearless "already picked", match data, opponent habits. Compare 2-4 side by side, save pieces, open as a draft board, example canvas. Palette with stats and tags, and a tag manager (T03). All saved in the browser
 - Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
@@ -30,7 +31,7 @@ Last updated: 2026-12-15. Deadline: **Jan 12, 2027, 11:00 am PT** (28 days).
 
 - [x] `pnpm fetch-docs` (tldraw docs for agents)
 - [x] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
-- [ ] Local `main` is still at the scaffold commit: fetch and check that T01-T03 are merged
+- [ ] Merge T03 (PR `t03-lab-board`), then T04, then update local `main`
 
 ## Task queue
 
@@ -40,10 +41,10 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | --- | --- | --- | --- |
 | T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
 | T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | done, PR `t02-team-bundles` |
-| T02b | Pipeline: game-number splits first (G1, G2, G3+; pick and ban rates), then league-level ban pairs and champion pairs with n >= 5. Too thin per team: 4 of 44 teams have any pair at n >= 5 | PyCharm | todo (before T04 step 6) |
-| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15 (T04 step 1); **human review to do**, list in the spec |
+| T02b | Pipeline: game-number splits first (G1, G2, G3+; pick and ban rates), then league-level ban pairs and champion pairs with n >= 5. Too thin per team: 4 of 44 teams have any pair at n >= 5 | PyCharm | done Dec 15, on `t04-lab-cards` |
+| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15, ten blank champions filled in; **human review to do**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
-| T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | steps 1-2 done; step 3 (readings and Fearless "already picked") is next. Earlier board work is in `b914245` |
+| T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
 | T05 | Planner: series overview (Fearless budget, side/pick-order advisor) | WebStorm | todo |
 | T06 | Planner: playbook editor (React Flow) + Promote from Lab | WebStorm | todo |
 | T07 | Live draft mode | WebStorm | todo |
@@ -63,6 +64,7 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - LCS 16.11-16.17: blue side won 52 of 74 games.
 - Trim names (`"Loki "`).
 - tldraw is 4.5.12, but `pnpm fetch-docs` downloads docs for the latest release (5.7): check APIs against `node_modules`.
+- Pair stats: a bundle lists a pair from 5 games up (league) or 3 (team). Not listed means "fewer", not zero.
 
 ## Open questions
 

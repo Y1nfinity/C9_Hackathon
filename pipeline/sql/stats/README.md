@@ -11,4 +11,7 @@ SELECT game_id FROM valid_games WHERE league = 'LCS' AND patch IN ('16.15', '16.
 SET VARIABLE team_id = '<team id from the teams view>';
 ```
 
+`champion_pairs` and `league_ban_pairs` also need `SET VARIABLE min_pair_games = 5;`. For a whole league's pairs, use
+`SET VARIABLE team_id = NULL;`.
+
 Every count here is an aggregate. Never add a query that returns one row per game.

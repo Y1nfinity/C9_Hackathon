@@ -4,8 +4,9 @@
 
 Run `pipeline.export_drafts` first. Writes apps/web/public/bundles/:
 - index.json                 leagues and teams with their windows
-- leagues/<league-slug>.json champion stats, tags, roles, slot win rates, side and pick-order results
-- teams/<team_id>.json       roster by role, player pools, bans, first-rotation picks, record
+- leagues/<league-slug>.json champion stats, tags, roles, slot win rates, splits by game of the series,
+                             champion pairs, ban pairs, side and pick-order results
+- teams/<team_id>.json       roster by role, player pools, bans, first-rotation picks, pairs, record
 
 Bundles hold aggregates only (counts and rates with n). `assert_aggregate_only` fails the
 build if a game id, series id or per-game row gets into one. See .agents/skills/stat-evidence.
@@ -30,6 +31,12 @@ from pipeline.db import connect, read_sql
 PRIOR_RATE = 0.5  # win rates shrink toward 50%
 PRIOR_STRENGTH = 10  # a + b of the beta prior: weight of 10 imaginary games
 LOW_EVIDENCE_N = 5
+
+# Pairs are only listed once they've happened this often. Rarer ones are noise, and listing every
+# one-off pair would come close to shipping per-game rows. The app reads "not listed" as "fewer".
+MIN_PAIR_GAMES = 5
+MIN_TEAM_PAIR_GAMES = 3
+GAME_BUCKETS = ("G1", "G2", "G3+")
 
 # Champion tags, computed per league window. Thresholds were set from the real distributions
 # (Dec 2026): contested ~ top 10% of presence, blind ~ top 15-20% of early-pick share,
@@ -149,6 +156,11 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def _set_pairs(con: duckdb.DuckDBPyConnection, min_games: int, team_id: str | None) -> None:
+    con.execute("SET VARIABLE min_pair_games = ?", [min_games])
+    con.execute("SET VARIABLE team_id = ?", [team_id])
+
+
 def league_bundle(con: duckdb.DuckDBPyConnection, league: str, window: Window) -> dict[str, Any]:
     _set_window(con, "valid_games WHERE league = ? AND list_contains(?, patch)", [league, list(window.patches)])
     slots: dict[str, dict[str, Any]] = {}
@@ -157,6 +169,23 @@ def league_bundle(con: duckdb.DuckDBPyConnection, league: str, window: Window) -
     role_picks: dict[str, dict[str, int]] = {}
     for r in _rows(con, "stats/league_champion_roles"):
         role_picks.setdefault(r["champion"], {})[r["role"]] = r["picks"]
+
+    bucket_games = {r["bucket"]: r["games"] for r in _rows(con, "stats/league_games_by_bucket")}
+    by_game: dict[str, dict[str, dict[str, Any]]] = {}
+    for r in _rows(con, "stats/league_champions_by_game"):
+        by_game.setdefault(r["champion"], {})[r["bucket"]] = r
+
+    def game_split(champion: str) -> dict[str, Any]:
+        # A bucket the champion never appeared in is a real 0, as long as games were played in it.
+        seen = by_game.get(champion, {})
+        return {
+            b: {
+                key: rate(seen[b][col] if b in seen else 0, bucket_games[b])
+                for key, col in (("presence", "games_present"), ("pickRate", "picks"), ("banRate", "bans"))
+            }
+            for b in GAME_BUCKETS
+            if bucket_games.get(b)
+        }
 
     champions = []
     for r in _rows(con, "stats/league_champions"):
@@ -185,12 +214,27 @@ def league_bundle(con: duckdb.DuckDBPyConnection, league: str, window: Window) -
                 "earlyPick": rate(r["early_picks"], r["picks"]),
                 "latePick": rate(r["late_picks"], r["picks"]),
                 "bySlot": slots.get(r["champion"], {}),
+                "byGame": game_split(r["champion"]),
             }
         )
 
     sides = _rows(con, "stats/league_sides")
     by_side = {s: _sum(sides, lambda r, s=s: r["side"] == s) for s in ("blue", "red")}
     by_drafter = {d: _sum(sides, lambda r, d=d: r["drafter"] == d) for d in ("first", "second")}
+    _set_pairs(con, MIN_PAIR_GAMES, None)
+    pairs = [
+        {"a": r["a"], "b": r["b"], "together": rate(r["together"], window.games)}
+        for r in _rows(con, "stats/champion_pairs")
+    ]
+    ban_pairs = [
+        {
+            "a": r["a"],
+            "b": r["b"],
+            "together": rate(r["together"], window.games),
+            "expected": round(r["expected"], 1),
+        }
+        for r in _rows(con, "stats/league_ban_pairs")
+    ]
     first_on_red = sum(r["team_games"] for r in sides if r["drafter"] == "first" and r["side"] == "red")
 
     return {
@@ -202,6 +246,10 @@ def league_bundle(con: duckdb.DuckDBPyConnection, league: str, window: Window) -
             "firstPickWinRate": win_rate(by_drafter["first"][1], by_drafter["first"][0]),
             "firstPickOnRed": rate(first_on_red, by_drafter["first"][0]),
         },
+        "gamesByBucket": {b: bucket_games[b] for b in GAME_BUCKETS if b in bucket_games},
+        "minPairGames": MIN_PAIR_GAMES,
+        "pairs": pairs,
+        "banPairs": ban_pairs,
         "champions": champions,
     }
 
@@ -257,6 +305,11 @@ def team_bundle(con: duckdb.DuckDBPyConnection, team_id: str, name: str, league:
             {"champion": r["champion"], "rate": rate(r["picks"], drafter_games[r["drafter"]]), "wins": r["wins"]}
         )
 
+    _set_pairs(con, MIN_TEAM_PAIR_GAMES, team_id)
+    pairs = [
+        {"a": r["a"], "b": r["b"], "together": rate(r["together"], games)} for r in _rows(con, "stats/champion_pairs")
+    ]
+
     return {
         "teamId": team_id,
         "name": name,
@@ -269,6 +322,8 @@ def team_bundle(con: duckdb.DuckDBPyConnection, team_id: str, name: str, league:
         "roster": roster,
         "bans": bans,
         "firstRotationPicks": first_rotation,
+        "minPairGames": MIN_TEAM_PAIR_GAMES,
+        "pairs": pairs,
     }
 
 

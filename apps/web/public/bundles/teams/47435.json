@@ -1712,5 +1712,18 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ambessa",
+   "b": "Bard",
+   "together": {
+    "value": 0.2,
+    "k": 3,
+    "n": 15,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

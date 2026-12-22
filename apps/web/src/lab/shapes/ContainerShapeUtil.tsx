@@ -1,5 +1,3 @@
-import { countTokens } from "@c9/engine";
-import type { Token } from "@c9/model";
 import { useRef, useState } from "react";
 import {
   atom,
@@ -18,8 +16,10 @@ import {
   useValue,
   Vec,
 } from "tldraw";
+import { iconFor, useChampions } from "../../data/champions";
 import { useDraftStore } from "../../store/draftStore";
 import { changeContainer, setCollapsed } from "../labActions";
+import { statusText, useReadings } from "../readings";
 
 // A container is tldraw's own "frame" shape with `meta.containerId`, the way a line is its arrow
 // with `meta.lineId`. Keeping the type "frame" matters: tldraw 4.5 hard-codes how frames are
@@ -141,14 +141,14 @@ function ContainerView({ shape }: { shape: TLFrameShape }) {
   const editor = useEditor();
   const isRenaming = useValue("is renaming", () => renaming.get() === shape.id, [shape.id]);
   const isSelected = useValue("is selected", () => editor.getOnlySelectedShapeId() === shape.id, [editor, shape.id]);
-  const container = useDraftStore((s) => s.containers[String(shape.meta.containerId)]);
-  const tokens = useDraftStore((s) => s.tokens);
-  if (!container) return <div className="container-box" />;
+  const reading = useReadings().get(String(shape.meta.containerId));
+  if (!reading) return <div className="container-box" />;
 
-  const inside = Object.values(tokens).filter((t) => t.containerId === container.id && !t.removed);
+  const { container, resolved, problems, status } = reading;
   const collapsed = isCollapsed(shape);
+  const text = statusText(reading);
   return (
-    <div className={`container-box${container.enabled ? "" : " container-off"}`}>
+    <div className={`container-box${status === "read" ? "" : " container-off"}`}>
       <header className="container-head">
         {isRenaming ? (
           <NameField
@@ -162,8 +162,9 @@ function ContainerView({ shape }: { shape: TLFrameShape }) {
         ) : (
           <span className="container-name">{container.name}</span>
         )}
-        <span className="container-summary" title={summarize(inside)}>
-          {container.enabled ? summarize(inside) : "Off"}
+        {resolved.inherited.length > 0 && <Inherited champions={resolved.inherited.map((t) => t.champion)} />}
+        <span className="container-summary" title={text}>
+          {text}
         </span>
         <span
           className="container-buttons"
@@ -171,6 +172,18 @@ function ContainerView({ shape }: { shape: TLFrameShape }) {
           onDoubleClick={stopEventPropagation}
           onClick={() => editor.getContainer().focus()} // or shortcuts would stop working
         >
+          {status === "read" && problems.length > 0 && (
+            <button
+              type="button"
+              className="container-check"
+              onClick={() => {
+                editor.select(shape.id);
+                useDraftStore.getState().setTab("reading");
+              }}
+            >
+              {problems.length} to check
+            </button>
+          )}
           {(isSelected || !container.enabled) && (
             <button type="button" onClick={() => changeContainer(editor, shape.id, { enabled: !container.enabled })}>
               {container.enabled ? "Turn off" : "Turn on"}
@@ -182,6 +195,22 @@ function ContainerView({ shape }: { shape: TLFrameShape }) {
         </span>
       </header>
     </div>
+  );
+}
+
+const INHERITED_SHOWN = 5;
+
+/** What this container starts from, small and faded, so it's clear the draft isn't only what's inside. */
+function Inherited({ champions }: { champions: string[] }) {
+  useChampions((s) => s.status); // re-render when icons arrive
+  return (
+    <span className="container-inherited" title={`Continues with ${champions.join(", ")}`}>
+      {champions.slice(0, INHERITED_SHOWN).map((name) => {
+        const icon = iconFor(name);
+        return icon ? <img key={name} src={icon} alt={name} draggable={false} /> : <span key={name}>{name.slice(0, 2)}</span>;
+      })}
+      {champions.length > INHERITED_SHOWN && ` +${champions.length - INHERITED_SHOWN}`}
+    </span>
   );
 }
 
@@ -210,17 +239,4 @@ function NameField({ name, onDone }: { name: string; onDone: (name: string) => v
       }}
     />
   );
-}
-
-/** "2 bans, 3 picks, 1 maybe". The full reading comes with T04 step 3. */
-export function summarize(tokens: readonly Token[]): string {
-  const n = countTokens(tokens);
-  const part = (count: number, one: string, many = `${one}s`) => (count === 0 ? null : `${count} ${count === 1 ? one : many}`);
-  const parts = [
-    part(n.bans, "ban"),
-    part(n.ourPicks + n.theirPicks + n.picks, "pick"),
-    part(n.maybes, "maybe"),
-    part(n.unlabelled, "unlabelled", "unlabelled"),
-  ].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Empty";
 }

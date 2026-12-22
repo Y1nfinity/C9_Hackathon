@@ -1810,5 +1810,28 @@
     "wins": 0
    }
   ]
- }
+ },
+ "minPairGames": 3,
+ "pairs": [
+  {
+   "a": "Ezreal",
+   "b": "Karma",
+   "together": {
+    "value": 0.2105,
+    "k": 4,
+    "n": 19,
+    "lowEvidence": false
+   }
+  },
+  {
+   "a": "Jarvan IV",
+   "b": "Jayce",
+   "together": {
+    "value": 0.1579,
+    "k": 3,
+    "n": 19,
+    "lowEvidence": false
+   }
+  }
+ ]
 }

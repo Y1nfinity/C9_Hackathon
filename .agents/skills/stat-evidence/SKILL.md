@@ -35,7 +35,10 @@ Every rate is `{value, k, n, lowEvidence}`; every win rate adds `shrunk`.
 | team | `roster[]` (`role`, `games`, `pool[]`) | Players by main role; each champion's win rate and last patch |
 | team | `bans.by` / `bans.against` per side | What the team bans, and what opponents ban against it |
 | team | `firstRotationPicks.first` / `.second` | The team's steps 7-12 picks by pick order |
-
+| league | `gamesByBucket`, `champions[].byGame.G1/G2/G3+` | Games, and presence, pick and ban rates, by game of the series. No win rates: too thin per game number |
+| league | `pairs[]` (`a`, `b`, `together`) | Two champions on the same team, n = games in the window. Only listed from `minPairGames` (5) up; not listed means "fewer than 5", never 0 |
+| league | `banPairs[]` (plus `expected`) | Two champions banned by opposite teams in steps 1-6. `expected` is the games chance alone would give: show it next to the count |
+| team | `pairs[]` | The same for one team, from 3 games up. Show the count, not the rate: samples are tiny |
 | league | `champions[].tags`, `roles`, `earlyPick`, `latePick` | Data-derived tags (below), role split of picks, pick-timing shares |
 
 ## Champion tags (computed per league window, `build_bundles.TAG_RULES`)
@@ -49,7 +52,7 @@ Every rate is `{value, k, n, lowEvidence}`; every win rate adds `shrunk`.
 
 Thresholds come from the real distributions (Dec 2026). Kit-based tags (dash, global, engage...) are not data-derived: they go in a hand-curated champion file (T03).
 
-Deferred (T02b): `banTrade`, `pairRate`, game-number-in-series splits. Add new fields here when you add them in code.
+Add new fields here when you add them in code. In the app, `lab/evidence.ts` turns bundle fields into `EvidenceRef`s.
 
 ## Tests
 
