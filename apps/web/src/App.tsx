@@ -1,26 +1,33 @@
-import { useState } from "react";
 import { LabCanvas } from "./lab/LabCanvas";
+import { useNav } from "./nav";
 import { PlannerView } from "./planner/PlannerView";
 
-type View = "lab" | "planner";
-
 export function App() {
-  const [view, setView] = useState<View>("lab");
+  const view = useNav((s) => s.view);
+  const go = useNav((s) => s.go);
 
   return (
     <div className="app">
       <header className="app-header">
         <span className="app-title">DraftGraph</span>
         <nav className="app-nav" aria-label="Views">
-          <button type="button" aria-pressed={view === "lab"} onClick={() => setView("lab")}>
+          <button type="button" aria-pressed={view === "lab"} onClick={() => go("lab")}>
             Lab
           </button>
-          <button type="button" aria-pressed={view === "planner"} onClick={() => setView("planner")}>
+          <button type="button" aria-pressed={view === "planner"} onClick={() => go("planner")}>
             Planner
           </button>
         </nav>
       </header>
-      <main className="app-main">{view === "lab" ? <LabCanvas /> : <PlannerView />}</main>
+      {/* The Lab stays mounted so its canvas, sync and undo history survive a visit to the Planner. */}
+      <main className="app-main" hidden={view !== "lab"}>
+        <LabCanvas />
+      </main>
+      {view === "planner" && (
+        <main className="app-main">
+          <PlannerView />
+        </main>
+      )}
     </div>
   );
 }

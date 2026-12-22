@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
+Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 
 ## Decisions
 
@@ -14,6 +14,7 @@ Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 | Default stat window | Last 3 patches the team played; user can narrow or widen | Dec 14 |
 | Lab model | Freeform: labelled champion tokens, and containers that each read as one draft experiment. Position means nothing; no nesting; Fearless locks sit on the container | Dec 15 |
 | Planner model | Reads Lab experiments like a chess opening book (positions, variations, main line) and holds series-wide Fearless | Dec 15 |
+| Playbooks | Point at Lab containers and read their arrows live; nothing copied. `Branch.response` is us/them token labels. Live mode will freeze a copy | Dec 21 (default taken; Alex to confirm) |
 | Out of scope v1 | Multiplayer, accounts, server DB, scrim log, in-app chat/LLM, post-series review (cut unless ahead) | Dec 14 |
 
 ## Done
@@ -24,6 +25,7 @@ Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 - Pipeline: drafts with real steps, inferred roles, shared SQL (`pipeline/sql/`), stats bundles in `apps/web/public/bundles/` (6 leagues, 44 teams) with champion tags (contested, blind, late, flex), splits by game of the series, champion pairs and ban pairs (T02b); 34 tests
 - Engine, Lab side: `readContainer` (what an experiment says, with problems), `versionsOf`, `compareReadings`, `draftKey`, `toBoard`/`fromBoard` (127 engine tests in all)
 - Lab (T04, all 7 steps): champion icons with labels, containers, yellow pen, arrows that continue a draft when a trigger happens. Each container is read in the side panel: problems, comp, versions, Fearless "already picked", match data, opponent habits. Compare 2-4 side by side, save pieces, open as a draft board, example canvas. Palette with stats and tags, and a tag manager (T03). All saved in the browser
+- Planner (T05, T06): series setup, game-by-game draft entry through the engine, series Fearless (`seriesLockouts`, `withSeriesLocks`), champion budget, side and pick-order advisor, JSON export/import of Lab and Planner together; Promote from the Lab, React Flow playbook tree with main line and live trigger editing, three templates (`branchesOf`, `promotable`, `transpositions`). 155 engine and 81 web tests
 - Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 
@@ -32,9 +34,10 @@ Last updated: 2026-12-21. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 - [x] `pnpm fetch-docs` (tldraw docs for agents)
 - [x] `cd pipeline`, `uv sync`, `uv run python -m pipeline.export_drafts`, then `uv run python -m pipeline.build_bundles`; commit the bundles
 - [x] T04 work committed on `t04-lab-cards` (Dec 21); typecheck, 127 engine + 65 web + 34 pipeline tests, build and `check-data` pass. Local `main` fast-forwarded to GitHub `main`
-- [ ] Push `t04-lab-cards` from WebStorm (Git > Push)
-- [ ] On GitHub, merge PR #3 (`t03-lab-board`), then PR #4 (`t04-lab-cards`). Checked: both merge with no conflicts, and `main` then equals the T04 tree
-- [ ] Locally: `git checkout main`, `git pull`, then start each new task on its own branch from `main` (`t05-planner-series`, ...)
+- [x] Push `t04-lab-cards`
+- [x] PRs #3 and #4 merged into `main` (Dec 21)
+- [x] `t05-planner-series` branched from `main`
+- [ ] Run `pnpm install` after pulling `t05-planner-series`: it adds `@xyflow/react`
 - [ ] Alex: try the Lab with real icons; review the T03a kit tags
 
 ## Task queue
@@ -49,9 +52,9 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15, ten blank champions filled in; **human review to do**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
 | T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
-| T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | todo; spec ready, **next** |
-| T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | todo; spec ready. Confirm the playbook decision first (Open questions) |
-| T07 | Live draft mode | WebStorm | todo; spec ready |
+| T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | built Dec 21 on `t05-planner-series`; needs Alex's try-out and a PR |
+| T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
+| T07 | Live draft mode | WebStorm | todo; spec ready, **next** |
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | todo; spec ready |
 
 Schedule: T04 merged by Dec 23 · T05 by Dec 29 · T06 by Jan 3 · T07 by Jan 8 · T08 Jan 9-12 (submit Jan 11). If T05-T06 slip, protect Promote (T06) and cut T07's extras first.
@@ -68,11 +71,11 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - LCS 16.11-16.17: blue side won 52 of 74 games.
 - Trim names (`"Loki "`).
 - tldraw is 4.5.12, but `pnpm fetch-docs` downloads docs for the latest release (5.7): check APIs against `node_modules`.
+- Champion budget: in 16.15-16.17 only Blaber (Vi, 5 games) has a champion at 5+ games on Cloud9 Kia; tier 2 (2-4 games) is where the pools are.
 - Pair stats: a bundle lists a pair from 5 games up (league) or 3 (team). Not listed means "fewer", not zero.
 
 ## Open questions
 
-- **T06 playbooks: point at Lab containers (recommended) or copy them?** Pointing keeps one store and makes Lab edits show in the plan; T07 freezes a copy at draft start. Also changes `Branch.response` to us/them token labels. Details in the T06 spec.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?

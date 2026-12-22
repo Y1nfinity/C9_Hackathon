@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Board, Branch, ChampionId, DraftAction, Drafter, Playbook, Trigger } from "@c9/model";
+import type { Board, Branch, ChampionId, DraftAction, Drafter, PlannedToken, Trigger } from "@c9/model";
 import { evaluateTrigger, matchBranch } from "./branch";
 import { applyAction, NO_LOCKOUTS } from "./draft";
 import { stepAt } from "./draftOrder";
@@ -25,12 +25,12 @@ function play(board: Board, champions: ReadonlyArray<ChampionId | null>): Board 
 // Steps 1-6 bans (first, second, first, second, first, second), 7-12 picks B1 R1 R2 B2 B3 R3.
 const PHASE1_BANS: ChampionId[] = ["Leblanc", "Kalista", "Rumble", "Vi", "Corki", "Rell"]; // no Azir or Orianna: tests use them
 
-function branch(id: string, trigger: Trigger, parentId: string | null = null, response: DraftAction[] = []): Branch {
+function branch(id: string, trigger: Trigger, parentId: string | null = null, response: PlannedToken[] = []): Branch {
   return { id, parentId, trigger, response, evidence: [] };
 }
 
-function playbook(...branches: Branch[]): Playbook {
-  return { id: "pb", name: "Game 1", gameNumber: 1, branches };
+function playbook(...branches: Branch[]): Branch[] {
+  return branches;
 }
 
 const ids = (bs: Branch[]) => bs.map((b) => b.id).sort();
@@ -168,7 +168,7 @@ describe("matchBranch", () => {
       "speculative",
       { kind: "picked", champion: "Azir", by: "them" },
       null,
-      [{ step: 12, drafter: "second", type: "pick", champion: "Azir" }],
+      [{ step: 12, by: "them", as: "pick", champion: "Azir" }],
     );
     const board = emptyBoard({ actions: [act(8, "Azir")] });
     const match = matchBranch(playbook(speculative), board);
@@ -214,7 +214,7 @@ describe("matchBranch", () => {
 
   it("flags a live or pending branch whose response is already taken", () => {
     const respondWithOri = branch("ori", { kind: "banned", champion: "Azir", by: "them" }, null, [
-      { step: 7, drafter: "first", type: "pick", champion: "Orianna" },
+      { step: 7, by: "us", as: "pick", champion: "Orianna" },
     ]);
     const board = play(emptyBoard(), ["Orianna", "Azir"]); // Orianna banned at step 1
     const m = matchBranch(playbook(respondWithOri), board);
@@ -223,14 +223,14 @@ describe("matchBranch", () => {
   });
 
   it("flags a response pick that Fearless locks for us", () => {
-    const b = branch("lux", { kind: "always" }, null, [{ step: 7, drafter: "first", type: "pick", champion: "Lux" }]);
+    const b = branch("lux", { kind: "always" }, null, [{ step: 7, by: "us", as: "pick", champion: "Lux" }]);
     const board = emptyBoard({ lockedOut: { us: ["Lux"], them: ["Lux"] } });
     expect(ids(matchBranch(playbook(b), board).blockedResponse)).toEqual(["lux"]);
   });
 
   it("does not flag responses of broken branches", () => {
     const b = branch("x", { kind: "picked", champion: "Azir", by: "them" }, null, [
-      { step: 7, drafter: "first", type: "pick", champion: "Azir" },
+      { step: 7, by: "us", as: "pick", champion: "Azir" },
     ]);
     const board = play(emptyBoard(), ["Azir"]);
     const m = matchBranch(playbook(b), board);
@@ -251,7 +251,7 @@ describe("matchBranch", () => {
     const board = play(emptyBoard(), ["Rumble", "Azir"]);
     const m = matchBranch(pb, board);
     const all = [...m.live, ...m.pending, ...m.broken, ...m.invalid].map((x) => x.id).sort();
-    expect(all).toEqual(ids(pb.branches));
+    expect(all).toEqual(ids(pb));
   });
 
   it("works the same when we draft second", () => {
@@ -259,5 +259,19 @@ describe("matchBranch", () => {
     const board = play(emptyBoard({ ourDrafter: "second" as Drafter }), ["Azir"]);
     const m = matchBranch(pb, board);
     expect(ids(m.current)).toEqual(["ban-azir"]);
+  });
+
+  it("keeps a planned pick with its team when we draft second", () => {
+    // Lux is locked for us only (Soft Fearless). The plan names us, so it stays blocked whoever drafts first.
+    const b = branch("lux", { kind: "always" }, null, [{ by: "us", as: "pick", champion: "Lux" }]);
+    const locks = { us: ["Lux"], them: [] };
+    expect(ids(matchBranch(playbook(b), emptyBoard({ lockedOut: locks, ourDrafter: "second" })).blockedResponse)).toEqual(["lux"]);
+    const theirs = branch("lux", { kind: "always" }, null, [{ by: "them", as: "pick", champion: "Lux" }]);
+    expect(matchBranch(playbook(theirs), emptyBoard({ lockedOut: locks, ourDrafter: "second" })).blockedResponse).toEqual([]);
+  });
+
+  it("doesn't flag a planned ban on a locked champion", () => {
+    const b = branch("ban", { kind: "always" }, null, [{ by: "us", as: "ban", champion: "Lux" }]);
+    expect(matchBranch(playbook(b), emptyBoard({ lockedOut: { us: ["Lux"], them: ["Lux"] } })).blockedResponse).toEqual([]);
   });
 });

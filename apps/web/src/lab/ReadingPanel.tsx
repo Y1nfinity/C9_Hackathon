@@ -11,6 +11,7 @@ import { loadExample } from "./example";
 import { boardToContainer, changeContainer, containerOf, openAsBoard, shapeOfContainer, showContainer, showLine, showTokens, splitVersions } from "./labActions";
 import { LineEditor } from "./LineEditor";
 import { MatchData } from "./MatchData";
+import { Promote } from "./Promote";
 import { statusText, useReadings } from "./readings";
 import { CONTAINER } from "./shapes/ContainerShapeUtil";
 import { DRAFT_BOARD, type DraftBoardShape } from "./shapes/DraftBoardShapeUtil";
@@ -77,9 +78,12 @@ function Overview({ editor, readings, selected }: { editor: Editor; readings: Ma
         <>
           <h2 className="panel-title">{selected.length > 1 ? `${selected.length} containers selected` : "All containers"}</h2>
           {selected.length > 1 ? (
-            <button type="button" className="panel-button" disabled={selected.length > 4} onClick={() => compare(selected)}>
-              {selected.length > 4 ? "Select 2 to 4 to compare" : "Compare side by side"}
-            </button>
+            <>
+              <button type="button" className="panel-button" disabled={selected.length > 4} onClick={() => compare(selected)}>
+                {selected.length > 4 ? "Select 2 to 4 to compare" : "Compare side by side"}
+              </button>
+              <Promote ids={selected} />
+            </>
           ) : (
             <p className="panel-hint">Click one to read it. Shift-click two to four on the canvas to compare them.</p>
           )}
@@ -190,6 +194,7 @@ function FullReading({ editor, reading, readings }: ReadingProps) {
         </>
       )}
 
+      <Promote ids={[id]} />
       <AlreadyPicked editor={editor} reading={reading} others={others} />
       <Setup editor={editor} reading={reading} />
       {status === "read" && <MatchData reading={reading} />}

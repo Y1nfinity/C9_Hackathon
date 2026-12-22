@@ -141,34 +141,57 @@ export type Trigger =
   | { kind: "picked"; champion: ChampionId; by?: Party }
   | { kind: "open-at"; champion: ChampionId; step: number };
 
+/** What a branch plans to do: a champion with Lab labels, always for a named team. */
+export type PlannedToken = TokenLabels & { champion: ChampionId; by: Party };
+
+/**
+ * One position in a playbook. Derived from the Lab (see engine `branchesOf`), never stored:
+ * `id` is the container's id and `parentId` the container it continues from.
+ */
 export interface Branch {
   id: string;
   parentId: string | null;
+  /** The arrow this branch comes from. None for the root. */
+  lineId?: string;
   trigger: Trigger;
-  response: DraftAction[];
+  /** The container's own counted tokens, by team, so a change of pick order doesn't move them. */
+  response: PlannedToken[];
   evidence: EvidenceRef[];
   note?: string;
 }
 
-/** A tree of branches for one game of a series. */
+/**
+ * A playbook for one game of a series. It points at a Lab container (the opening position); the
+ * branches are the "continues" arrows below it, read from the Lab each time, never copied.
+ */
 export interface Playbook {
   id: string;
   name: string;
+  seriesId: string;
   gameNumber: number;
-  branches: Branch[];
-  /** Set when the playbook was promoted from Lab boards and lines. */
-  promotedFromBoardIds?: string[];
+  rootContainerId: string;
+  /** Container ids the coach marked as the main line, root first. */
+  mainLine: string[];
+  note?: string;
 }
+
+export type GameOutcome = "win" | "loss";
 
 export interface SeriesGamePlan {
   gameNumber: number;
+  /** Our map side. Separate from pick order under First Selection. */
   side?: Side;
+  /** Our pick order. */
   drafter?: Drafter;
   playbookId?: string;
+  /** The draft as it happened, entered step by step. Its picks set Fearless for later games. */
+  result?: Board;
+  outcome?: GameOutcome;
 }
 
 export interface SeriesPlan {
   id: string;
+  name?: string;
   ourTeamId: string;
   opponentTeamId: string;
   format: SeriesFormat;

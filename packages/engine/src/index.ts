@@ -37,3 +37,7 @@ export {
   setTagHidden,
   tagDefinitions,
 } from "./tags";
+export { gamesToWin, maxGames, seriesLockouts, seriesState, withSeriesLocks } from "./series";
+export type { SeriesLocks, SeriesState } from "./series";
+export { branchesOf, promotable, transpositions } from "./playbook";
+export type { PromoteCheck, PromoteCode, PromoteNote } from "./playbook";

@@ -1,5 +1,5 @@
-import type { Board, ChampionId, Container, InkLink, Line, Piece, TagEdits, Token } from "@c9/model";
-import { createTag, deleteTag, EMPTY_TAG_EDITS, renameTag, setChampionTag, setTagHidden } from "@c9/engine";
+import type { Board, ChampionId, Container, InkLink, Line, Piece, Playbook, SeriesGamePlan, SeriesPlan, TagEdits, Token } from "@c9/model";
+import { applyAction, clearBoard, createTag, deleteTag, DRAFT_ORDER, EMPTY_TAG_EDITS, maxGames, renameTag, seriesLockouts, setChampionTag, setTagHidden, undoLast } from "@c9/engine";
 import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -22,6 +22,8 @@ interface DraftState extends PersistedDraftState {
   pinnedReading: { containerId: string; selection: string } | null;
   /** Containers laid side by side. Fewer than two means none. */
   comparing: string[];
+  /** The Planner's last refused or doubtful move in a game's draft. */
+  gameMessage: { seriesId: string; gameNumber: number; kind: "error" | "warning"; text: string } | null;
 
   setTab(tab: LabTab): void;
   pinReading(containerId: string, selection: string): void;
@@ -42,6 +44,23 @@ interface DraftState extends PersistedDraftState {
   createPiece(piece: Omit<Piece, "id">): Piece;
   updatePiece(id: string, changes: Partial<Omit<Piece, "id">>): void;
   deletePiece(id: string): void;
+
+  createSeries(input: Omit<SeriesPlan, "id" | "games">): SeriesPlan;
+  updateSeries(id: string, changes: Partial<Omit<SeriesPlan, "id" | "games">>): void;
+  deleteSeries(id: string): void;
+  selectSeries(id: string | null): void;
+  updateGame(seriesId: string, gameNumber: number, changes: Partial<Omit<SeriesGamePlan, "gameNumber">>): void;
+  /** Enter the next step of a game's draft. `null` skips a ban. */
+  playGame(seriesId: string, gameNumber: number, champion: ChampionId | null): boolean;
+  undoGame(seriesId: string, gameNumber: number): void;
+  clearGame(seriesId: string, gameNumber: number): void;
+  dismissGameMessage(): void;
+  /** Make a playbook the plan for its game, replacing any earlier one. */
+  createPlaybook(input: Omit<Playbook, "id">): Playbook;
+  updatePlaybook(id: string, changes: Partial<Omit<Playbook, "id">>): void;
+  deletePlaybook(id: string): void;
+  /** Replace everything saved, from an export file. */
+  importState(state: PersistedDraftState): void;
 
   renameTag(id: string, label: string): void;
   setTagHidden(id: string, hidden: boolean): void;
@@ -80,6 +99,26 @@ export function newId(): string {
     : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
+/** Games 1..N for a format, keeping what earlier games hold. A game past the end is kept if a draft was entered. */
+export function gamesFor(format: SeriesPlan["format"], games: readonly SeriesGamePlan[]): SeriesGamePlan[] {
+  const max = maxGames(format);
+  const out: SeriesGamePlan[] = [];
+  for (let n = 1; n <= max; n += 1) out.push(games.find((g) => g.gameNumber === n) ?? { gameNumber: n });
+  return [...out, ...games.filter((g) => g.gameNumber > max && (g.result?.actions.length ?? 0) > 0)];
+}
+
+function withoutPlaybook(g: SeriesGamePlan): Omit<SeriesGamePlan, "gameNumber" | "playbookId"> {
+  const { gameNumber: _n, playbookId: _p, ...rest } = g;
+  return rest;
+}
+
+function withGame(s: PersistedDraftState, seriesId: string, gameNumber: number, change: (g: SeriesGamePlan) => SeriesGamePlan) {
+  const plan = s.seriesPlans[seriesId];
+  if (!plan) return {};
+  const games = plan.games.map((g) => (g.gameNumber === gameNumber ? change(g) : g));
+  return { seriesPlans: { ...s.seriesPlans, [seriesId]: { ...plan, games } } };
+}
+
 export const useDraftStore = create<DraftState>()(
   persist<DraftState, [], [], PersistedDraftState>(
     (setState, getState) => ({
@@ -96,6 +135,10 @@ export const useDraftStore = create<DraftState>()(
       selectedLineId: null,
       pinnedReading: null,
       comparing: [],
+      seriesPlans: {},
+      playbooks: {},
+      selectedSeriesId: null,
+      gameMessage: null,
 
       setTab(tab) {
         setState({ tab });
@@ -159,6 +202,103 @@ export const useDraftStore = create<DraftState>()(
           delete pieces[id];
           return { pieces };
         });
+      },
+
+      createSeries(input) {
+        const plan: SeriesPlan = { ...input, id: newId(), games: gamesFor(input.format, []) };
+        setState((s) => ({ seriesPlans: { ...s.seriesPlans, [plan.id]: plan }, selectedSeriesId: plan.id }));
+        return plan;
+      },
+      updateSeries(id, changes) {
+        setState((s) => {
+          const plan = s.seriesPlans[id];
+          if (!plan) return s;
+          const next = { ...plan, ...changes };
+          next.games = gamesFor(next.format, plan.games);
+          return { seriesPlans: { ...s.seriesPlans, [id]: next } };
+        });
+      },
+      deleteSeries(id) {
+        setState((s) => {
+          if (!s.seriesPlans[id]) return s;
+          const seriesPlans = { ...s.seriesPlans };
+          delete seriesPlans[id];
+          const playbooks = Object.fromEntries(Object.entries(s.playbooks).filter(([, p]) => p.seriesId !== id));
+          return { seriesPlans, playbooks, selectedSeriesId: s.selectedSeriesId === id ? null : s.selectedSeriesId };
+        });
+      },
+      selectSeries(id) {
+        setState({ selectedSeriesId: id });
+      },
+      updateGame(seriesId, gameNumber, changes) {
+        setState((s) => withGame(s, seriesId, gameNumber, (g) => ({ ...g, ...changes })));
+      },
+      playGame(seriesId, gameNumber, champion) {
+        const plan = getState().seriesPlans[seriesId];
+        const game = plan?.games.find((g) => g.gameNumber === gameNumber);
+        const say = (kind: "error" | "warning", text: string) => setState({ gameMessage: { seriesId, gameNumber, kind, text } });
+        if (!plan || !game) return false;
+        if (!game.side || !game.drafter) {
+          say("error", "Set our side and pick order for this game first.");
+          return false;
+        }
+        const board: Board = {
+          ...(game.result ?? { id: newId(), ourSide: game.side, ourDrafter: game.drafter, actions: [] }),
+          lockedOut: seriesLockouts(plan, gameNumber).lockedOut,
+        };
+        const step = DRAFT_ORDER[board.actions.length];
+        if (!step) {
+          say("error", "This draft is complete. Undo or clear it to change it.");
+          return false;
+        }
+        const res = applyAction(board, { step: step.step, drafter: step.drafter, type: step.type, champion });
+        if (!res.ok) {
+          say("error", res.error.message);
+          return false;
+        }
+        const warning = res.warnings[0];
+        setState((s) => ({
+          ...withGame(s, seriesId, gameNumber, (g) => ({ ...g, result: res.board })),
+          gameMessage: warning ? { seriesId, gameNumber, kind: "warning", text: `${warning.champion} is already locked by Fearless for both teams.` } : null,
+        }));
+        return true;
+      },
+      undoGame(seriesId, gameNumber) {
+        setState((s) => ({ ...withGame(s, seriesId, gameNumber, (g) => (g.result ? { ...g, result: undoLast(g.result) } : g)), gameMessage: null }));
+      },
+      clearGame(seriesId, gameNumber) {
+        setState((s) => ({ ...withGame(s, seriesId, gameNumber, (g) => (g.result ? { ...g, result: clearBoard(g.result) } : g)), gameMessage: null }));
+      },
+      dismissGameMessage() {
+        setState({ gameMessage: null });
+      },
+      createPlaybook(input) {
+        const playbook: Playbook = { ...input, id: newId() };
+        setState((s) => {
+          const old = s.seriesPlans[input.seriesId]?.games.find((g) => g.gameNumber === input.gameNumber)?.playbookId;
+          const playbooks = { ...s.playbooks, [playbook.id]: playbook };
+          if (old) delete playbooks[old];
+          return { ...withGame(s, input.seriesId, input.gameNumber, (g) => ({ ...g, playbookId: playbook.id })), playbooks };
+        });
+        return playbook;
+      },
+      updatePlaybook(id, changes) {
+        setState((s) => {
+          const p = s.playbooks[id];
+          return p ? { playbooks: { ...s.playbooks, [id]: { ...p, ...changes } } } : s;
+        });
+      },
+      deletePlaybook(id) {
+        setState((s) => {
+          const p = s.playbooks[id];
+          if (!p) return s;
+          const playbooks = { ...s.playbooks };
+          delete playbooks[id];
+          return { ...withGame(s, p.seriesId, p.gameNumber, (g) => (g.playbookId === id ? { gameNumber: g.gameNumber, ...withoutPlaybook(g) } : g)), playbooks };
+        });
+      },
+      importState(state) {
+        setState({ ...state, selectedLineId: null, pinnedReading: null, comparing: [], gameMessage: null });
       },
 
       renameTag(id, label) {

@@ -1,4 +1,4 @@
-import type { Board, Container, InkLink, Line, Piece, TagEdits, Token } from "@c9/model";
+import type { Board, Container, InkLink, Line, Piece, Playbook, SeriesPlan, TagEdits, Token } from "@c9/model";
 import { EMPTY_TAG_EDITS } from "@c9/engine";
 
 export interface PersistedDraftState {
@@ -14,9 +14,13 @@ export interface PersistedDraftState {
   inkLinks: Record<string, InkLink>;
   /** Show core kit tags under the icons on the canvas. */
   showIconTags: boolean;
+  /** Planner: series and the playbooks promoted into them. Added in version 5. */
+  seriesPlans: Record<string, SeriesPlan>;
+  playbooks: Record<string, Playbook>;
+  selectedSeriesId: string | null;
 }
 
-export const DRAFT_STORE_VERSION = 4;
+export const DRAFT_STORE_VERSION = 5;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -37,6 +41,9 @@ export function selectPersistedDraftState(state: PersistedDraftState): Persisted
     pieces: state.pieces,
     inkLinks: state.inkLinks,
     showIconTags: state.showIconTags,
+    seriesPlans: state.seriesPlans,
+    playbooks: state.playbooks,
+    selectedSeriesId: state.selectedSeriesId,
   };
 }
 
@@ -102,5 +109,38 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
     pieces: version < 4 ? {} : (asRecord(state.pieces) as Record<string, Piece>),
     inkLinks: asRecord(state.inkLinks) as Record<string, InkLink>,
     showIconTags: state.showIconTags !== false,
+    seriesPlans: asRecord(state.seriesPlans) as Record<string, SeriesPlan>,
+    playbooks: asRecord(state.playbooks) as Record<string, Playbook>,
+    selectedSeriesId: typeof state.selectedSeriesId === "string" ? state.selectedSeriesId : null,
   };
+}
+
+// ---- export and import -----------------------------------------------------------------------
+
+/** What an exported file holds. `canvas` is the Lab canvas (tldraw's document), saved alongside. */
+export interface ExportFile {
+  app: "draftgraph";
+  version: number;
+  savedAt: string;
+  state: PersistedDraftState;
+  canvas?: unknown;
+}
+
+export function toExportFile(state: PersistedDraftState, canvas: unknown, savedAt = new Date().toISOString()): ExportFile {
+  return { app: "draftgraph", version: DRAFT_STORE_VERSION, savedAt, state: selectPersistedDraftState(state), ...(canvas ? { canvas } : {}) };
+}
+
+/** Read an exported file, migrating it to the current version. Throws with a message a coach can read. */
+export function fromExportFile(text: string): { state: PersistedDraftState; canvas?: unknown } {
+  let file: unknown;
+  try {
+    file = JSON.parse(text);
+  } catch {
+    throw new Error("That file isn't a DraftGraph export: it isn't JSON.");
+  }
+  if (!isRecord(file) || file.app !== "draftgraph" || typeof file.version !== "number" || !isRecord(file.state)) {
+    throw new Error("That file isn't a DraftGraph export.");
+  }
+  if (file.version > DRAFT_STORE_VERSION) throw new Error("That file comes from a newer version of DraftGraph.");
+  return { state: migratePersistedDraftState(file.state, file.version), ...(file.canvas ? { canvas: file.canvas } : {}) };
 }

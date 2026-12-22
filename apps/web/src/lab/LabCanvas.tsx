@@ -29,11 +29,12 @@ import {
 } from "tldraw";
 import "tldraw/tldraw.css";
 import { loadChampions } from "../data/champions";
+import { useNav } from "../nav";
 import { type LabRecords, newId, useDraftStore } from "../store/draftStore";
 import { CanvasNotes } from "./CanvasNotes";
 import { Comparison } from "./Comparison";
 import { touchedBy } from "./ink";
-import { addTokens, containerOf, memoryOf } from "./labActions";
+import { addTokens, containerOf, memoryOf, showContainer } from "./labActions";
 import { LabelBar } from "./LabelBar";
 import { dropRemoved, type Placed, type PlacedArrow, syncLab } from "./labSync";
 import { CHAMPION_DRAG } from "./Palette";
@@ -310,6 +311,7 @@ export function LabCanvas() {
   useEffect(() => {
     if (!editor) return;
     const onKey = (e: KeyboardEvent) => {
+      if (useNav.getState().view !== "lab") return;
       if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== "z") return;
       if ((e.target as HTMLElement | null)?.closest("input, textarea, [contenteditable=true]")) return;
       e.preventDefault();
@@ -321,8 +323,22 @@ export function LabCanvas() {
     return () => document.removeEventListener("keydown", onKey, { capture: true });
   }, [editor]);
 
+  // The Planner asked to see a container.
+  const focusId = useNav((s) => s.focusContainerId);
+  const view = useNav((s) => s.view);
+  useEffect(() => {
+    if (!editor || !focusId || view !== "lab") return;
+    // Wait a frame so the canvas has its size back after being hidden.
+    const frame = requestAnimationFrame(() => {
+      showContainer(editor, focusId);
+      useNav.getState().focused();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [editor, focusId, view]);
+
   const onMount = (mounted: Editor) => {
     setEditor(mounted);
+    useNav.getState().setEditor(mounted);
     const stopSync = startSync(mounted);
     const stopInk = startInk(mounted);
     const stopPen = startYellowPen(mounted);
@@ -333,6 +349,7 @@ export function LabCanvas() {
       stopPen();
       stopGestures();
       setEditor(null);
+      useNav.getState().setEditor(null);
     };
   };
 
