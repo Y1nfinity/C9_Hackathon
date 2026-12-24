@@ -1,4 +1,6 @@
-import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, whatBroke } from "@c9/engine";
+import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
+import { DraftState } from "../readouts/DraftState";
+import { draftStateFacts } from "../readouts/stateFacts";
 import type { Board, Branch, PlannedToken, SeriesGamePlan, SeriesPlan } from "@c9/model";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LeagueBundle, TeamBundle } from "../data/bundles";
@@ -6,7 +8,7 @@ import { championKey } from "../data/champions";
 import { useChampionNames } from "../lab/ChampionPicker";
 import { triggerText } from "../lab/lineText";
 import { useDraftStore } from "../store/draftStore";
-import { Champ } from "./common";
+import { Champ, useTeam } from "./common";
 import { matchChampions } from "./liveText";
 import { budgetFor, usedInSeries } from "./readouts";
 
@@ -58,6 +60,9 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   const live = useMemo(() => (branches.length > 0 ? livePlan(branches, board) : undefined), [branches, board]);
   const broke = useMemo(() => (branches.length > 0 ? whatBroke(branches, board) : []), [branches, board]);
   const closest = live?.offPlan ? closestPositions(branches, board) : [];
+  const opponent = useTeam(plan.opponentTeamId);
+  const stateFacts = useMemo(() => (league ? draftStateFacts(league, opponent, game.gameNumber) : undefined), [league, opponent, game.gameNumber]);
+  const snapshot = useMemo(() => (stateFacts ? snapshotOfBoard(board, stateFacts.usualRole) : undefined), [board, stateFacts]);
 
   // Unavailable for the team on the clock: used this game, or a pick Fearless takes from them.
   const unavailable = useMemo(() => {
@@ -208,6 +213,12 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             </div>
           )}
           {shown && <p className={shown.kind === "error" ? "field-note" : "panel-warn"}>{shown.text}</p>}
+          {stateFacts && snapshot && (
+            <div className="live-state" aria-label="Draft state">
+              <p className="list-title">Draft state</p>
+              <DraftState snapshot={snapshot} facts={stateFacts} compact />
+            </div>
+          )}
         </section>
 
         <section className="live-col live-plan" aria-label="Where we are">

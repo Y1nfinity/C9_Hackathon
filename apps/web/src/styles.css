@@ -524,3 +524,24 @@ kbd { font: 600 11px var(--font-ui); border: 1px solid var(--line); border-botto
 .scouting-pairs li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .series-scout { display: flex; align-items: start; gap: 10px; }
 .series-scout-note { margin: 0; padding: 6px 10px; background: var(--paper); border-radius: 8px; font-size: 14px; white-space: pre-wrap; flex: 1; }
+
+/* ---- draft-state readouts ------------------------------------------------------------- */
+
+.draft-state { display: grid; gap: 8px; }
+.ds-row { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ds-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ds-count b { font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ds-what { font-size: 13.5px; line-height: 1.35; padding-top: 3px; }
+.ds-champs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.ds-enemies { display: grid; gap: 3px; border-top: 1px solid var(--line); padding-top: 6px; }
+.ds-enemy { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13.5px; }
+.ds-enemy-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-left { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.ds-left > b { font-variant-numeric: tabular-nums; }
+.ds-left > .muted { margin-right: 4px; }
+.ds-thin > b { color: var(--warn); }
+.ds-hint { margin: 0; font-size: 13px; }
+.draft-state-compact .ds-row { grid-template-columns: 44px minmax(0, 1fr); }
+.draft-state-compact .ds-count b { font-size: 17px; }
+.draft-state-compact .ds-enemy { grid-template-columns: 104px minmax(0, 1fr); font-size: 13px; }
+.live-state { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }

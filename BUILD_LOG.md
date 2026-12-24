@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-24: T11, draft-state readouts
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t11-readouts`
+- **Asked for:** do T11 and T12
+- **Did:** engine `readouts.ts` (tests first): top tier still open, enemy options by role, counterpicks left, over one snapshot type for boards and containers; bundle facts with sources; a "Draft state" section in the Lab reading and in live mode
+- **Checks:** typecheck and build clean; 179 engine, 100 web and 34 pipeline tests; zero high redline findings; 9 new browser checks plus the 57 earlier ones
+- **Needed fixing by hand:** nothing; the file-name check caught `DraftState.tsx` beside `draftState.ts` (the Windows case clash from T05) before it shipped
+- **Note:** live entry stores no roles, so "their top laner has picked" needs each champion's usual role; that's a guess the UI doesn't hide (the pick shows next to the player, so a flex pick is visible)
+
 ### 2026-12-24: T10, opponent scouting report
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t10-scouting`

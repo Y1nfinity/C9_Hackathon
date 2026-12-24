@@ -1,11 +1,14 @@
 import type { CompTag, PickRead, Reading, TeamRead } from "@c9/engine";
-import { continuations, draftKey, fearlessLockouts, slotLabel, toBoard, versionsOf } from "@c9/engine";
+import { continuations, draftKey, fearlessLockouts, slotLabel, snapshotOfReading, toBoard, versionsOf } from "@c9/engine";
 import type { Container, Drafter, FearlessMode, Side, Token } from "@c9/model";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { type Editor, useValue } from "tldraw";
 import { iconFor } from "../data/champions";
 import { loadTeam, useBundles } from "../data/bundles";
 import { useNav } from "../nav";
+import { useTeam } from "../planner/common";
+import { DraftState } from "../readouts/DraftState";
+import { draftStateFacts } from "../readouts/stateFacts";
 import { useDraftStore } from "../store/draftStore";
 import { ChampionPicker } from "./ChampionPicker";
 import { loadExample } from "./example";
@@ -13,7 +16,7 @@ import { boardToContainer, changeContainer, containerOf, openAsBoard, shapeOfCon
 import { LineEditor } from "./LineEditor";
 import { MatchData } from "./MatchData";
 import { Promote } from "./Promote";
-import { statusText, useReadings } from "./readings";
+import { statusText, useLeague, useReadings } from "./readings";
 import { CONTAINER } from "./shapes/ContainerShapeUtil";
 import { DRAFT_BOARD, type DraftBoardShape } from "./shapes/DraftBoardShapeUtil";
 
@@ -118,6 +121,19 @@ interface ReadingProps {
   readings: Map<string, Reading>;
 }
 
+function ContainerDraftState({ reading }: { reading: Reading }) {
+  const { league } = useLeague();
+  const them = useTeam(reading.resolved.teams.them);
+  const facts = useMemo(() => (league ? draftStateFacts(league, them) : undefined), [league, them]);
+  const snapshot = useMemo(() => (facts ? snapshotOfReading(reading, facts.usualRole) : undefined), [reading, facts]);
+  if (!facts || !snapshot) return null;
+  return (
+    <Section title="Draft state">
+      <DraftState snapshot={snapshot} facts={facts} />
+    </Section>
+  );
+}
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="panel-section">
@@ -169,6 +185,7 @@ function FullReading({ editor, reading, readings }: ReadingProps) {
               </ul>
             </Section>
           )}
+          <ContainerDraftState reading={reading} />
           <Team title="Us" team={us} show={show} />
           <Team title="Them" team={them} show={show} />
           {noTeam.length > 0 && (

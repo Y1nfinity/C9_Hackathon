@@ -43,3 +43,5 @@ export { branchesOf, promotable, transpositions } from "./playbook";
 export type { PromoteCheck, PromoteCode, PromoteNote } from "./playbook";
 export { closestPositions, livePlan, whatBroke } from "./live";
 export type { Broke, Closeness, LivePlan } from "./live";
+export { counterpicksLeft, enemyOptions, filledSteps, nextStep, POOL_MIN_GAMES, snapshotOfBoard, snapshotOfReading, topTierOpen } from "./readouts";
+export type { Counterpicks, DraftSnapshot, EnemyOptions, GoneReason, PoolPlayer, Taken, TopTier } from "./readouts";
