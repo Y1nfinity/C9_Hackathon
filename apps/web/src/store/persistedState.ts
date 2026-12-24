@@ -18,10 +18,12 @@ export interface PersistedDraftState {
   seriesPlans: Record<string, SeriesPlan>;
   playbooks: Record<string, Playbook>;
   selectedSeriesId: string | null;
+  /** Scouting notes by team id. Added in version 7. */
+  scoutNotes: Record<string, string>;
 }
 
-// Version 6 added SeriesGamePlan.live (optional), so it needs no conversion.
-export const DRAFT_STORE_VERSION = 6;
+// Version 6 added SeriesGamePlan.live and version 7 scoutNotes; neither needs converting.
+export const DRAFT_STORE_VERSION = 7;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -49,6 +51,7 @@ export function selectPersistedDraftState(state: PersistedDraftState): Persisted
     seriesPlans: state.seriesPlans,
     playbooks: state.playbooks,
     selectedSeriesId: state.selectedSeriesId,
+    scoutNotes: state.scoutNotes,
   };
 }
 
@@ -112,6 +115,7 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
     seriesPlans: asRecord(state.seriesPlans) as Record<string, SeriesPlan>,
     playbooks: asRecord(state.playbooks) as Record<string, Playbook>,
     selectedSeriesId: typeof state.selectedSeriesId === "string" ? state.selectedSeriesId : null,
+    scoutNotes: Object.fromEntries(Object.entries(asRecord(state.scoutNotes)).filter((e): e is [string, string] => typeof e[1] === "string")),
   };
 }
 

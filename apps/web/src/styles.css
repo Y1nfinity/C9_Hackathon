@@ -497,3 +497,30 @@ kbd { font: 600 11px var(--font-ui); border: 1px solid var(--line); border-botto
 .first-run p { margin: 0; }
 
 .planner-loading { padding: 40px; color: var(--muted); }
+
+/* ---- scouting ----------------------------------------------------------------------- */
+
+.scouting { display: grid; gap: 14px; padding: 16px 20px 40px; max-width: 1280px; }
+.scouting-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.scouting-title h1 { margin: 0; font: 700 30px var(--font-board); }
+.scouting-title p { margin: 2px 0 0; }
+.scouting-pick { display: flex; align-items: end; gap: 10px; min-width: 320px; }
+.scouting-pick .field { min-width: 240px; }
+.scouting-added { margin: 0; padding: 6px 10px; background: var(--blue-tint); border-radius: 8px; font-size: 14px; }
+.scouting-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.scouting-wide { grid-column: 1 / -1; }
+.scouting-players { display: grid; gap: 2px; }
+.scouting-player { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--paper); }
+.scouting-champ { border: 1px solid transparent; background: none; border-radius: 6px; padding: 2px; cursor: copy; }
+.scouting-champ:hover, .scouting-champ:focus-visible { border-color: var(--blue); background: var(--blue-tint); }
+.scouting-bans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scouting-ban-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; font-size: 13.5px; }
+.scouting-ban-list li { display: grid; grid-template-columns: minmax(0, 1fr) 40px auto; white-space: nowrap; align-items: center; gap: 6px; }
+.scouting-ban-list li .scouting-above { grid-column: 1 / -1; justify-self: start; margin: -2px 0 2px 28px; }
+.link-row { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: copy; min-width: 0; }
+.link-row:hover { color: var(--blue); }
+.scouting-above { font-size: 11.5px; font-weight: 600; color: var(--warn); }
+.scouting-notes { width: 100%; font: 14px var(--font-ui); padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.scouting-pairs li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.series-scout { display: flex; align-items: start; gap: 10px; }
+.series-scout-note { margin: 0; padding: 6px 10px; background: var(--paper); border-radius: 8px; font-size: 14px; white-space: pre-wrap; flex: 1; }

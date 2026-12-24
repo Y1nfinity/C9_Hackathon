@@ -5,6 +5,7 @@ import { useNav } from "./nav";
 
 // The Planner (with React Flow) loads the first time it's opened, so the Lab starts sooner.
 const PlannerView = lazy(() => import("./planner/PlannerView").then((m) => ({ default: m.PlannerView })));
+const ScoutingView = lazy(() => import("./scouting/ScoutingView").then((m) => ({ default: m.ScoutingView })));
 
 export function App() {
   const view = useNav((s) => s.view);
@@ -21,6 +22,9 @@ export function App() {
           <button type="button" aria-pressed={view === "planner"} onClick={() => go("planner")}>
             Planner
           </button>
+          <button type="button" aria-pressed={view === "scouting"} onClick={() => go("scouting")}>
+            Scouting
+          </button>
         </nav>
       </header>
       {/* The Lab stays mounted so its canvas, sync and undo history survive a visit to the Planner. */}
@@ -28,6 +32,13 @@ export function App() {
         <LabCanvas />
       </main>
       <FirstRun />
+      {view === "scouting" && (
+        <main className="app-main">
+          <Suspense fallback={<p className="planner-loading">Loading Scouting…</p>}>
+            <ScoutingView />
+          </Suspense>
+        </main>
+      )}
       {view === "planner" && (
         <main className="app-main">
           <Suspense fallback={<p className="planner-loading">Loading the Planner…</p>}>

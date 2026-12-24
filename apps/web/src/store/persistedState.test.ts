@@ -111,6 +111,7 @@ describe("migratePersistedDraftState", () => {
       seriesPlans: {},
       playbooks: {},
       selectedSeriesId: null,
+      scoutNotes: {},
     };
 
     expect(selectPersistedDraftState(state)).toEqual(state);
@@ -177,5 +178,12 @@ describe("checked migration", () => {
 
   it("keeps tag edits only when they have all three parts", () => {
     expect(migratePersistedDraftState({ tagEdits: { defs: {}, added: {} } }, 6).tagEdits).toEqual({ defs: {}, added: {}, removed: {} });
+  });
+});
+
+describe("scouting notes", () => {
+  it("opens a version-6 save with no notes, and keeps only text notes", () => {
+    expect(migratePersistedDraftState({ league: "lcs" }, 6).scoutNotes).toEqual({});
+    expect(migratePersistedDraftState({ scoutNotes: { tl: "Bans Azir on blue", bad: 3 } }, 7).scoutNotes).toEqual({ tl: "Bans Azir on blue" });
   });
 });

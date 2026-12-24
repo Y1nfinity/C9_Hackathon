@@ -21,6 +21,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   const updateSeries = useDraftStore((s) => s.updateSeries);
   const deleteSeries = useDraftStore((s) => s.deleteSeries);
   const playbooks = useDraftStore((s) => s.playbooks);
+  const scoutNote = useDraftStore((s) => (plan.opponentTeamId ? s.scoutNotes[plan.opponentTeamId] : undefined));
   const index = useIndex();
   const state = seriesState(plan);
   const target = useNav((s) => s.plannerTarget);
@@ -110,6 +111,14 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         </label>
       </div>
       <p className="panel-hint series-rule">{FEARLESS[plan.fearless].rule}</p>
+      {plan.opponentTeamId && (
+        <div className="series-scout">
+          <button type="button" className="panel-button" onClick={() => useNav.getState().scout(plan.opponentTeamId)}>
+            Scout {teamName(index, plan.opponentTeamId)}
+          </button>
+          {scoutNote ? <p className="series-scout-note">{scoutNote}</p> : <span className="panel-hint">No scouting notes yet.</span>}
+        </div>
+      )}
       <nav className="game-tabs" aria-label="Games" role="tablist">
         {plan.games.map((g) => (
           <button key={g.gameNumber} type="button" role="tab" aria-selected={g.gameNumber === game.gameNumber} onClick={() => setGameNumber(g.gameNumber)}>

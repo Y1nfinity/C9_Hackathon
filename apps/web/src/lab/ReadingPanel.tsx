@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { type Editor, useValue } from "tldraw";
 import { iconFor } from "../data/champions";
 import { loadTeam, useBundles } from "../data/bundles";
+import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
 import { ChampionPicker } from "./ChampionPicker";
 import { loadExample } from "./example";
@@ -503,6 +504,11 @@ function Setup({ editor, reading }: { editor: Editor; reading: Reading }) {
         {teamSelect("Our team", "us")}
         {teamSelect("Opponent", "them")}
       </div>
+      {resolved.teams.them && (
+        <button type="button" className="link" onClick={() => useNav.getState().scout(resolved.teams.them ?? null)}>
+          Scout {index?.teams.find((t) => t.teamId === resolved.teams.them)?.name ?? "the opponent"}
+        </button>
+      )}
       <label className="field">
         <span>Note</span>
         <textarea value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== (container.note ?? "") && change({ note: note || undefined })} />

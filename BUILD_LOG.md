@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-24: T10, opponent scouting report
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t10-scouting`
+- **Asked for:** write T10-T13 and start building, scouting report first
+- **Did:** specs for T10-T13 and the schedule in STATUS; `scouting/report.ts` (tests first); store version 7 with scouting notes; a lazy Scouting tab; adding champions, pairs, bans and a comfort-picks container to the Lab; "Scout" links from the Planner and the Lab reading; the note shown in the Planner
+- **Checks:** typecheck and build clean; 171 engine, 98 web and 34 pipeline tests; zero high redline findings; 13 new browser checks plus the 44 earlier ones
+- **Needed fixing by hand:** nothing; the first browser run found the Lab zooming to 800% when shown from another view, and scouting adds landing in whichever container was selected out of sight. Both fixed, see the T10 "As built"
+- **Note:** the zoom bug also hit the Planner's "Open in Lab"; it slipped past the T05 checks because those only asserted that the container was selected, not that it was on screen
+
 ### 2026-12-24: redline review and optimization pass
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t09-redline`

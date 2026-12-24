@@ -60,7 +60,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
 | T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | built Dec 21 on `t07-live-draft`; needs Alex's try-out and a PR |
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | prepared Dec 21 on `t08-ship` (example, deploy config, write-up drafts); deploy, video and submission left for Alex (see the spec) |
-| T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | in progress Dec 24 on `t10-scouting` |
+| T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | built Dec 24 on `t10-scouting`; needs Alex's try-out and a PR |
 | T11 | Draft-state readouts: top tier open, enemy options by role, counterpicks left | WebStorm | spec ready |
 | T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | spec ready |
 | T13 | Sharing a series read-only, and polish of the hero flow | WebStorm | spec ready; cut first if late |

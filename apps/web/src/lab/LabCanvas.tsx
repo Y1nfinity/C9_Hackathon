@@ -323,18 +323,38 @@ export function LabCanvas() {
     return () => document.removeEventListener("keydown", onKey, { capture: true });
   }, [editor]);
 
-  // The Planner asked to see a container.
+  // The Planner or Scouting asked to see a container, or tokens they added.
   const focusId = useNav((s) => s.focusContainerId);
+  const focusShapes = useNav((s) => s.focusShapeIds);
   const view = useNav((s) => s.view);
   useEffect(() => {
-    if (!editor || !focusId || view !== "lab") return;
-    // Wait a frame so the canvas has its size back after being hidden.
-    const frame = requestAnimationFrame(() => {
-      showContainer(editor, focusId);
+    if (!editor || (!focusId && !focusShapes) || view !== "lab") return;
+    // The canvas had no size while hidden. Wait until it's laid out again and tell tldraw its
+    // size before zooming, or the camera zooms against an empty viewport.
+    let frame = 0;
+    let tries = 0;
+    const show = () => {
+      const box = editor.getContainer().getBoundingClientRect();
+      if ((box.width === 0 || box.height === 0) && tries++ < 30) {
+        frame = requestAnimationFrame(show);
+        return;
+      }
+      editor.updateViewportScreenBounds(editor.getContainer());
+      if (focusId) {
+        showContainer(editor, focusId);
+        useDraftStore.getState().setTab("reading");
+      } else if (focusShapes) {
+        const ids = focusShapes.map((id) => id as TLShapeId).filter((id) => editor.getShape(id));
+        if (ids.length > 0) {
+          editor.select(...ids);
+          editor.zoomToSelectionIfOffscreen(80, { animation: { duration: 200 } });
+        }
+      }
       useNav.getState().focused();
-    });
+    };
+    frame = requestAnimationFrame(show);
     return () => cancelAnimationFrame(frame);
-  }, [editor, focusId, view]);
+  }, [editor, focusId, focusShapes, view]);
 
   const onMount = (mounted: Editor) => {
     setEditor(mounted);

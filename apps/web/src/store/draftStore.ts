@@ -62,6 +62,8 @@ interface DraftState extends PersistedDraftState {
   /** Freeze the game's playbook for a live draft (or re-read it from the Lab). False if the game has no playbook. */
   startLive(seriesId: string, gameNumber: number): boolean;
   endLive(seriesId: string, gameNumber: number): void;
+  /** A team's scouting note; empty text removes it. */
+  setScoutNote(teamId: string, text: string): void;
   /** Replace everything saved, from an export file. */
   importState(state: PersistedDraftState): void;
 
@@ -141,6 +143,7 @@ export const useDraftStore = create<DraftState>()(
       seriesPlans: {},
       playbooks: {},
       selectedSeriesId: null,
+      scoutNotes: {},
       gameMessage: null,
 
       setTab(tab) {
@@ -319,6 +322,14 @@ export const useDraftStore = create<DraftState>()(
             return rest;
           }),
         );
+      },
+      setScoutNote(teamId, text) {
+        setState((s) => {
+          const scoutNotes = { ...s.scoutNotes };
+          if (text.trim()) scoutNotes[teamId] = text;
+          else delete scoutNotes[teamId];
+          return { scoutNotes };
+        });
       },
       importState(state) {
         setState({ ...state, selectedLineId: null, pinnedReading: null, comparing: [], gameMessage: null });

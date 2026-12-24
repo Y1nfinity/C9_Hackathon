@@ -382,6 +382,32 @@ export function showTokens(editor: Editor, containerId: string, tokenIds: readon
   editor.zoomToSelectionIfOffscreen(80, { animation: { duration: 200 } });
 }
 
+/** Where tokens sent from another view (Scouting) go: a loose grid right of everything on the page. */
+let tray: { pageId: string; x: number; y: number; n: number } | null = null;
+const TRAY_COLUMNS = 5;
+
+/**
+ * Add loose tokens from outside the Lab. Never into the selected container, which the coach
+ * can't see from another view. Returns the new token shape ids, so the Lab can show them.
+ */
+export function addFromOutside(editor: Editor, items: readonly TokenInput[]): TLShapeId[] {
+  const pageId = editor.getCurrentPageId();
+  if (!tray || tray.pageId !== pageId) {
+    const bounds = editor.getCurrentPageBounds();
+    tray = { pageId, x: bounds ? bounds.maxX + 200 : 0, y: bounds ? bounds.y : 0, n: 0 };
+  }
+  const before = new Set(editor.getCurrentPageShapeIds());
+  for (const item of items) {
+    const { x, y, n } = tray;
+    addTokens(editor, [item], {
+      x: x + (n % TRAY_COLUMNS) * TOKEN_CELL.w + TOKEN_W / 2,
+      y: y + Math.floor(n / TRAY_COLUMNS) * TOKEN_CELL.h + TOKEN_H / 2,
+    });
+    tray.n += 1;
+  }
+  return [...editor.getCurrentPageShapeIds()].filter((id) => !before.has(id) && isToken(editor.getShape(id)));
+}
+
 export function showContainer(editor: Editor, containerId: string): void {
   const shape = shapeOfContainer(editor, containerId);
   if (!shape) return;
