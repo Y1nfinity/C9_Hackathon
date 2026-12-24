@@ -1,3 +1,4 @@
+import { FirstRun } from "./FirstRun";
 import { LabCanvas } from "./lab/LabCanvas";
 import { useNav } from "./nav";
 import { PlannerView } from "./planner/PlannerView";
@@ -23,6 +24,7 @@ export function App() {
       <main className="app-main" hidden={view !== "lab"}>
         <LabCanvas />
       </main>
+      <FirstRun />
       {view === "planner" && (
         <main className="app-main">
           <PlannerView />

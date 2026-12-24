@@ -1,6 +1,6 @@
 # T08: Deploy, demo, write-ups, submission
 
-**Where:** all · **Agent:** any, plus Alex for the video and the submission form · **Status:** todo · **Window:** Jan 9-12; submission closes **Jan 12, 2027, 11:00 am PT**
+**Where:** all · **Agent:** any, plus Alex for the video and the submission form · **Status:** prepared Dec 21 on `t08-ship`; deploy, video and submission are Alex's · **Window:** Jan 9-12; submission closes **Jan 12, 2027, 11:00 am PT**
 
 ## Goal
 Everything the judges need, working from a link with no setup: a hosted app, a video under 3 minutes, a methodology write-up, and the workflow story for the bonus prize.
@@ -35,3 +35,16 @@ Everything the judges need, working from a link with no setup: a hosted app, a v
 - [ ] METHODOLOGY, README and the bonus write-up done; repo public with LICENSE
 - [ ] Submitted on Devpost, confirmation saved
 - [ ] `BUILD_LOG.md` entry and `docs/STATUS.md` updated
+
+## As built (Dec 21)
+
+- **First run:** `FirstRun.tsx` offers "Load the example" while nothing has been made; dismissing is remembered. The example is `apps/web/public/example/draftgraph-example.json` (28 KB): the Lab example canvas plus a Bo3 against Team Liquid, game 1 won, game 2 lost, game 3 with a promoted playbook. It's made by driving the real app and exporting: `scripts/make_example.py` (instructions at its top); regenerate it if the store format changes. An import now ends with the canvas zoomed to fit.
+- **Deploy:** `vercel.json` (and `netlify.toml` as an alternative); steps and a post-deploy checklist in `docs/submission/DEPLOY.md`. A clean clone installs and builds with `pnpm build` into `apps/web/dist`.
+- **Write-ups:** `METHODOLOGY.md` (approach, how we built it, limitations), `README.md`, and drafts in `docs/submission/`: `devpost-description.md`, `video-script.md`, `workflow-story.md`. **[Alex]** marks what only Alex can write.
+- **Checked:** 9 browser checks of the first visit (offer, load, Lab, Planner at 1-1, game 3 locks, playbook tree, live draft, no offer after reload), and the 35 earlier checks still pass with the offer in place.
+
+## Left for Alex
+1. Decide the tldraw key (hobby or trial), deploy, and run the checklist in `DEPLOY.md`.
+2. Fill the **[Alex]** parts of the Devpost text and the workflow story, especially how you used the JetBrains IDEs and Junie yourself.
+3. Record the video from `video-script.md`, upload it publicly, and put both links in the README.
+4. Submit on Devpost by Jan 11.

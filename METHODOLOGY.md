@@ -1,6 +1,6 @@
 # Methodology
 
-Draft for the hackathon's required methodology write-up. Fill in as the build progresses.
+How DraftGraph works, where its numbers come from, and how it was built. Written for the Cloud9 x JetBrains hackathon (Category 2).
 
 ## Problem
 
@@ -8,9 +8,13 @@ Fearless draft turned League of Legends drafting into a series-long resource pro
 
 ## Approach
 
-- **Lab:** an infinite canvas for exploring draft scenarios.
-- **Planner:** turns those scenarios into series plans and playbooks, then follows them live.
-- The coach makes every decision. The tool shows options with evidence.
+The night before a series is the moment DraftGraph is built for. A coach explores ideas loosely, commits the good ones to a plan, and follows the plan on the day.
+
+- **Lab (explore).** An infinite canvas (tldraw). Champion icons go anywhere and carry optional labels: us or them, pick, ban or maybe, a slot (B1-R5), a role, free notes. A box drawn around icons is a **container**: one draft experiment, which the engine reads and explains (problems, comp tags, Fearless conflicts, versions of the "maybes", match data). An arrow between containers means "continues from, if this happens" ("if they ban Orianna"). Position on the canvas never means anything, so a messy, Caedrel-style canvas still reads correctly.
+- **Planner (commit).** A series: opponent, Bo1/3/5, Full or Soft Fearless. Each game's real draft is entered and checked by the engine, which carries Fearless into the next game. A champion budget per player and a side and pick-order comparison sit beside it.
+- **Promote (the link).** Selecting a container and choosing Promote makes it the opening of a playbook for one game. The playbook points at the Lab rather than copying it: each arrow below the opening is a variation with its trigger, read like a chess opening book, with a main line the coach marks.
+- **Live draft (follow).** A keyboard-only screen. As bans and picks are typed, it shows the current position in the playbook, what's planned next for us, what just broke and on which action, and when the draft has left the book. The plan is frozen when the draft starts, so a stray Lab edit can't change it mid-draft.
+- **The coach decides.** No win probability, no suggested picks, no chat. Every number is shown with its sample size and patch window.
 
 ## Data
 
@@ -27,8 +31,30 @@ Fearless draft turned League of Legends drafting into a series-long resource pro
 
 ## How we built it
 
-_JetBrains IDEs and agents used, and what each did. Summarize from BUILD_LOG.md._
+Each part of the repo had a home IDE, and agents worked one task at a time against written specs. The session-by-session record is `BUILD_LOG.md`.
+
+| Tool | What it did |
+| --- | --- |
+| **DataGrip** | Explored the GRID files in DuckDB before any pipeline code. This is where the skipped-ban trap was found (GRID renumbers actions, so `sequenceNumber` isn't the draft step in 13 games). The view and stat SQL in `pipeline/sql/` is attached in DataGrip, so the same queries run there and in the pipeline. |
+| **PyCharm** | The Python pipeline (uv, pytest, ruff): draft alignment, role inference, stats bundles. 34 tests on hand-counted synthetic data. |
+| **WebStorm** | The web app and the draft engine (pnpm workspace, Vitest, Git). One branch and pull request per task. |
+| **Junie** | Planned and built the first version of the freeform Lab in WebStorm (its plan is kept in `docs/archive/`). |
+| **Claude agents** | Claude Code in the WebStorm project wrote the engine's draft rules test-first; later sessions ran Claude against the repo folder, one task spec per session. |
+
+How the agents were kept on track:
+
+- **A shared memory in the repo.** `docs/STATUS.md` (decisions, task queue, data facts), one spec per task in `docs/tasks/`, `AGENTS.md` (rules every agent follows), and skills in `.agents/skills/` (draft rules, stat evidence, GRID data handling, tldraw shapes).
+- **Hard rules enforced by code.** A pre-commit hook and `pnpm check-data` refuse any licensed data; `pnpm test` also refuses file names that differ only by case.
+- **Tests first for rules.** 171 engine tests (draft order, Fearless, First Selection, branch matching, playbooks, live mode), 89 web tests, 34 pipeline tests.
+- **Browser checks for everything a user touches.** Unit tests repeatedly passed while the product was broken: arrows that did nothing, a canvas crash when adding a piece, a followed plan shown as blocked. Each was caught by driving the built app in a browser or by testing the engine against the next task's needs.
 
 ## Limitations
 
-_What the data can't tell us, and where the tool's numbers should not be trusted._
+- **Roles are inferred.** The data has no role field. Inference matches players' main roles 95-100% of the time; top and bot swap in about 5% of games.
+- **Samples are small, and the app says so.** Team windows median 18 games. 2,035 of 2,182 player-champion pool entries have fewer than 5 games, so the champion budget ranks by games played, never by win rate. No team has 5+ games in all four side and pick-order combinations.
+- **Coverage is uneven.** 2026 data covers LEC and LCS only; LCK and LTA windows come from 2025 patches.
+- **Official games only.** No scrims or solo queue, which is where much of a team's real preparation shows.
+- **Pairs and ban trades are listed only from a minimum sample** (5 games in a league, 3 for a team). A pair that isn't listed means "fewer than that", never zero.
+- **Side and pick-order results swing by event and patch.** They are shown as history, not as advice.
+- **Kit tags are curated by hand** from an AI-drafted list and are still being reviewed; data tags (contested, blind, late, flex) are computed.
+- **Everything lives in one browser.** No accounts or server; Export is the only backup.
