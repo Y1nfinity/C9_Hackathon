@@ -189,7 +189,7 @@ describe("arrows between containers", () => {
       ],
     });
     const copy = Object.values(l.records.lines).find((line) => line.id !== "new1");
-    expect(l.records.containers[copy?.fromId ?? ""]).toBeDefined();
+    expect(l.records.containers[copy?.fromId ?? ""]).toMatchObject({ id: copy?.fromId });
     expect(copy?.fromId).not.toBe("A");
     expect(copy?.toId).not.toBe("B");
     expect(l.records.lines.new1).toMatchObject({ fromId: "A", toId: "B" });

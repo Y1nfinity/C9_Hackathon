@@ -1,7 +1,10 @@
+import { lazy, Suspense } from "react";
 import { FirstRun } from "./FirstRun";
 import { LabCanvas } from "./lab/LabCanvas";
 import { useNav } from "./nav";
-import { PlannerView } from "./planner/PlannerView";
+
+// The Planner (with React Flow) loads the first time it's opened, so the Lab starts sooner.
+const PlannerView = lazy(() => import("./planner/PlannerView").then((m) => ({ default: m.PlannerView })));
 
 export function App() {
   const view = useNav((s) => s.view);
@@ -27,7 +30,9 @@ export function App() {
       <FirstRun />
       {view === "planner" && (
         <main className="app-main">
-          <PlannerView />
+          <Suspense fallback={<p className="planner-loading">Loading the Planner…</p>}>
+            <PlannerView />
+          </Suspense>
         </main>
       )}
     </div>

@@ -65,7 +65,16 @@ describe("pairs", () => {
 
 describe("team bans", () => {
   const row = (champion: string, k: number, n: number) => ({ champion, rate: e(k, n) });
-  const team = { teamId: "t", window, bans: { by: { blue: [row("Vi", 7, 12)], red: [row("Olaf", 10, 18), row("Vi", 2, 18)] } } } as unknown as TeamBundle;
+  const team: TeamBundle = {
+    teamId: "t",
+    name: "Team",
+    league: "LCS",
+    window,
+    record: e(18, 30),
+    roster: [],
+    bans: { by: { blue: [row("Vi", 7, 12)], red: [row("Olaf", 10, 18), row("Vi", 2, 18)] }, against: { blue: [], red: [] } },
+    firstRotationPicks: { first: [], second: [] },
+  };
 
   it("uses one side when it's known, and adds both up when it isn't", () => {
     expect(teamBans(team, "blue").map((b) => [b.champion, b.rate.k, b.rate.n])).toEqual([["Vi", 7, 12]]);
@@ -79,7 +88,7 @@ describe("inkPair", () => {
 
   it("needs exactly two of our picks in the same container", () => {
     expect(run(t("Lulu"), t("Yunara", { as: "maybe" }))).toMatchObject({ a: { id: "Lulu" }, b: { id: "Yunara" } });
-    expect(run(t("Lulu"), t("Vi", { by: "them" }), t("Yunara"))).toBeDefined();
+    expect(run(t("Lulu"), t("Vi", { by: "them" }), t("Yunara"))).toMatchObject({ a: { id: "Lulu" }, b: { id: "Yunara" } });
     expect(run(t("Lulu"), t("Vi"), t("Yunara"))).toBeUndefined();
     expect(run(t("Lulu"), t("Yunara", { containerId: "B" }))).toBeUndefined();
     expect(run(t("Lulu"), t("Yunara", { as: "ban" }))).toBeUndefined();

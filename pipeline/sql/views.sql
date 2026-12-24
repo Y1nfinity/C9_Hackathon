@@ -2,8 +2,8 @@
 -- DataGrip, so a query checked in one gives the same answer in the other.
 --
 -- Two DuckDB variables must be set first (forward slashes, no trailing slash):
---   SET VARIABLE data_dir    = 'C:/Users/azhao/stl-hackathon-2026-grid-starter';
---   SET VARIABLE derived_dir = 'C:/Users/azhao/C9_Hackathon/data/derived';
+--   SET VARIABLE data_dir    = 'C:/path/to/stl-hackathon-2026-grid-starter';
+--   SET VARIABLE derived_dir = 'C:/path/to/C9_Hackathon/data/derived';
 -- Python sets them from config.py. In DataGrip, run local_paths.sql (copy local_paths.example.sql).
 -- Views store queries only; the licensed files stay where they are.
 

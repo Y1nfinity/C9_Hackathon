@@ -19,9 +19,17 @@ export function championFacts(edits: TagEdits, league: LeagueBundle | null): Cha
     const [top] = Object.entries(c.roles).sort(([, a], [, b]) => b.k - a.k);
     if (top) roles.set(championKey(c.champion), top[0] as Role);
   }
+  const tagCache = new Map<string, ReturnType<ChampionFacts["tagsOf"]>>();
   return {
     // Tags from match data ("contested") say nothing about what a comp does, so leave them out.
-    tagsOf: (champion) => resolveTags(champion, [], kitTagsFor(champion), defs, edits),
+    tagsOf: (champion) => {
+      let tags = tagCache.get(champion);
+      if (!tags) {
+        tags = resolveTags(champion, [], kitTagsFor(champion), defs, edits);
+        tagCache.set(champion, tags);
+      }
+      return tags;
+    },
     usualRole: (champion) => roles.get(championKey(champion)),
     wanted: defs.filter((d) => WANTED.includes(d.id) && !d.hidden),
   };

@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
+Last updated: 2026-12-24. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
 
 ## Decisions
 
@@ -28,6 +28,7 @@ Last updated: 2026-12-21 (evening). Deadline: **Jan 12, 2027, 11:00 am PT** (21 
 - Planner (T05, T06): series setup, game-by-game draft entry through the engine, series Fearless (`seriesLockouts`, `withSeriesLocks`), champion budget, side and pick-order advisor, JSON export/import of Lab and Planner together; Promote from the Lab, React Flow playbook tree with main line and live trigger editing, three templates (`branchesOf`, `promotable`, `transpositions`). 155 engine and 81 web tests
 - Live draft (T07): keyboard screen over the game's draft, frozen copy of the playbook, where-we-are readout (`livePlan`, `whatBroke`, `closestPositions`), Fearless strip. 171 engine tests
 - Ship prep (T08): first-run example (Cloud9 vs Team Liquid, 1-1, game 3 playbook), `vercel.json`, METHODOLOGY and README filled, Devpost text, video script and workflow story drafted in `docs/submission/`
+- redline review (Dec 24, `t09-redline`): 270 findings triaged, all 6 high fixed; data check fails closed and the hook is executable; Lab reads 17x faster on a heavy canvas; Planner loads on demand. Details in `docs/redline-review.md`; CI runs redline
 - Kit tags (T04 step 1): core tags on icons, minor ones in tooltips and filters, opinion tags marked; `pnpm import-tags` rebuilds them
 - DataGrip: attach `pipeline/sql` and use `local_paths.sql` + `views.sql` + `explore.sql` (the old project scripts now point there)
 

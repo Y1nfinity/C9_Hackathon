@@ -105,7 +105,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) 
   const view = usePlaybook(plan, playbook, league);
   const updatePlaybook = useDraftStore((s) => s.updatePlaybook);
   const [selection, setSelection] = useState<Selection>(null);
-  const main = new Set(playbook.mainLine);
+  const main = useMemo(() => new Set(playbook.mainLine), [playbook.mainLine]);
 
   const { nodes, edges } = useMemo(() => {
     const at = layout(view.branches);
@@ -137,8 +137,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) 
         : [],
     );
     return { nodes, edges };
-    // `main` is derived from playbook.mainLine
-  }, [view, playbook.mainLine, selection]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [view, main, selection]);
 
   const selectedBranch = selection?.kind === "node" ? view.branches.find((b) => b.id === selection.id) : undefined;
 
@@ -237,8 +236,8 @@ function NodeDetails({ view, branch, league, gameNumber, isMain, onMain }: { vie
           <p className="no-data">Nothing labelled yet. Label icons in the Lab with team and pick or ban.</p>
         ) : (
           <ul className="plain planned">
-            {branch.response.map((t, i) => (
-              <li key={i}>
+            {branch.response.map((t) => (
+              <li key={`${t.by}-${t.as}-${t.champion}`}>
                 <Champ name={t.champion} size={22} /> {t.by === "us" ? "We" : "They"} {t.as === "maybe" ? "might pick" : t.as} {t.champion}
                 {t.step ? ` at ${slotLabel(t.step)}` : ""}
                 {t.role ? `, ${t.role}` : ""}
@@ -251,8 +250,8 @@ function NodeDetails({ view, branch, league, gameNumber, isMain, onMain }: { vie
         <div className="panel-section">
           <p className="list-title">To check</p>
           <ul className="plain">
-            {reading.problems.map((p, i) => (
-              <li key={i} className="panel-warn">
+            {reading.problems.map((p) => (
+              <li key={`${p.code}-${p.tokenIds.join(",")}-${p.lineId ?? ""}`} className="panel-warn">
                 {p.message}
               </li>
             ))}

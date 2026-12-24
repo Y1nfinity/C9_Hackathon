@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-24: redline review and optimization pass
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t09-redline`
+- **Asked for:** run the code through redline (github.com/Kevin-Liu-01/redline) to improve optimization
+- **Did:** ran redline over 120 files (270 findings) and triaged each high and medium one; fixed the data check passing when git failed, the non-executable pre-commit hook, an O(containers x depth x tokens) scan in `resolveContainer`, SQL built from a fragment, unchecked casts in the store migration, suppressed memo dependencies, position keys, missing fetch timeouts and a personal path; lazy-loaded the Planner; added `pnpm review`, `pnpm --filter web bench` and a redline CI job
+- **Checks:** before and after on one benchmark: reading 80 containers 40 -> 2.3 ms, 30 containers 3.1 -> 0.74 ms; 171 engine, 91 web and 34 pipeline tests; all 44 browser checks; zero high findings
+- **Needed fixing by hand:** nothing
+- **Note:** the two most serious findings weren't style: a safety check that reported "no licensed data" when it couldn't list files, and a hook git silently skipped on macOS and Linux. Unit tests can't catch a check that passes by not running
+
 ### 2026-12-21: T08 preparation
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t08-ship`

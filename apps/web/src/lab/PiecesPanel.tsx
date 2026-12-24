@@ -182,10 +182,11 @@ function PieceRow({ editor, piece }: { editor: Editor; piece: Piece }) {
         <b>{piece.name}</b> <span>{kindLabel(piece.kind)}</span>
       </p>
       <span className="piece-icons">
-        {piece.tokens.map((t, i) => {
+        {piece.tokens.map((t) => {
           const icon = iconFor(t.champion);
           const title = [t.champion, describeLabels(t)].filter(Boolean).join(", ");
-          return icon ? <img key={i} src={icon} alt={t.champion} title={title} draggable={false} /> : <span key={i} title={title}>{t.champion}</span>;
+          const key = `${t.champion}-${title}`;
+          return icon ? <img key={key} src={icon} alt={t.champion} title={title} draggable={false} /> : <span key={key} title={title}>{t.champion}</span>;
         })}
       </span>
       {piece.identity && <p>{piece.identity}</p>}

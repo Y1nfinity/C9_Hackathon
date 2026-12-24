@@ -40,14 +40,16 @@ with sync_playwright() as p:
         page.locator(".advisor tbody tr").nth(row).get_by_role("button", name="choose").click(); time.sleep(0.2)
         for c in picks:
             inp = page.locator(".entry-input input"); inp.fill(c); inp.press("Enter"); time.sleep(0.1)
-        assert page.get_by_text("Draft complete.").count() == 1, f"game {n} incomplete"
+        if page.get_by_text("Draft complete.").count() != 1:
+            raise SystemExit(f"game {n}: the draft didn't complete; a champion name may not match")
         page.get_by_role("button", name=outcome).click()
 
     enter(1, 0, GAME1, "We won")   # blue, first
     enter(2, 3, GAME2, "We lost")  # red, second
     page.get_by_role("tab", name="Game 3").click(); time.sleep(0.3)
     page.locator(".advisor tbody tr").nth(0).get_by_role("button", name="choose").click(); time.sleep(0.3)
-    assert page.get_by_text("20 champions locked by earlier games.").count() == 1
+    if page.get_by_text("20 champions locked by earlier games.").count() != 1:
+        raise SystemExit("game 3 doesn't show 20 locked champions")
     page.get_by_role("button", name="Lab", exact=True).click(); time.sleep(0.8)
     page.get_by_role("button", name="Planner", exact=True).click(); time.sleep(0.5)
     with page.expect_download() as d:

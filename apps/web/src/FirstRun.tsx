@@ -8,21 +8,27 @@ import { useDraftStore } from "./store/draftStore";
 
 const DISMISSED = "draftgraph-first-run-dismissed";
 
-function wasDismissed(): boolean {
+/** Browser storage, or null where it's blocked (some private windows, embedded previews). */
+function storage(): Storage | null {
   try {
-    return localStorage.getItem(DISMISSED) === "1";
-  } catch {
-    return false;
+    return window.localStorage;
+  } catch (err) {
+    console.warn("Browser storage is unavailable, so the first-run offer will come back next time.", err);
+    return null;
   }
 }
 
+const wasDismissed = () => storage()?.getItem(DISMISSED) === "1";
+
 function dismiss() {
   try {
-    localStorage.setItem(DISMISSED, "1");
-  } catch {
-    // Storage can be unavailable (private windows, embedded previews); the offer just comes back.
+    storage()?.setItem(DISMISSED, "1");
+  } catch (err) {
+    console.warn("Couldn't remember that the first-run offer was dismissed.", err);
   }
 }
+
+const EXAMPLE_TIMEOUT_MS = 15_000;
 
 export function FirstRun() {
   const [hydrated, setHydrated] = useState(() => useDraftStore.persist.hasHydrated());
@@ -37,12 +43,13 @@ export function FirstRun() {
   const load = async () => {
     setState("loading");
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}example/draftgraph-example.json`);
+      const res = await fetch(`${import.meta.env.BASE_URL}example/draftgraph-example.json`, { signal: AbortSignal.timeout(EXAMPLE_TIMEOUT_MS) });
       if (!res.ok) throw new Error(String(res.status));
       importAll(await res.text());
       dismiss();
       setClosed(true);
-    } catch {
+    } catch (err) {
+      console.warn("The example couldn't be loaded.", err);
       setState("failed");
     }
   };

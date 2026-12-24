@@ -31,6 +31,10 @@ function asRecord(value: unknown): Record<string, unknown> {
   return isRecord(value) ? value : {};
 }
 
+function isTagEdits(value: unknown): value is TagEdits {
+  return isRecord(value) && isRecord(value.defs) && isRecord(value.added) && isRecord(value.removed);
+}
+
 export function selectPersistedDraftState(state: PersistedDraftState): PersistedDraftState {
   return {
     boards: state.boards,
@@ -76,12 +80,14 @@ function renamePlaceholderTags(edits: TagEdits): TagEdits {
 
 /** Version 4 renamed a line's fromBoardId and toBoardId, since lines now join containers too. */
 function renameLineEnds(lines: Record<string, unknown>): Record<string, Line> {
-  return Object.fromEntries(
-    Object.entries(lines).map(([id, value]) => {
-      const { fromBoardId, toBoardId, ...rest } = asRecord(value);
-      return [id, { ...rest, fromId: fromBoardId, toId: toBoardId } as unknown as Line];
-    }),
-  );
+  const out: Record<string, Line> = {};
+  for (const [id, value] of Object.entries(lines)) {
+    const { fromBoardId, toBoardId, ...rest } = asRecord(value);
+    // A line without both ends can't be drawn or read; leave it out rather than keep a broken one.
+    if (typeof fromBoardId !== "string" || typeof toBoardId !== "string" || !isRecord(rest.trigger)) continue;
+    out[id] = { ...(rest as Omit<Line, "fromId" | "toId">), fromId: fromBoardId, toId: toBoardId };
+  }
+  return out;
 }
 
 export function migratePersistedDraftState(value: unknown, version: number): PersistedDraftState {
@@ -90,14 +96,7 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
   }
 
   const state = asRecord(value);
-  const persistedTagEdits = state.tagEdits;
-  const tagEdits =
-    isRecord(persistedTagEdits) &&
-    isRecord(persistedTagEdits.defs) &&
-    isRecord(persistedTagEdits.added) &&
-    isRecord(persistedTagEdits.removed)
-      ? (persistedTagEdits as unknown as TagEdits)
-      : EMPTY_TAG_EDITS;
+  const tagEdits = isTagEdits(state.tagEdits) ? state.tagEdits : EMPTY_TAG_EDITS;
 
   return {
     boards: asRecord(state.boards) as Record<string, Board>,

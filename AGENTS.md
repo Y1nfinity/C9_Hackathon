@@ -48,6 +48,8 @@ pnpm test             # engine tests
 pnpm typecheck
 pnpm build
 pnpm check-data       # confirm no licensed data is tracked
+pnpm review           # redline antipattern review (pip install it first; see scripts/redline.mjs)
+pnpm --filter web bench  # how long the Lab takes to read every container
 pnpm import-tags      # rebuild kitTags.json from data/champion_tags.json
 pnpm fetch-docs       # download current tldraw docs to docs/vendor/
 
@@ -59,6 +61,7 @@ Run `pnpm typecheck && pnpm test` (and `uv run pytest` for pipeline changes) bef
 ## Conventions
 
 - TypeScript strict mode. No `any` without a comment saying why.
+- No high-severity redline findings (`pnpm review --fail-on high`; CI checks). Read a medium one before dismissing it: `docs/redline-review.md` lists the ones left on purpose.
 - No two files in one folder whose names differ only by letter case (`Budget.tsx` and `budget.ts`): Windows resolves the import to the wrong one. `pnpm test` checks this first (`scripts/check-file-names.mjs`).
 - Small, focused changes; one feature per task.
 - tldraw: we run 4.5.12, but `docs/vendor/tldraw-llms-*.txt` describes the latest release (5.x). Check every API against the types in `node_modules/tldraw`, and don't rely on memory.

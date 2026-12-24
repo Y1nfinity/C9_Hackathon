@@ -31,6 +31,10 @@ The most useful lesson: green unit tests said little about whether the product w
 
 So every task that touches the UI ends with an agent driving the built app in a browser (Playwright) and reading its own screenshots. Those checks caught side colours swapped for red-side teams, a table running off its card, and a finished draft still listing picks whose slots had passed.
 
+### A reviewer that isn't the author
+
+Agents grading their own work miss the same things twice. Near the end, the whole repo went through [redline](https://github.com/Kevin-Liu-01/redline), a linter built for antipatterns common in AI-written code. Of 270 findings, most were style; the serious ones weren't. The licensed-data check reported "no data found" when git failed, because a helper turned the error into an empty list. The pre-commit hook had lost its executable bit, so git on macOS and Linux skipped it without a word. And one loop rescanned every icon on the canvas for every container, so a large Lab took 40 ms to re-read after each edit; indexing it once brought that to 2.3 ms. redline's high-severity rules now run in CI.
+
 ### Exploring data before writing code
 
 DataGrip came before PyCharm. Querying the raw files in DuckDB showed that GRID's action numbers aren't draft steps (13 games had skipped bans, and every later action shifted), and that the data has no roles at all. Both would have silently corrupted every statistic. The SQL from those sessions lives in `pipeline/sql/`, attached in DataGrip and run by the pipeline, so exploration and production use the same queries.
