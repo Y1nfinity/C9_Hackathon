@@ -64,6 +64,8 @@ interface DraftState extends PersistedDraftState {
   endLive(seriesId: string, gameNumber: number): void;
   /** A team's scouting note; empty text removes it. */
   setScoutNote(teamId: string, text: string): void;
+  /** Merge into a game's review; a blank grade or note is removed. */
+  setReview(seriesId: string, gameNumber: number, changes: { grade?: number | null; notes?: string }): void;
   /** Replace everything saved, from an export file. */
   importState(state: PersistedDraftState): void;
 
@@ -318,8 +320,25 @@ export const useDraftStore = create<DraftState>()(
       endLive(seriesId, gameNumber) {
         setState((st) =>
           withGame(st, seriesId, gameNumber, (g) => {
-            const { live: _live, ...rest } = g;
-            return rest;
+            const { live, ...rest } = g;
+            // A finished draft keeps the plan it was played against, so the review reads the same plan.
+            const finished = (g.result?.actions.length ?? 0) === DRAFT_ORDER.length;
+            return live && finished ? { ...rest, played: live } : rest;
+          }),
+        );
+      },
+      setReview(seriesId, gameNumber, changes) {
+        setState((s) =>
+          withGame(s, seriesId, gameNumber, (g) => {
+            const next = { ...g.review };
+            if (changes.grade === null) delete next.grade;
+            else if (changes.grade !== undefined) next.grade = Math.max(0, Math.min(100, Math.round(changes.grade)));
+            if (changes.notes !== undefined) {
+              if (changes.notes === "") delete next.notes;
+              else next.notes = changes.notes;
+            }
+            const { review: _old, ...rest } = g;
+            return Object.keys(next).length > 0 ? { ...rest, review: next } : rest;
           }),
         );
       },

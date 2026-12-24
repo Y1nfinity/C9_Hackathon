@@ -187,3 +187,16 @@ describe("scouting notes", () => {
     expect(migratePersistedDraftState({ scoutNotes: { tl: "Bans Azir on blue", bad: 3 } }, 7).scoutNotes).toEqual({ tl: "Bans Azir on blue" });
   });
 });
+
+describe("game reviews", () => {
+  const plan = (review: unknown) => ({ s1: { id: "s1", games: [{ gameNumber: 1, review }, { gameNumber: 2 }] } });
+  it("opens a version-7 save unchanged", () => {
+    const old = { s1: { id: "s1", games: [{ gameNumber: 1, outcome: "win" }] } };
+    expect(migratePersistedDraftState({ seriesPlans: old }, 7).seriesPlans).toEqual(old);
+  });
+  it("keeps a valid grade and notes, and drops a grade that isn't 0-100", () => {
+    expect(migratePersistedDraftState({ seriesPlans: plan({ grade: 55, notes: "Won lane phase" }) }, 8).seriesPlans.s1?.games[0]?.review).toEqual({ grade: 55, notes: "Won lane phase" });
+    expect(migratePersistedDraftState({ seriesPlans: plan({ grade: 140, notes: "x" }) }, 8).seriesPlans.s1?.games[0]?.review).toEqual({ notes: "x" });
+    expect(migratePersistedDraftState({ seriesPlans: plan({ grade: "55" }) }, 8).seriesPlans.s1?.games[0]).toEqual({ gameNumber: 1 });
+  });
+});

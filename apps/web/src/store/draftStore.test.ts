@@ -127,5 +127,38 @@ describe("live copies", () => {
     expect(live()?.branches[1]?.trigger).toMatchObject({ champion: "Vi" });
     store().endLive(plan.id, 1);
     expect(live()).toBeUndefined();
+    expect(store().seriesPlans[plan.id]?.games[0]?.played).toBeUndefined(); // the draft wasn't finished
+  });
+
+  it("keeps the frozen plan as 'played' when a finished draft leaves live mode, for the review", () => {
+    useDraftStore.setState({ containers: { a: { id: "a", name: "Opening", enabled: true, lockedOut: { us: [], them: [] } } } });
+    const plan = store().createSeries({ ourTeamId: "a", opponentTeamId: "b", format: "bo3", fearless: "full" });
+    store().updateGame(plan.id, 1, { side: "blue", drafter: "first" });
+    store().createPlaybook({ name: "G1", seriesId: plan.id, gameNumber: 1, rootContainerId: "a", mainLine: ["a"] });
+    store().startLive(plan.id, 1);
+    for (let i = 0; i < 20; i += 1) store().playGame(plan.id, 1, i < 6 || (i >= 12 && i < 16) ? null : `Champ${i}`);
+    expect(store().seriesPlans[plan.id]?.games[0]?.result?.actions).toHaveLength(20);
+    store().endLive(plan.id, 1);
+    const game = store().seriesPlans[plan.id]?.games[0];
+    expect(game?.live).toBeUndefined();
+    expect(game?.played?.names).toEqual({ a: "Opening" });
+  });
+});
+
+describe("game reviews", () => {
+  beforeEach(() => {
+    useDraftStore.setState({ seriesPlans: {}, playbooks: {} });
+  });
+
+  it("merges grade and notes, clamps the grade, and removes the review once both are blank", () => {
+    const plan = store().createSeries({ ourTeamId: "a", opponentTeamId: "b", format: "bo3", fearless: "full" });
+    const review = () => store().seriesPlans[plan.id]?.games.find((g) => g.gameNumber === 1)?.review;
+    store().setReview(plan.id, 1, { grade: 55 });
+    store().setReview(plan.id, 1, { notes: "Their jungle pool is thin" });
+    expect(review()).toEqual({ grade: 55, notes: "Their jungle pool is thin" });
+    store().setReview(plan.id, 1, { grade: 130 });
+    expect(review()?.grade).toBe(100);
+    store().setReview(plan.id, 1, { grade: null, notes: "" });
+    expect(review()).toBeUndefined();
   });
 });

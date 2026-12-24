@@ -10,6 +10,7 @@ import { GameEntry } from "./GameEntry";
 import { LiveDraft } from "./LiveDraft";
 import { PlaybookCard } from "./PlaybookCard";
 import { PlaybookEditor } from "./PlaybookEditor";
+import { SeriesReview } from "./SeriesReview";
 
 const FEARLESS: Record<FearlessMode, { label: string; rule: string }> = {
   full: { label: "Full", rule: "Full Fearless: a champion picked by either team can't be picked again by anyone this series." },
@@ -28,6 +29,8 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   const [gameNumber, setGameNumber] = useState(target?.seriesId === plan.id ? target.gameNumber : (state.nextGame ?? 1));
   const [editing, setEditing] = useState(target?.seriesId === plan.id && target.openPlaybook);
   const [liveMode, setLiveMode] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+  const anyDraft = plan.games.some((g) => (g.result?.actions.length ?? 0) > 0);
   const startLive = useDraftStore((s) => s.startLive);
 
   // A Promote from the Lab lands on its game.
@@ -121,43 +124,63 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
       )}
       <nav className="game-tabs" aria-label="Games" role="tablist">
         {plan.games.map((g) => (
-          <button key={g.gameNumber} type="button" role="tab" aria-selected={g.gameNumber === game.gameNumber} onClick={() => setGameNumber(g.gameNumber)}>
+          <button
+            key={g.gameNumber}
+            type="button"
+            role="tab"
+            aria-selected={!reviewing && g.gameNumber === game.gameNumber}
+            onClick={() => {
+              setReviewing(false);
+              setGameNumber(g.gameNumber);
+            }}
+          >
             Game {g.gameNumber}
             {g.outcome && <span className={`outcome outcome-${g.outcome}`}>{g.outcome === "win" ? "W" : "L"}</span>}
             {g.playbookId && <span className="has-playbook" title="Has a playbook" />}
           </button>
         ))}
+        {anyDraft && (
+          <button type="button" role="tab" className="review-tab" aria-selected={reviewing} onClick={() => setReviewing(true)}>
+            Review
+          </button>
+        )}
       </nav>
-      <div className="live-start">
-        <button
-          type="button"
-          className="panel-button panel-button-strong"
-          disabled={!game.side || !game.drafter}
-          onClick={() => {
-            if (playbook && !game.live) startLive(plan.id, game.gameNumber);
-            setLiveMode(true);
-          }}
-        >
-          {game.live ? "Back to live draft" : "Start live draft"}
-        </button>
-        <span className="panel-hint">
-          {!game.side || !game.drafter
-            ? "Choose our side and pick order first."
-            : playbook
-              ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
-              : "No playbook for this game yet: live mode will track the draft and Fearless only."}
-        </span>
-      </div>
-      <div className="game-grid">
-        <div className="game-col">
-          <GameEntry plan={plan} game={game} locks={locks} />
-          <PlaybookCard plan={plan} game={game} onOpen={() => setEditing(true)} />
-        </div>
-        <div className="game-col">
-          <Advisor plan={plan} game={game} ours={ours} theirs={theirs} league={league} />
-        </div>
-      </div>
-      <Budget plan={plan} game={game} locks={locks.lockedOut} ours={ours} theirs={theirs} league={league} />
+      {reviewing && anyDraft ? (
+        <SeriesReview plan={plan} />
+      ) : (
+        <>
+          <div className="live-start">
+            <button
+              type="button"
+              className="panel-button panel-button-strong"
+              disabled={!game.side || !game.drafter}
+              onClick={() => {
+                if (playbook && !game.live) startLive(plan.id, game.gameNumber);
+                setLiveMode(true);
+              }}
+            >
+              {game.live ? "Back to live draft" : "Start live draft"}
+            </button>
+            <span className="panel-hint">
+              {!game.side || !game.drafter
+                ? "Choose our side and pick order first."
+                : playbook
+                  ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
+                  : "No playbook for this game yet: live mode will track the draft and Fearless only."}
+            </span>
+          </div>
+          <div className="game-grid">
+            <div className="game-col">
+              <GameEntry plan={plan} game={game} locks={locks} />
+              <PlaybookCard plan={plan} game={game} onOpen={() => setEditing(true)} />
+            </div>
+            <div className="game-col">
+              <Advisor plan={plan} game={game} ours={ours} theirs={theirs} league={league} />
+            </div>
+          </div>
+          <Budget plan={plan} game={game} locks={locks.lockedOut} ours={ours} theirs={theirs} league={league} />
+        </>
+      )}
     </div>
   );
 }

@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-24: T12, post-series review
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t12-review`
+- **Asked for:** do T11 and T12
+- **Did:** engine `review.ts` (tests first); store version 8 with grades and notes; the frozen plan kept as `played` after a finished live draft; a Review tab with a series summary and a card per game; notes carried into scouting; the example's main line set
+- **Checks:** typecheck and build clean; 183 engine, 104 web and 34 pipeline tests; zero high redline findings; 15 new browser checks plus the 66 earlier ones
+- **Needed fixing by hand:** nothing; the browser check found the review reading the edited playbook instead of the frozen one (T07 discarded the copy on "Done"), and redline found a double cast in a T11 test fixture, folded into the T11 commit before either left the workspace
+- **Note:** the review grade is the coach's own number, stored and shown, never combined with anything the app computes
+
 ### 2026-12-24: T11, draft-state readouts
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t11-readouts`

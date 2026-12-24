@@ -545,3 +545,48 @@ kbd { font: 600 11px var(--font-ui); border: 1px solid var(--line); border-botto
 .draft-state-compact .ds-count b { font-size: 17px; }
 .draft-state-compact .ds-enemy { grid-template-columns: 104px minmax(0, 1fr); font-size: 13px; }
 .live-state { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* ---- series review ---------------------------------------------------------------------- */
+
+.review-tab { margin-left: auto; }
+.review { display: grid; gap: 14px; }
+.review-empty { padding: 20px 0; }
+.review-summary .card-title .muted { font-weight: 400; font-size: 15px; margin-left: 6px; }
+.review-stats { display: flex; gap: 32px; margin: 4px 0 12px; }
+.review-stats div { display: grid; }
+.review-stats b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.review-stats span { font-size: 13px; color: var(--muted); }
+.review-table a { color: inherit; }
+.review-held { color: var(--good, #1f7a3d); font-weight: 600; }
+.review-broke { color: var(--warn); font-weight: 600; }
+.review-game .card-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.review-source { font-size: 13px; font-weight: 400; }
+.review-strip { margin: 6px 0 12px; }
+.review-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.review-tree { margin: 0 0 10px; }
+.review-tree ul { margin: 0; }
+.review-node { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding: 3px 0; font-size: 14px; }
+.review-mark { width: 14px; text-align: center; font-size: 12px; }
+.review-node-reached { font-weight: 600; }
+.review-node-reached .review-mark { color: var(--blue); }
+.review-node-broke .review-mark { color: var(--warn); }
+.review-node-not-reached { color: var(--muted); }
+.review-main, .review-here { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; }
+.review-main { background: var(--paper); color: var(--muted); }
+.review-here { background: var(--blue-tint); color: var(--blue); }
+.review-breaks li { font-size: 14px; padding: 2px 0; }
+.review-moves { display: grid; gap: 6px; }
+.review-move-group { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px; align-items: center; }
+.review-move-label { font-size: 13px; color: var(--muted); }
+.review-move-label b { color: var(--ink); margin-left: 4px; }
+.review-move-champs { display: flex; flex-wrap: wrap; gap: 3px; }
+.review-notes { display: grid; gap: 10px; align-content: start; }
+.review-notes input[type="range"] { width: 100%; }
+.review-grade { font-weight: 600; margin-left: 6px; }
+.review-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.review-notes textarea { width: 100%; font: 14px var(--font-ui); padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.review-table td, .review-table thead td { text-align: left; }
+.review-table td:nth-child(2), .review-table td:last-child { text-align: center; }
+.review-ungraded { opacity: 0.4; }
+.review-ungraded:hover, .review-ungraded:focus-visible { opacity: 1; }
+.review-tree, .review-tree ul, .review-breaks { list-style: none; padding-left: 0; margin-left: 0; }

@@ -59,4 +59,12 @@ with sync_playwright() as p:
 
 data = json.load(open(OUT))
 s = data["state"]
+# The main line runs opening -> "Orianna first", the line the example is built around, so the
+# post-series review has a real main line to hold or break.
+names = {c["id"]: c["name"] for c in s["containers"].values()}
+for pb in s["playbooks"].values():
+    ori = next((i for i, n in names.items() if n == "Orianna first"), None)
+    if ori:
+        pb["mainLine"] = [pb["rootContainerId"], ori]
+json.dump(data, open(OUT, "w"), separators=(",", ":"))
 print("series", len(s["seriesPlans"]), "playbooks", len(s["playbooks"]), "containers", len(s["containers"]), "tokens", len(s["tokens"]), "bytes", len(json.dumps(data)))

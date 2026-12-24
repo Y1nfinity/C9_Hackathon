@@ -189,6 +189,16 @@ export interface SeriesGamePlan {
   outcome?: GameOutcome;
   /** The playbook as it stood when the live draft started, so Lab edits mid-draft change nothing. */
   live?: LiveCopy;
+  /** The copy a finished draft was played against, kept when live mode closes, for the review. */
+  played?: LiveCopy;
+  /** The coach's look back after the series. */
+  review?: GameReviewNotes;
+}
+
+export interface GameReviewNotes {
+  /** The coach's share of the draft, 0-100: 55 for "55/45 our way". Their call, never computed. */
+  grade?: number;
+  notes?: string;
 }
 
 export interface LiveCopy {

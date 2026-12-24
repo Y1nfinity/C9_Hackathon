@@ -62,7 +62,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | prepared Dec 21 on `t08-ship` (example, deploy config, write-up drafts); deploy, video and submission left for Alex (see the spec) |
 | T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | built Dec 24 on `t10-scouting`; needs Alex's try-out and a PR |
 | T11 | Draft-state readouts: top tier open, enemy options by role, counterpicks left | WebStorm | built Dec 24 on `t11-readouts`; needs Alex's try-out and a PR |
-| T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | spec ready |
+| T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | built Dec 24 on `t12-review`; needs Alex's try-out and a PR |
 | T13 | Sharing a series read-only, and polish of the hero flow | WebStorm | spec ready; cut first if late |
 
 Schedule: T10 by Dec 28 · T11 by Dec 31 · T12 by Jan 4 · T13 by Jan 8 · ship Jan 9-11 (submit Jan 11). Cut from the end: T13, then T12.

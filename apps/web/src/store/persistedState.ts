@@ -1,4 +1,4 @@
-import type { Board, Container, InkLink, Line, Piece, Playbook, SeriesPlan, TagEdits, Token } from "@c9/model";
+import type { Board, Container, GameReviewNotes, InkLink, Line, Piece, Playbook, SeriesPlan, TagEdits, Token } from "@c9/model";
 import { EMPTY_TAG_EDITS } from "@c9/engine";
 
 export interface PersistedDraftState {
@@ -22,8 +22,9 @@ export interface PersistedDraftState {
   scoutNotes: Record<string, string>;
 }
 
-// Version 6 added SeriesGamePlan.live and version 7 scoutNotes; neither needs converting.
-export const DRAFT_STORE_VERSION = 7;
+// Version 6 added SeriesGamePlan.live, 7 scoutNotes and 8 SeriesGamePlan.review and .played; none needs
+// converting, but reviews are checked on the way in (a grade must be a number from 0 to 100).
+export const DRAFT_STORE_VERSION = 8;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -93,6 +94,35 @@ function renameLineEnds(lines: Record<string, unknown>): Record<string, Line> {
   return out;
 }
 
+function cleanReview(review: unknown): GameReviewNotes | undefined {
+  const r = asRecord(review);
+  const grade = typeof r.grade === "number" && r.grade >= 0 && r.grade <= 100 ? Math.round(r.grade) : undefined;
+  const notes = typeof r.notes === "string" && r.notes !== "" ? r.notes : undefined;
+  return grade === undefined && notes === undefined ? undefined : { ...(grade !== undefined ? { grade } : {}), ...(notes ? { notes } : {}) };
+}
+
+function cleanReviews(plans: Record<string, SeriesPlan>): Record<string, SeriesPlan> {
+  const hasReview = (plan: SeriesPlan) => Array.isArray(plan?.games) && plan.games.some((g) => g && "review" in g);
+  if (!Object.values(plans).some(hasReview)) return plans;
+  const out: Record<string, SeriesPlan> = {};
+  for (const [id, plan] of Object.entries(plans)) {
+    if (!hasReview(plan)) {
+      out[id] = plan;
+      continue;
+    }
+    out[id] = {
+      ...plan,
+      games: plan.games.map((g) => {
+        if (!("review" in g)) return g;
+        const { review, ...rest } = g;
+        const clean = cleanReview(review);
+        return clean ? { ...rest, review: clean } : rest;
+      }),
+    };
+  }
+  return out;
+}
+
 export function migratePersistedDraftState(value: unknown, version: number): PersistedDraftState {
   if (version > DRAFT_STORE_VERSION) {
     throw new Error(`Cannot migrate draft store version ${version} to version ${DRAFT_STORE_VERSION}.`);
@@ -112,7 +142,7 @@ export function migratePersistedDraftState(value: unknown, version: number): Per
     pieces: version < 4 ? {} : (asRecord(state.pieces) as Record<string, Piece>),
     inkLinks: asRecord(state.inkLinks) as Record<string, InkLink>,
     showIconTags: state.showIconTags !== false,
-    seriesPlans: asRecord(state.seriesPlans) as Record<string, SeriesPlan>,
+    seriesPlans: cleanReviews(asRecord(state.seriesPlans) as Record<string, SeriesPlan>),
     playbooks: asRecord(state.playbooks) as Record<string, Playbook>,
     selectedSeriesId: typeof state.selectedSeriesId === "string" ? state.selectedSeriesId : null,
     scoutNotes: Object.fromEntries(Object.entries(asRecord(state.scoutNotes)).filter((e): e is [string, string] => typeof e[1] === "string")),
