@@ -2,8 +2,8 @@ export { DRAFT_ORDER, stepAt } from "./draftOrder";
 export type { DraftStep, Phase } from "./draftOrder";
 export { applyAction, fearlessLockouts, NO_LOCKOUTS, setSketchAction } from "./draft";
 export type { ApplyResult, DraftError, DraftErrorCode, DraftWarning } from "./draft";
-export { evaluateTrigger, matchBranch } from "./branch";
-export type { BoardState, BranchMatch, TriggerState } from "./branch";
+export { evaluateTrigger, matchBranch, planProgress, tokenState } from "./branch";
+export type { BoardState, BranchMatch, PlanProgress, TokenState, TriggerState } from "./branch";
 export { countTokens, inferOurDrafter, nthStep, slotLabel } from "./experiment";
 export type { TokenCounts } from "./experiment";
 export { continuations, draftKey, partyOfToken, readContainer, resolveContainer } from "./reading";
@@ -41,3 +41,5 @@ export { gamesToWin, maxGames, seriesLockouts, seriesState, withSeriesLocks } fr
 export type { SeriesLocks, SeriesState } from "./series";
 export { branchesOf, promotable, transpositions } from "./playbook";
 export type { PromoteCheck, PromoteCode, PromoteNote } from "./playbook";
+export { closestPositions, livePlan, whatBroke } from "./live";
+export type { Broke, Closeness, LivePlan } from "./live";

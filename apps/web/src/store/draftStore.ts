@@ -1,5 +1,5 @@
 import type { Board, ChampionId, Container, InkLink, Line, Piece, Playbook, SeriesGamePlan, SeriesPlan, TagEdits, Token } from "@c9/model";
-import { applyAction, clearBoard, createTag, deleteTag, DRAFT_ORDER, EMPTY_TAG_EDITS, maxGames, renameTag, seriesLockouts, setChampionTag, setTagHidden, undoLast } from "@c9/engine";
+import { applyAction, branchesOf, clearBoard, createTag, deleteTag, DRAFT_ORDER, EMPTY_TAG_EDITS, maxGames, renameTag, seriesLockouts, setChampionTag, setTagHidden, undoLast, withSeriesLocks } from "@c9/engine";
 import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -59,6 +59,9 @@ interface DraftState extends PersistedDraftState {
   createPlaybook(input: Omit<Playbook, "id">): Playbook;
   updatePlaybook(id: string, changes: Partial<Omit<Playbook, "id">>): void;
   deletePlaybook(id: string): void;
+  /** Freeze the game's playbook for a live draft (or re-read it from the Lab). False if the game has no playbook. */
+  startLive(seriesId: string, gameNumber: number): boolean;
+  endLive(seriesId: string, gameNumber: number): void;
   /** Replace everything saved, from an export file. */
   importState(state: PersistedDraftState): void;
 
@@ -296,6 +299,26 @@ export const useDraftStore = create<DraftState>()(
           delete playbooks[id];
           return { ...withGame(s, p.seriesId, p.gameNumber, (g) => (g.playbookId === id ? { gameNumber: g.gameNumber, ...withoutPlaybook(g) } : g)), playbooks };
         });
+      },
+      startLive(seriesId, gameNumber) {
+        const s = getState();
+        const plan = s.seriesPlans[seriesId];
+        const game = plan?.games.find((g) => g.gameNumber === gameNumber);
+        const playbook = game?.playbookId ? s.playbooks[game.playbookId] : undefined;
+        if (!plan || !game || !playbook) return false;
+        const lab = withSeriesLocks({ tokens: s.tokens, containers: s.containers, lines: s.lines }, plan, gameNumber);
+        const branches = branchesOf(lab, playbook);
+        const names = Object.fromEntries(branches.map((b) => [b.id, s.containers[b.id]?.name ?? "Untitled"]));
+        setState((st) => withGame(st, seriesId, gameNumber, (g) => ({ ...g, live: { playbookId: playbook.id, branches, names, frozenAt: new Date().toISOString() } })));
+        return true;
+      },
+      endLive(seriesId, gameNumber) {
+        setState((st) =>
+          withGame(st, seriesId, gameNumber, (g) => {
+            const { live: _live, ...rest } = g;
+            return rest;
+          }),
+        );
       },
       importState(state) {
         setState({ ...state, selectedLineId: null, pinnedReading: null, comparing: [], gameMessage: null });

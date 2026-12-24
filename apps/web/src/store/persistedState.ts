@@ -20,7 +20,8 @@ export interface PersistedDraftState {
   selectedSeriesId: string | null;
 }
 
-export const DRAFT_STORE_VERSION = 5;
+// Version 6 added SeriesGamePlan.live (optional), so it needs no conversion.
+export const DRAFT_STORE_VERSION = 6;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

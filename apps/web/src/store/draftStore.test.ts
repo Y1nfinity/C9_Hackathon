@@ -100,3 +100,32 @@ describe("series in the store", () => {
     expect(store().seriesPlans).toEqual({});
   });
 });
+
+describe("live copies", () => {
+  beforeEach(() => {
+    useDraftStore.setState({ seriesPlans: {}, playbooks: {}, tokens: {}, containers: {}, lines: {} });
+  });
+
+  it("freezes the playbook so later Lab edits don't change it, and refreshes on request", () => {
+    const box = (id: string, name: string) => ({ id, name, enabled: true, lockedOut: { us: [], them: [] } });
+    useDraftStore.setState({
+      containers: { a: box("a", "Opening"), b: box("b", "If they ban Azir") },
+      lines: { l: { id: "l", fromId: "a", toId: "b", trigger: { kind: "banned", champion: "Azir", by: "them" } } },
+      tokens: { t: { id: "t", champion: "Orianna", containerId: "b", by: "us", as: "pick" } },
+    });
+    const plan = store().createSeries({ ourTeamId: "a", opponentTeamId: "b", format: "bo3", fearless: "full" });
+    expect(store().startLive(plan.id, 1)).toBe(false); // no playbook yet
+    store().createPlaybook({ name: "G1", seriesId: plan.id, gameNumber: 1, rootContainerId: "a", mainLine: ["a"] });
+    expect(store().startLive(plan.id, 1)).toBe(true);
+    const live = () => store().seriesPlans[plan.id]?.games[0]?.live;
+    expect(live()?.branches.map((b) => b.id)).toEqual(["a", "b"]);
+    expect(live()?.names).toEqual({ a: "Opening", b: "If they ban Azir" });
+
+    store().updateLine("l", { trigger: { kind: "banned", champion: "Vi", by: "them" } });
+    expect(live()?.branches[1]?.trigger).toMatchObject({ champion: "Azir" });
+    store().startLive(plan.id, 1);
+    expect(live()?.branches[1]?.trigger).toMatchObject({ champion: "Vi" });
+    store().endLive(plan.id, 1);
+    expect(live()).toBeUndefined();
+  });
+});

@@ -157,3 +157,10 @@ describe("version 5: series and playbooks", () => {
     expect(() => fromExportFile(JSON.stringify({ app: "draftgraph", version: 99, state: {} }))).toThrow(/newer/);
   });
 });
+
+describe("version 6: live copies", () => {
+  it("opens a version-5 save unchanged", () => {
+    const seriesPlans = { s1: { id: "s1", ourTeamId: "a", opponentTeamId: "b", format: "bo3", fearless: "full", games: [{ gameNumber: 1 }] } };
+    expect(migratePersistedDraftState({ seriesPlans }, 5).seriesPlans).toBe(seriesPlans);
+  });
+});

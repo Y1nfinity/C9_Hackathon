@@ -1,4 +1,4 @@
-import type { ActionType, Board, Branch, ChampionId, DraftAction, Drafter, Party, Trigger } from "@c9/model";
+import type { ActionType, Board, Branch, ChampionId, DraftAction, Drafter, Party, PlannedToken, Trigger } from "@c9/model";
 import { DRAFT_ORDER } from "./draftOrder";
 
 export type TriggerState = "met" | "pending" | "broken";
@@ -109,12 +109,36 @@ function ancestorsOf(branch: Branch, byId: Map<string, Branch>): Branch[] | null
   return chain;
 }
 
+export type TokenState = "done" | "blocked" | "open";
+
+/**
+ * Where one planned move stands. Done: the same team made the same move (a "maybe" is done by a
+ * pick), in any slot. Blocked: the champion went another way, or Fearless locks a planned pick.
+ */
+export function tokenState(t: PlannedToken, board: BoardState): TokenState {
+  const use = findUse(board, t.champion);
+  if (use) {
+    const sameTeam = partyOf(use.drafter, board.ourDrafter) === t.by;
+    const sameMove = t.as === "ban" ? use.type === "ban" : use.type === "pick";
+    return sameTeam && sameMove ? "done" : "blocked";
+  }
+  return t.as !== "ban" && lockedFor(board, t.by).includes(t.champion) ? "blocked" : "open";
+}
+
+export interface PlanProgress {
+  done: PlannedToken[];
+  blocked: PlannedToken[];
+  open: PlannedToken[];
+}
+
+export function planProgress(branch: Pick<Branch, "response">, board: BoardState): PlanProgress {
+  const out: PlanProgress = { done: [], blocked: [], open: [] };
+  for (const t of branch.response) out[tokenState(t, board)].push(t);
+  return out;
+}
+
 function responseBlocked(branch: Branch, board: BoardState): boolean {
-  return branch.response.some((t) => {
-    if (findUse(board, t.champion)) return true;
-    // A ban on a locked champion is pointless but possible; a pick isn't.
-    return t.as !== "ban" && lockedFor(board, t.by).includes(t.champion);
-  });
+  return branch.response.some((t) => tokenState(t, board) === "blocked");
 }
 
 /**
