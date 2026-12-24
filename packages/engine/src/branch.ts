@@ -1,4 +1,4 @@
-import type { ActionType, Board, Branch, ChampionId, DraftAction, Drafter, Party, Playbook, Trigger } from "@c9/model";
+import type { ActionType, Board, Branch, ChampionId, DraftAction, Drafter, Party, Trigger } from "@c9/model";
 import { DRAFT_ORDER } from "./draftOrder";
 
 export type TriggerState = "met" | "pending" | "broken";
@@ -110,20 +110,20 @@ function ancestorsOf(branch: Branch, byId: Map<string, Branch>): Branch[] | null
 }
 
 function responseBlocked(branch: Branch, board: BoardState): boolean {
-  return branch.response.some((a) => {
-    if (a.champion === null) return false;
-    if (findUse(board, a.champion)) return true;
-    return a.type === "pick" && lockedFor(board, partyOf(a.drafter, board.ourDrafter)).includes(a.champion);
+  return branch.response.some((t) => {
+    if (findUse(board, t.champion)) return true;
+    // A ban on a locked champion is pointless but possible; a pick isn't.
+    return t.as !== "ban" && lockedFor(board, t.by).includes(t.champion);
   });
 }
 
 /**
- * Sort every branch of a playbook by where the draft stands. Pure: never mutates its inputs.
+ * Sort a playbook's branches (from `branchesOf`) by where the draft stands. Pure: never mutates its inputs.
  * A branch is live only if its own trigger and all its ancestors' triggers are met; any broken
  * trigger on the path breaks the whole subtree.
  */
-export function matchBranch(playbook: Playbook, board: BoardState): BranchMatch {
-  const byId = new Map(playbook.branches.map((b) => [b.id, b]));
+export function matchBranch(branches: readonly Branch[], board: BoardState): BranchMatch {
+  const byId = new Map(branches.map((b) => [b.id, b]));
   const states = new Map<string, TriggerState>();
   const stateOf = (b: Branch): TriggerState => {
     let s = states.get(b.id);
@@ -136,7 +136,7 @@ export function matchBranch(playbook: Playbook, board: BoardState): BranchMatch 
 
   const result: BranchMatch = { live: [], current: [], pending: [], broken: [], blockedResponse: [], invalid: [] };
 
-  for (const branch of playbook.branches) {
+  for (const branch of branches) {
     const ancestors = ancestorsOf(branch, byId);
     if (ancestors === null) {
       result.invalid.push(branch);
@@ -153,7 +153,7 @@ export function matchBranch(playbook: Playbook, board: BoardState): BranchMatch 
 
   const liveIds = new Set(result.live.map((b) => b.id));
   result.current = result.live.filter(
-    (b) => !playbook.branches.some((child) => child.parentId === b.id && liveIds.has(child.id)),
+    (b) => !branches.some((child) => child.parentId === b.id && liveIds.has(child.id)),
   );
   return result;
 }

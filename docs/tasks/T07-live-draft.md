@@ -1,38 +1,64 @@
 # T07: Live draft mode
 
-**Where:** WebStorm · **Agent:** Claude Agent or Junie · **Status:** todo (after T06)
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, engine test-first · **Status:** todo; branch `t07-live-draft` (from `t05-planner-series`) · **Due:** Jan 8
 
 ## Goal
-One screen for draft day. The coach types bans and picks as they happen; the screen shows where the draft sits in tonight's playbook, what just broke, and what Fearless has left. Readable at a glance, driven by keyboard.
+One screen for draft day. The coach types bans and picks as they happen; the screen shows where the draft sits in tonight's playbook, what just broke, and what Fearless has left. Readable at a glance, driven by keyboard. In the demo this is game 2 of the Cloud9 series, following the playbook promoted in T06.
 
 ## Read first
-- `docs/STATUS.md`; `docs/tasks/T05-planner-series.md`, `T06-planner-playbook.md`
+- `docs/STATUS.md`; `docs/tasks/T05-planner-series.md` and `T06-planner-playbook.md`, both "As built"
 - Skills: `draft-rules`, `stat-evidence`, `frontend-design`, `webapp-testing`, `build-log`
-- Code: `packages/engine/src/{draft,branch,series,playbook}.ts`, the Planner's game entry from T05
+- Engine: `branch.ts` (`matchBranch`), `playbook.ts` (`branchesOf`), `series.ts` (`seriesLockouts`, `withSeriesLocks`)
+- Web: `store/draftStore.ts` (`playGame`, `undoGame`, `clearGame` already enter a game's draft through the engine with the series locks), `planner/{SeriesView,GameEntry,PlaybookEditor,playbookData,readouts}.ts*`, `nav.ts`
+
+## What already exists (don't rebuild it)
+- Entering a game's draft, legal moves only, with Fearless from earlier games: `playGame` and friends. Live mode is a second screen over the **same** `SeriesGamePlan.result`, not a second copy of the draft.
+- Branches for a game: `branchesOf(withSeriesLocks(lab, plan, n), playbook)`.
+- Which branches are live, pending, broken or blocked: `matchBranch(branches, board)`.
+- Our players' remaining pools: `budgetFor` and `usedInSeries`.
 
 ## Build
-1. **Start.** From a series game: confirm side and pick order, then "Start live draft". This freezes a copy of the playbook's derived branches (T06), so a stray Lab edit mid-draft changes nothing. The copy is kept with the game.
-2. **Entry.** Type a champion name (fuzzy match, Enter to apply), `Space` or `0` for a skipped ban, `Backspace` to undo. Each action goes through `applyAction`; illegal ones show the engine's message and nothing changes. Fearless lockouts come from `seriesLockouts`.
-3. **Where we are.** After each action run `matchBranch`:
-   - the current branch (deepest live), with its planned response for our next steps;
-   - pending branches still reachable from here, each with its trigger;
-   - just broken: what broke and by which action, shown for a few steps then folded away;
-   - blocked responses: the planned champion was taken or is locked;
-   - **off plan** when nothing below the root is live: show the two prepared positions closest to the board (most shared picks and bans) and leave it there.
-4. **Fearless.** A strip with each of our players' tier-1 and tier-2 champions left (T05 budget), updating as champions go.
-5. **Finish.** At step 20, mark win or loss; the draft is saved as the game's `result`, so the next game's lockouts and budget update.
+
+### 1. Engine fix first (tests first): a planned move that happened isn't "blocked"
+Today `matchBranch` flags a branch as blocked as soon as its planned champion appears on the board, **including when we made exactly the planned move**. Checked Dec 21: plan "we ban Azir at step 1", board "we ban Azir at step 1" gives `blockedResponse: [root]`. Live mode would show the plan we are following as broken.
+
+- A planned token is **done** when the board has the same champion by the same team as the same action (`maybe` counts as done by a pick). The step doesn't have to match: the coach may take it a slot early.
+- It's **blocked** when the champion was used any other way (by the other team, or banned instead of picked), or it's a pick Fearless locks for that team.
+- Add `done: Map<branchId, PlannedToken[]>` to `BranchMatch`, or a separate `planProgress(branch, board)`. Keep every existing test; add: followed exactly, taken a slot early, taken by them, banned instead of picked, a `maybe` settled by a pick.
+
+### 2. Engine (tests first), `packages/engine/src/live.ts`
+- `livePlan(branches, board)`: `matchBranch` plus, for the current branch, **what's planned for us next**: the cumulative plan (the branch's response plus its ancestors'), minus what's done, ours only, sorted by step; tokens with no step come after, as "any time".
+- `whatBroke(branches, board)`: for each broken branch, the step whose action broke it (replay the board one action at a time; the first prefix where it turns broken). Used to show "Broken at R1: they picked Orianna".
+- `offPlan`: true when every branch below the root is broken. Pending children still count as on plan.
+- `closestPositions(branches, board, count = 2)`: when off plan, the positions whose cumulative plan shares the most picks and bans with the board (same champion, team and action). Ties: shallower first. Shown, never applied.
+- Tests: a 3-branch playbook (the T06 example tree is fine as a fixture) followed through a full draft; a trigger breaking mid-draft; off plan; closest positions; us drafting second.
+
+### 3. Store
+- `SeriesGamePlan.live?: { branches: Branch[]; playbookId: string; frozenAt: string }`. `startLive(seriesId, n)` freezes `branchesOf(...)` with the series locks for that game, so a stray Lab edit mid-draft changes nothing. `refreshLive` re-reads it on request; `endLive` drops the copy. Store version 6, with a migration test.
+
+### 4. Live screen (`planner/LiveDraft.tsx`), opened from the game with "Start live draft"
+- **Entry.** One text field that always has focus. Type to filter champions (prefix, then contains, then initials: "tf" gives Twisted Fate); `Enter` applies the top match; `Tab` cycles matches. With the field empty: `Space` = no ban (ban steps only), `Backspace` = undo. Illegal moves show the engine's message and change nothing. Everything goes through `playGame` / `undoGame`.
+- **Board strip.** The 20 slots, one row per phase, tinted by map side, the next slot outlined gold (reuse the `GameEntry` board styles).
+- **Where we are.** The current position's name and note; "Next for us" from `livePlan` (e.g. "B2: Lulu or Ezreal (maybe)"); pending variations with their triggers in words (`triggerText`); "Just broke" from `whatBroke`, shown for the next 3 actions then folded into a "Broken (n)" list; blocked responses with the reason.
+- **Off plan.** A clear banner, the two closest positions as links that open them in the playbook tree, and nothing else.
+- **Fearless strip.** Each of our five players' tier 1 and tier 2 champions still open, updating as champions are taken (in this game, or locked by earlier ones).
+- **Finish.** At step 20: "We won" / "We lost", then back to the series; the next game's locks and budget already follow from the result.
+- No win probability, no suggested pick beyond what the coach planned (AGENTS.md rule 5).
 
 ## Done when
+- [ ] Step 1 fix and step 2 engine tests pass, written first; all existing engine tests still pass
 - [ ] A full 20-step draft by keyboard only, with one skipped ban, an illegal attempt and an undo
-- [ ] With a 3-branch playbook: the current branch moves as triggers happen, a broken branch is reported, off plan shows when it should
-- [ ] Game 2 starts with game 1's lockouts
+- [ ] With the T06 example playbook: the current position moves as triggers happen, a broken variation says which action broke it, off plan shows when it should, and a followed plan is never shown as blocked
+- [ ] Editing the Lab mid-draft doesn't change the live screen until "Refresh plan"
+- [ ] Game 2 starts with game 1's locks
 - [ ] Usable at 1366x768 with no scrolling for the main view
-- [ ] `pnpm typecheck && pnpm test && pnpm build && pnpm check-data` pass; screenshot mid-draft
+- [ ] `pnpm typecheck && pnpm test && pnpm build && pnpm check-data` pass; browser screenshot mid-draft
 - [ ] `BUILD_LOG.md` entry and `docs/STATUS.md` updated
 
 ## Cut first if late
-- Anomaly flags (a role held later than this opponent usually holds it): need a "pick timing by role" stat per team that the pipeline doesn't produce yet.
-- The "closest prepared positions" list; keep the plain "off plan" state.
+1. Anomaly flags (a role held later than this opponent usually holds it): they need a per-team "pick timing by role" stat the pipeline doesn't produce. Not in this task.
+2. `closestPositions`; keep the plain off-plan banner.
+3. Tab cycling; keep Enter on the top match.
 
 ## Out of scope
-- Reading the draft from a broadcast or the client. Suggested picks. Post-series review.
+- Reading the draft from a broadcast or the game client. Suggested picks. Post-series review.

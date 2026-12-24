@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-21: T05 and T06, the Planner
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t05-planner-series`
+- **Asked for:** start T05 and T06
+- **Did:** engine `series.ts` and `playbook.ts` (tests first), `matchBranch` on us/them planned tokens; store version 5 with series and playbooks; JSON export/import of the store and the Lab canvas together; Planner screens (series, game entry, advisor, champion budget, playbook card); Promote in the Lab; React Flow playbook tree; three templates
+- **Checks:** typecheck and build clean; 155 engine and 81 web tests; 20 browser checks on the built app (promote, tree, editing an arrow from the Planner, a full draft, a Fearless refusal, export, reload, import, template)
+- **Needed fixing by hand:** nothing; the first screenshots showed our slots tinted blue while we were on red side, and the advisor table running past its card, both fixed before delivery
+- **Note:** an export without the canvas would have lost Lab data on import, because the canvas sync drops records that have no shape; the file now carries tldraw's document too
+
 ### 2026-12-21: T04 committed, merge path checked, T05-T08 specs
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t04-lab-cards`

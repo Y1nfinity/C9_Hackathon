@@ -1,6 +1,6 @@
 # T06: Playbook editor and Promote from the Lab
 
-**Where:** WebStorm · **Agent:** Claude Agent or Junie, engine first · **Status:** todo (after T05)
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, engine first · **Status:** built Dec 21 on `t05-planner-series`, with the recommended default (playbooks point at containers)
 
 ## Goal
 A coach selects a tree of Lab containers, clicks **Promote**, and gets a playbook for one game of the series: the root container is the opening position, each "continues" arrow is a variation with its trigger, and the coach marks a main line. The Planner shows it as a tree (React Flow) and reads it like a chess opening book. This is the link between the two halves of the product, so it's the part of T05-T07 to protect if time runs short.
@@ -59,3 +59,11 @@ If Alex prefers copies (a frozen playbook that the Lab can't change), store `bra
 
 ## Out of scope
 - Live mode (T07). Auto-generated branches or suggested responses. Containers inside containers.
+
+## As built
+
+- **Decision taken:** the recommended default. A playbook stores `rootContainerId` and `mainLine`; `branchesOf` reads the branches from the Lab each time. A branch's id is its container's id. `Branch.response` is `PlannedToken[]` (token labels with `by: Party`), and `matchBranch` now takes `Branch[]`.
+- **`promotable`:** the root is the selected container with no selected container above it; the playbook is the root and everything below it, so selecting only the opening is enough. A root that continues from an unselected container is allowed (it starts from what that holds) and noted. Containers that are off are left out with their subtree.
+- **Engine tests:** 15 in `playbook.test.ts`, plus 2 new `matchBranch` tests for planned tokens keeping their team.
+- **UI:** "Promote to a playbook" in the Lab's reading panel (one container, or several selected); `PlaybookEditor` (React Flow tree, main line, trigger editing with the Lab's `LineEditor`, node details with the trigger champion's evidence for this game of the series, "Show in Lab"); `PlaybookCard` on each game; three templates that lay out empty containers in the Lab and promote them.
+- **Checked in a browser:** 20 checks covering promote, tree, main line, editing an arrow from the Planner, a full game 1 draft, a Fearless refusal in game 2, export, reload, import and a template.

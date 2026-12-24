@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Board, Line, Piece, TagEdits } from "@c9/model";
 import { EMPTY_TAG_EDITS } from "@c9/engine";
-import { DRAFT_STORE_VERSION, migratePersistedDraftState, selectPersistedDraftState } from "./persistedState";
+import { DRAFT_STORE_VERSION, fromExportFile, migratePersistedDraftState, selectPersistedDraftState, toExportFile } from "./persistedState";
 
 describe("migratePersistedDraftState", () => {
   it("preserves version-1 boards and initializes the new shared collections", () => {
@@ -108,6 +108,9 @@ describe("migratePersistedDraftState", () => {
       lines: { [line.id]: line },
       pieces: { [piece.id]: piece },
       inkLinks: {},
+      seriesPlans: {},
+      playbooks: {},
+      selectedSeriesId: null,
     };
 
     expect(selectPersistedDraftState(state)).toEqual(state);
@@ -117,5 +120,40 @@ describe("migratePersistedDraftState", () => {
     expect(() => migratePersistedDraftState({}, DRAFT_STORE_VERSION + 1)).toThrow(
       `Cannot migrate draft store version ${DRAFT_STORE_VERSION + 1} to version ${DRAFT_STORE_VERSION}.`,
     );
+  });
+});
+
+describe("version 5: series and playbooks", () => {
+  it("opens a version-4 save with its Lab data intact and no series", () => {
+    const containers = { c1: { id: "c1", name: "Opening", enabled: true, lockedOut: { us: [], them: [] } } };
+    const migrated = migratePersistedDraftState({ containers, league: "lcs", showIconTags: false }, 4);
+    expect(migrated.containers).toBe(containers);
+    expect(migrated.showIconTags).toBe(false);
+    expect(migrated.seriesPlans).toEqual({});
+    expect(migrated.playbooks).toEqual({});
+    expect(migrated.selectedSeriesId).toBeNull();
+  });
+
+  it("round-trips through an export file", () => {
+    const state = migratePersistedDraftState(
+      {
+        seriesPlans: { s1: { id: "s1", ourTeamId: "47351", opponentTeamId: "47363", format: "bo3", fearless: "full", games: [{ gameNumber: 1, outcome: "win" }] } },
+        playbooks: { p1: { id: "p1", name: "G2", seriesId: "s1", gameNumber: 2, rootContainerId: "c1", mainLine: ["c1"] } },
+        selectedSeriesId: "s1",
+      },
+      DRAFT_STORE_VERSION,
+    );
+    const text = JSON.stringify(toExportFile(state, { shapes: 1 }, "2026-12-21T00:00:00Z"));
+    const back = fromExportFile(text);
+    expect(back.state).toEqual(state);
+    expect(back.canvas).toEqual({ shapes: 1 });
+  });
+
+  it("migrates an older export and refuses files that aren't exports", () => {
+    const old = JSON.stringify({ app: "draftgraph", version: 4, savedAt: "", state: { league: "lec" } });
+    expect(fromExportFile(old).state.seriesPlans).toEqual({});
+    expect(() => fromExportFile("not json")).toThrow(/isn't JSON/);
+    expect(() => fromExportFile(JSON.stringify({ hello: 1 }))).toThrow(/isn't a DraftGraph export/);
+    expect(() => fromExportFile(JSON.stringify({ app: "draftgraph", version: 99, state: {} }))).toThrow(/newer/);
   });
 });

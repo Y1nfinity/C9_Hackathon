@@ -42,6 +42,10 @@ export interface Pair {
 export interface LeagueBundle {
   league: string;
   window: BundleWindow;
+  /** Side and pick-order results in the window. */
+  sides?: { blueWinRate: Evidence; firstPickWinRate: Evidence; firstPickOnRed: Evidence };
+  /** Games in the window by game of the series. */
+  gamesByBucket?: Partial<Record<GameBucket, number>>;
   champions: LeagueChampion[];
   /** Pairs are only listed from this many games up. */
   minPairGames?: number;
@@ -62,6 +66,8 @@ export interface TeamBundle {
   league: string;
   window: BundleWindow;
   record: Evidence;
+  /** The team's results by map side and pick order. A combination it never played is missing. */
+  bySideAndPickOrder?: { side: "blue" | "red"; pickOrder: "first" | "second"; winRate: Evidence }[];
   roster: { playerId: string; name: string; role: Role; games: number; pool: { champion: string; winRate: Evidence; lastPatch: string }[] }[];
   bans: { by: Record<"blue" | "red", TeamChampion[]>; against: Record<"blue" | "red", TeamChampion[]> };
   firstRotationPicks: Record<"first" | "second", TeamChampion[]>;

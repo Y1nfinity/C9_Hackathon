@@ -1,6 +1,6 @@
 # T05: Planner series overview
 
-**Where:** WebStorm · **Agent:** Claude Agent or Junie, test-first for the engine parts · **Status:** todo
+**Where:** WebStorm · **Agent:** Claude Agent or Junie, test-first for the engine parts · **Status:** built Dec 21 on `t05-planner-series`
 
 ## Goal
 The Planner tab stops being a placeholder. A coach sets up a series (our team, the opponent, Bo1/Bo3/Bo5, Fearless mode), records each game's draft as it finishes, and sees two things: which champions each of our players still has left, and how the side and pick-order options compare for this game. This is the first screen of the "night before" demo after the Lab.
@@ -49,3 +49,11 @@ The Planner tab stops being a placeholder. A coach sets up a series (our team, t
 ## Out of scope
 - Playbooks and Promote (T06), live mode (T07), post-series review.
 - Changing the pipeline. If a stat is missing, show "not in the data" and note it in STATUS.
+
+## As built
+
+- **Engine:** `series.ts`: `seriesLockouts` (returns the locks plus `missing` and `partial` earlier games), `withSeriesLocks`, `seriesState`, `maxGames`, `gamesToWin`; 13 tests.
+- **Store version 5:** `seriesPlans`, `playbooks`, `selectedSeriesId`. Game entry (`playGame`, `undoGame`, `clearGame`) checks every move with `applyAction` against the series locks for that game. Export/import (`persistedState.ts`, `planner/backup.ts`) writes one file with the store **and the Lab canvas** (tldraw's document): without the canvas, an import would leave records with no shapes and the next canvas sync would drop them.
+- **UI** (`apps/web/src/planner/`): series list with Export and Import, setup row, game tabs with result and playbook marks, `GameEntry`, `Advisor`, `Budget`. Pure helpers in `readouts.ts` (8 tests). The Lab stays mounted while the Planner shows, so its canvas and undo survive a visit (`nav.ts`).
+- **Advisor:** also lists what the opponent took in the first rotation for each pick order, and has a "choose" link per row that sets the game's side and pick order. The coach's choice is highlighted; nothing is recommended.
+- **Not built:** the opponent's budget is a collapsed section, not a second full table.
