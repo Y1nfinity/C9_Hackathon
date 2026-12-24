@@ -2,6 +2,7 @@ import { seriesState } from "@c9/engine";
 import { useRef, useState } from "react";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
+import { isShare, readPack } from "../share/pack";
 import { exportAll, importAll } from "./backup";
 import { teamName, useIndex } from "./common";
 import { SeriesView } from "./SeriesView";
@@ -73,7 +74,11 @@ export function PlannerView() {
               if (!file) return;
               if (!window.confirm("Importing replaces everything in the Lab and the Planner with the file's contents. Go ahead?")) return;
               try {
-                importAll(await file.text());
+                const text = await file.text();
+                // A share file opens read-only, like a share link; anything else is a full backup.
+                const parsed: unknown = JSON.parse(text);
+                if (isShare(parsed)) useNav.getState().openShared(readPack(parsed));
+                else importAll(text);
                 setImportError(null);
               } catch (err) {
                 setImportError(err instanceof Error ? err.message : "That file couldn't be read.");

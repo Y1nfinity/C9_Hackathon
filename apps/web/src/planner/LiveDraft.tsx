@@ -1,4 +1,5 @@
 import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
+import { FirstUseHint } from "../FirstUseHint";
 import { DraftState } from "../readouts/DraftState";
 import { draftStateFacts } from "../readouts/stateFacts";
 import type { Board, Branch, PlannedToken, SeriesGamePlan, SeriesPlan } from "@c9/model";
@@ -24,7 +25,8 @@ interface Props {
   ours: TeamBundle | null | undefined;
   league: LeagueBundle | null;
   onBack: () => void;
-  onOpenPlaybook: () => void;
+  /** Open the playbook tree, at a position when one is given. */
+  onOpenPlaybook: (positionId?: string) => void;
 }
 
 const WHO = { us: "We", them: "They" } as const;
@@ -213,6 +215,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             </div>
           )}
           {shown && <p className={shown.kind === "error" ? "field-note" : "panel-warn"}>{shown.text}</p>}
+          <FirstUseHint id="live" />
           {stateFacts && snapshot && (
             <div className="live-state" aria-label="Draft state">
               <p className="list-title">Draft state</p>
@@ -234,7 +237,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
                 <ul className="plain">
                   {closest.map((c) => (
                     <li key={c.branchId}>
-                      <button type="button" className="link" onClick={onOpenPlaybook}>
+                      <button type="button" className="link" onClick={() => onOpenPlaybook(c.branchId)}>
                         {nameOf(c.branchId)}
                       </button>{" "}
                       <span className="muted">

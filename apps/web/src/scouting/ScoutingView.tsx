@@ -1,6 +1,7 @@
 import type { EvidenceRef, Side } from "@c9/model";
 import { useMemo, useState } from "react";
 import { addFromOutside, createContainer, type TokenInput } from "../lab/labActions";
+import { FirstUseHint } from "../FirstUseHint";
 import { labEditor, useNav } from "../nav";
 import { Champ, Ev, TeamSelect, teamName, useIndex, useLeagueOf, useTeam } from "../planner/common";
 import { useDraftStore } from "../store/draftStore";
@@ -76,6 +77,7 @@ export function ScoutingView() {
           )}
         </div>
       </header>
+      <FirstUseHint id="scouting" />
       {added && (
         <p className="scouting-added" role="status">
           Added {added.what} to the Lab{added.ids.length > 1 ? ` (${added.ids.length} from here so far)` : ""}, to the right of your board.{" "}

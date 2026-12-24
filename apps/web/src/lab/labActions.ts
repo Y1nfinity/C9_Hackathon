@@ -2,7 +2,7 @@ import type { Board, Container, Drafter, Line, Party, Token, TokenLabels, Trigge
 import { fromBoard, inferOurDrafter, type Reading, toBoard, type Version } from "@c9/engine";
 import { Box as PageBox, createShapeId, type Editor, type TLFrameShape, type TLShape, type TLShapeId } from "tldraw";
 import { newId, useDraftStore } from "../store/draftStore";
-import { blankContainer, createLabMemory, type LabMemory, nextContainerName } from "./labSync";
+import { baseRev, blankContainer, createLabMemory, type LabMemory, nextContainerName } from "./labSync";
 import { changeLabels, type LabelChange } from "./labels";
 import { besides, type Box, freeCell } from "./layout";
 import { CHAMPION_TOKEN, type ChampionTokenShape, TOKEN_CELL, TOKEN_H, TOKEN_W } from "./shapes/ChampionTokenShapeUtil";
@@ -33,7 +33,7 @@ export function containerOf(editor: Editor, shape: TLShape): TLFrameShape | unde
 export const selectedTokens = (editor: Editor): ChampionTokenShape[] => editor.getSelectedShapes().filter(isToken);
 
 /** Save a record under a new rev, keeping the old one for undo. Returns the new rev. */
-function saveRev(memory: LabMemory, before: Token | Container, oldRev: string, after: Token | Container): string {
+function saveRev<T extends Token | Container | Line>(memory: LabMemory, before: T, oldRev: string, after: T): string {
   if (!memory.snapshots.has(oldRev)) memory.snapshots.set(oldRev, before);
   const rev = newId();
   memory.snapshots.set(rev, after);
@@ -192,6 +192,24 @@ export function changeContainer(editor: Editor, shapeId: TLShapeId, changes: Par
   putContainer(after);
   const rev = saveRev(memoryOf(editor), before, String(shape.meta.rev ?? ""), after);
   editor.updateShape({ id: shape.id, type: CONTAINER, meta: { ...shape.meta, rev } });
+}
+
+/** Change an arrow's trigger or note as one undo step, like a label edit. */
+export function changeLine(editor: Editor, lineId: string, changes: Partial<Pick<Line, "trigger" | "note">>): void {
+  const { lines, updateLine } = useDraftStore.getState();
+  const before = lines[lineId];
+  if (!before) return;
+  const after: Line = { ...before, ...changes };
+  if ("note" in changes && !changes.note) delete after.note;
+  // An arrow names its line in meta.lineId, or the sync has paired them (older arrows have no meta).
+  const memory = memoryOf(editor);
+  const shape = editor.getCurrentPageShapes().find((s) => s.type === "arrow" && (s.meta.lineId === lineId || memory.recordOf.get(s.id) === lineId));
+  editor.markHistoryStoppingPoint("change arrow");
+  updateLine(lineId, changes);
+  if (!shape) return;
+  const oldRev = typeof shape.meta.rev === "string" ? shape.meta.rev : baseRev(lineId);
+  const rev = saveRev(memory, before, oldRev, after);
+  editor.updateShape({ id: shape.id, type: shape.type, meta: { ...shape.meta, rev } });
 }
 
 /** Collapsing hides what's inside (see getShapeVisibility in LabCanvas) and keeps the header. */

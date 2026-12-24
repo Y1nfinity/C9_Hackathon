@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-24: T13, sharing and polish, with a design pass
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t13-polish`
+- **Asked for:** go through T13 with the design mindset in place
+- **Did:** design tokens and a quieter visual system (`docs/design.md`), tldraw themed to match; read-only series sharing by link or file with "Copy into my workspace"; undo for arrow triggers and notes; closest live position opened in the tree; "Read as game N" in the Lab; first-use hints
+- **Checks:** typecheck and build clean; 183 engine, 115 web and 34 pipeline tests; zero high redline findings; 34 new browser checks plus the 101 earlier ones
+- **Needed fixing by hand:** nothing; the browser checks found tabular figures widening hyphens (now on number cells only), arrows from the example without `meta.lineId` (undo couldn't find them), and the closest-positions list being empty when no planned move had happened yet (a test setup issue)
+- **Note:** the design research (Linear's refresh, Refactoring UI, colour-blind palettes, JetBrains' notes from hackathon judges) is summarised in the chat; the rules that came out of it are in `docs/design.md`
+
 ### 2026-12-24: T12, post-series review
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t12-review`

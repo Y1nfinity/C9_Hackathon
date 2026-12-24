@@ -1,4 +1,4 @@
-import type { Container, Token } from "@c9/model";
+import type { Container, Line, Token } from "@c9/model";
 import { describe, expect, it } from "vitest";
 import type { LabRecords } from "../store/draftStore";
 import { blankContainer, createLabMemory, dropRemoved, type LabMemory, type Placed, syncLab } from "./labSync";
@@ -193,5 +193,26 @@ describe("arrows between containers", () => {
     expect(copy?.fromId).not.toBe("A");
     expect(copy?.toId).not.toBe("B");
     expect(l.records.lines.new1).toMatchObject({ fromId: "A", toId: "B" });
+  });
+});
+
+describe("arrow undo", () => {
+  it("brings back a line's trigger and note when undo or redo changes the arrow's rev", () => {
+    const memory = createLabMemory();
+    const before: Line = { id: "L", fromId: "A", toId: "B", trigger: { kind: "always" } };
+    const after: Line = { ...before, trigger: { kind: "banned", champion: "Azir", by: "them" }, note: "Only game 2" };
+    const boxes = [box("sa", "A"), box("sb", "B")];
+    const arrow = (rev?: string) => ({ shapeId: "arr", lineId: "L", start: { container: "sa" }, end: { container: "sb" }, ...(rev ? { rev } : {}) });
+    const run = (lines: Record<string, Line>, rev?: string) =>
+      syncLab(placed({ containers: boxes, arrows: [arrow(rev)] }), records({ containers: { A: boxA, B: boxB }, lines }), memory, () => "x").changes.lines;
+
+    expect(run({ L: before })).toBeUndefined(); // first sight: nothing to restore
+    // changeLine saved both versions and put rev "r1" on the arrow
+    memory.snapshots.set("base:L", before);
+    memory.snapshots.set("r1", after);
+    memory.revOf.set("L", "r1");
+    expect(run({ L: after }, "r1")).toBeUndefined(); // in step
+    expect(run({ L: after })?.L).toEqual(before); // undo: the arrow lost its rev
+    expect(run({ L: before }, "r1")?.L).toEqual(after); // redo
   });
 });

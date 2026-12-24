@@ -1,4 +1,4 @@
-import type { Container, Token } from "@c9/model";
+import type { Container, Line, Token } from "@c9/model";
 import { NO_LOCKOUTS } from "@c9/engine";
 import type { LabRecords } from "../store/draftStore";
 import { reconcileLineArrows } from "./lineReconciliation";
@@ -25,6 +25,8 @@ export interface PlacedContainer {
 export interface PlacedArrow {
   shapeId: string;
   lineId?: string;
+  /** Set once the arrow's trigger or note has been edited, so undo can bring the old one back. */
+  rev?: string;
   /** Shape ids of the containers it joins, or record ids of old boards. */
   start?: { container: string } | { board: string };
   end?: { container: string } | { board: string };
@@ -46,8 +48,11 @@ export interface LabMemory {
   recordOf: Map<string, string>;
   /** Record id -> the rev its data belongs to. */
   revOf: Map<string, string>;
-  snapshots: Map<string, Token | Container>;
+  snapshots: Map<string, Token | Container | Line>;
 }
+
+/** The rev an arrow with no rev of its own stands for: its line as it was before the first edit. */
+export const baseRev = (lineId: string) => `base:${lineId}`;
 
 export const createLabMemory = (): LabMemory => ({ recordOf: new Map(), revOf: new Map(), snapshots: new Map() });
 
@@ -188,6 +193,21 @@ export function syncLab(placed: Placed, records: LabRecords, memory: LabMemory, 
     if (!id) continue;
     memory.recordOf.set(a.shapeId, id);
     if (a.startId && a.endId) attached.add(id);
+  }
+  // Undo or redo of a trigger or note: the arrow's rev changed back, so bring back its line's data.
+  const revOfArrow = new Map(placed.arrows.map((a) => [a.shapeId, a.rev]));
+  for (const a of arrows) {
+    const id = relinkedLines.get(a.shapeId) ?? a.lineId;
+    const line = id ? nextLines[id] : undefined;
+    if (!id || !line) continue;
+    const rev = revOfArrow.get(a.shapeId) ?? baseRev(id);
+    const snapshot = memory.snapshots.get(rev) as Line | undefined;
+    const known = memory.revOf.get(id);
+    if (snapshot && known !== undefined && known !== rev) {
+      const { note: _note, ...rest } = line;
+      nextLines[id] = { ...rest, trigger: snapshot.trigger, ...(snapshot.note ? { note: snapshot.note } : {}) };
+    }
+    memory.revOf.set(id, rev);
   }
   for (const [id, line] of Object.entries(nextLines)) {
     if (attached.has(id)) nextLines[id] = withoutRemoved(line);

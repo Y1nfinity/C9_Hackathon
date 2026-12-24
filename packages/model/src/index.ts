@@ -97,6 +97,8 @@ export interface Container {
   teams?: { us?: string; them?: string };
   /** Fearless "already picked". Series-wide Fearless lives in the Planner. */
   lockedOut: Lockouts;
+  /** Read with a series' Fearless locks before this game, as the Planner reads it. */
+  readAs?: { seriesId: string; gameNumber: number };
   /** See Token.removed. */
   removed?: true;
 }

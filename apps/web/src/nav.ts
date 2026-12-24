@@ -1,5 +1,6 @@
 import type { Editor } from "tldraw";
 import { create } from "zustand";
+import type { SharePack } from "./share/pack";
 import { useDraftStore } from "./store/draftStore";
 
 // Which view is showing, and the Lab canvas editor so the Planner can reach it (to jump to a
@@ -13,6 +14,9 @@ interface NavState {
   focusContainerId: string | null;
   /** Or shapes (tokens added from Scouting) the Lab should show and select. */
   focusShapeIds: readonly string[] | null;
+  /** A series someone shared, open read-only over the coach's own work. Never saved. */
+  shared: SharePack | null;
+  shareError: string | null;
   editor: Editor | null;
   /** The team the Scouting view shows. */
   scoutTeamId: string | null;
@@ -24,6 +28,8 @@ interface NavState {
   clearPlannerTarget(): void;
   showInLab(containerId: string): void;
   showShapesInLab(shapeIds: readonly string[]): void;
+  openShared(pack: SharePack): void;
+  closeShared(error?: string): void;
   focused(): void;
   setEditor(editor: Editor | null): void;
 }
@@ -32,6 +38,8 @@ export const useNav = create<NavState>((set) => ({
   view: "lab",
   focusContainerId: null,
   focusShapeIds: null,
+  shared: null,
+  shareError: null,
   editor: null,
   plannerTarget: null,
   scoutTeamId: null,
@@ -44,6 +52,8 @@ export const useNav = create<NavState>((set) => ({
   scout: (teamId) => set((s) => ({ view: "scouting", scoutTeamId: teamId ?? s.scoutTeamId })),
   showInLab: (containerId) => set({ view: "lab", focusContainerId: containerId, focusShapeIds: null }),
   showShapesInLab: (shapeIds) => set({ view: "lab", focusContainerId: null, focusShapeIds: shapeIds }),
+  openShared: (pack) => set({ shared: pack, shareError: null }),
+  closeShared: (error) => set({ shared: null, shareError: error ?? null }),
   focused: () => set({ focusContainerId: null, focusShapeIds: null }),
   setEditor: (editor) => set({ editor }),
 }));

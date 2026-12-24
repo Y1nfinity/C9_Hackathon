@@ -57,6 +57,8 @@ interface DraftState extends PersistedDraftState {
   dismissGameMessage(): void;
   /** Make a playbook the plan for its game, replacing any earlier one. */
   createPlaybook(input: Omit<Playbook, "id">): Playbook;
+  /** Save a series and its playbooks copied from a share (ids already fresh) and select it. */
+  addCopiedSeries(series: SeriesPlan, playbooks: readonly Playbook[]): void;
   updatePlaybook(id: string, changes: Partial<Omit<Playbook, "id">>): void;
   deletePlaybook(id: string): void;
   /** Freeze the game's playbook for a live draft (or re-read it from the Lab). False if the game has no playbook. */
@@ -279,6 +281,13 @@ export const useDraftStore = create<DraftState>()(
       },
       dismissGameMessage() {
         setState({ gameMessage: null });
+      },
+      addCopiedSeries(series, playbooks) {
+        setState((s) => ({
+          seriesPlans: { ...s.seriesPlans, [series.id]: series },
+          playbooks: { ...s.playbooks, ...Object.fromEntries(playbooks.map((p) => [p.id, p])) },
+          selectedSeriesId: series.id,
+        }));
       },
       createPlaybook(input) {
         const playbook: Playbook = { ...input, id: newId() };

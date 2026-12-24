@@ -1,6 +1,7 @@
 import { seriesLockouts, seriesState } from "@c9/engine";
 import type { FearlessMode, SeriesFormat, SeriesPlan } from "@c9/model";
 import { useEffect, useState } from "react";
+import { FirstUseHint } from "../FirstUseHint";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
 import { Advisor } from "./Advisor";
@@ -10,6 +11,7 @@ import { GameEntry } from "./GameEntry";
 import { LiveDraft } from "./LiveDraft";
 import { PlaybookCard } from "./PlaybookCard";
 import { PlaybookEditor } from "./PlaybookEditor";
+import { ShareDialog } from "../share/ShareDialog";
 import { SeriesReview } from "./SeriesReview";
 
 const FEARLESS: Record<FearlessMode, { label: string; rule: string }> = {
@@ -30,6 +32,8 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   const [editing, setEditing] = useState(target?.seriesId === plan.id && target.openPlaybook);
   const [liveMode, setLiveMode] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [closest, setClosest] = useState<string | undefined>(undefined);
   const anyDraft = plan.games.some((g) => (g.result?.actions.length ?? 0) > 0);
   const startLive = useDraftStore((s) => s.startLive);
 
@@ -57,8 +61,9 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         ours={ours}
         league={league}
         onBack={() => setLiveMode(false)}
-        onOpenPlaybook={() => {
+        onOpenPlaybook={(positionId) => {
           setLiveMode(false);
+          setClosest(positionId);
           setEditing(true);
         }}
       />
@@ -66,11 +71,24 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   }
 
   if (editing && playbook) {
-    return <PlaybookEditor plan={plan} game={game} playbook={playbook} league={league} onBack={() => setEditing(false)} />;
+    return (
+      <PlaybookEditor
+        plan={plan}
+        game={game}
+        playbook={playbook}
+        league={league}
+        closest={closest}
+        onBack={() => {
+          setEditing(false);
+          setClosest(undefined);
+        }}
+      />
+    );
   }
 
   return (
     <div className="series">
+      {sharing && <ShareDialog seriesId={plan.id} onClose={() => setSharing(false)} />}
       <header className="series-head">
         <input
           className="series-name"
@@ -83,6 +101,9 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
           {state.us}-{state.them}
           <span>{state.over ? (state.winner === "us" ? "won" : state.winner === "them" ? "lost" : "done") : `game ${state.nextGame} next`}</span>
         </div>
+        <button type="button" className="panel-button" onClick={() => setSharing(true)}>
+          Share
+        </button>
         <button
           type="button"
           className="panel-button panel-button-quiet"
@@ -91,6 +112,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
           Delete series
         </button>
       </header>
+      {!reviewing && <FirstUseHint id="planner" />}
       <div className="series-setup">
         <TeamSelect label="Our team" value={plan.ourTeamId} onChange={(id) => updateSeries(plan.id, { ourTeamId: id })} />
         <TeamSelect label="Opponent" value={plan.opponentTeamId} onChange={(id) => updateSeries(plan.id, { opponentTeamId: id })} />

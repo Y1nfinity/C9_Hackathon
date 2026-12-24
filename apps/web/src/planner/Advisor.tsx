@@ -17,9 +17,11 @@ interface Props {
   ours: TeamBundle | null | undefined;
   theirs: TeamBundle | null | undefined;
   league: LeagueBundle | null;
+  /** In a shared view: no "choose" buttons. */
+  readOnly?: boolean;
 }
 
-export function Advisor({ plan, game, ours, theirs, league }: Props) {
+export function Advisor({ plan, game, ours, theirs, league, readOnly = false }: Props) {
   const updateGame = useDraftStore((s) => s.updateGame);
   const options = advisorOptions(ours ?? null, theirs ?? null, league);
   const started = (game.result?.actions.length ?? 0) > 0;
@@ -50,7 +52,9 @@ export function Advisor({ plan, game, ours, theirs, league }: Props) {
                 <th>
                   <span className={`side-dot side-${o.side}`} />
                   {SIDE[o.side]}, {ORDER[o.order]}
-                  {!started && (
+                  {readOnly ? (
+                    chosen && <span className="advisor-use muted">chosen</span>
+                  ) : !started && (
                     <button type="button" className="link advisor-use" aria-pressed={chosen} onClick={() => updateGame(plan.id, game.gameNumber, { side: o.side, drafter: o.order })}>
                       {chosen ? "chosen" : "choose"}
                     </button>

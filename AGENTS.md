@@ -63,6 +63,7 @@ Run `pnpm typecheck && pnpm test` (and `uv run pytest` for pipeline changes) bef
 - TypeScript strict mode. No `any` without a comment saying why.
 - No high-severity redline findings (`pnpm review --fail-on high`; CI checks). Read a medium one before dismissing it: `docs/redline-review.md` lists the ones left on purpose.
 - No two files in one folder whose names differ only by letter case (`Budget.tsx` and `budget.ts`): Windows resolves the import to the wrong one. `pnpm test` checks this first (`scripts/check-file-names.mjs`).
+- Styling: use the tokens at the top of `apps/web/src/styles.css` (space, type, weight, ink, lines) and follow `docs/design.md`. No new literal px values for spacing or font sizes outside canvas shapes.
 - Small, focused changes; one feature per task.
 - tldraw: we run 4.5.12, but `docs/vendor/tldraw-llms-*.txt` describes the latest release (5.x). Check every API against the types in `node_modules/tldraw`, and don't rely on memory.
 - Python: type hints, stream `.zst` files line by line, tests use synthetic fixtures only.

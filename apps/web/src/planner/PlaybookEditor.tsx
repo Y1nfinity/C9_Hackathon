@@ -26,6 +26,7 @@ interface PositionData extends Record<string, unknown> {
   reading?: Reading;
   isMain: boolean;
   isRoot: boolean;
+  isClosest?: boolean;
   sameAs: string[];
 }
 
@@ -64,13 +65,14 @@ function Tokens({ tokens, label }: { tokens: PlannedToken[]; label: string }) {
 }
 
 function PositionCard({ data, selected }: NodeProps<PositionNode>) {
-  const { branch, reading, isMain, isRoot, sameAs } = data;
+  const { branch, reading, isMain, isRoot, isClosest, sameAs } = data;
   const ours = branch.response.filter((t) => t.by === "us");
   const theirs = branch.response.filter((t) => t.by === "them");
   const problems = reading?.problems.length ?? 0;
   const fearless = reading?.problems.filter((p) => p.code === "fearless-pick").length ?? 0;
   return (
-    <div className={`pos${isMain ? " pos-main" : ""}${selected ? " pos-selected" : ""}${reading?.status === "off" ? " pos-off" : ""}`}>
+    <div className={`pos${isMain ? " pos-main" : ""}${selected ? " pos-selected" : ""}${isClosest ? " pos-closest" : ""}${reading?.status === "off" ? " pos-off" : ""}`}>
+      {isClosest && <span className="pos-closest-badge">Closest to the live draft</span>}
       {!isRoot && <Handle type="target" position={Position.Top} isConnectable={false} />}
       <div className="pos-head">
         <b>{reading?.container.name ?? "Missing container"}</b>
@@ -99,12 +101,14 @@ interface Props {
   playbook: Playbook;
   league: LeagueBundle | null;
   onBack: () => void;
+  /** Open with this position selected and in view: live mode's "closest prepared position". */
+  closest?: string;
 }
 
-export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) {
+export function PlaybookEditor({ plan, game, playbook, league, onBack, closest }: Props) {
   const view = usePlaybook(plan, playbook, league);
   const updatePlaybook = useDraftStore((s) => s.updatePlaybook);
-  const [selection, setSelection] = useState<Selection>(null);
+  const [selection, setSelection] = useState<Selection>(closest ? { kind: "node", id: closest } : null);
   const main = useMemo(() => new Set(playbook.mainLine), [playbook.mainLine]);
 
   const { nodes, edges } = useMemo(() => {
@@ -115,7 +119,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) 
         id: b.id,
         type: "position",
         position: at.get(b.id) ?? { x: 0, y: 0 },
-        data: { branch: b, isMain: main.has(b.id), isRoot: b.parentId === null, sameAs: view.sameAs.get(b.id) ?? [], ...(reading ? { reading } : {}) },
+        data: { branch: b, isMain: main.has(b.id), isRoot: b.parentId === null, isClosest: b.id === closest, sameAs: view.sameAs.get(b.id) ?? [], ...(reading ? { reading } : {}) },
         selected: selection?.kind === "node" && selection.id === b.id,
         draggable: false,
       };
@@ -137,7 +141,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) 
         : [],
     );
     return { nodes, edges };
-  }, [view, main, selection]);
+  }, [view, main, selection, closest]);
 
   const selectedBranch = selection?.kind === "node" ? view.branches.find((b) => b.id === selection.id) : undefined;
 
@@ -162,7 +166,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack }: Props) 
               edges={edges}
               nodeTypes={nodeTypes}
               fitView
-              fitViewOptions={{ padding: 0.2 }}
+              fitViewOptions={closest ? { padding: 0.6, nodes: [{ id: closest }], maxZoom: 1 } : { padding: 0.2 }}
               nodesConnectable={false}
               nodesDraggable={false}
               onNodeClick={(_, n) => setSelection({ kind: "node", id: n.id })}

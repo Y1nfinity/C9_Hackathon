@@ -1,6 +1,6 @@
 import type { CompTag, PickRead, Reading, TeamRead } from "@c9/engine";
-import { continuations, draftKey, fearlessLockouts, slotLabel, snapshotOfReading, toBoard, versionsOf } from "@c9/engine";
-import type { Container, Drafter, FearlessMode, Side, Token } from "@c9/model";
+import { continuations, draftKey, fearlessLockouts, seriesLockouts, slotLabel, snapshotOfReading, toBoard, versionsOf } from "@c9/engine";
+import type { Container, Drafter, FearlessMode, SeriesPlan, Side, Token } from "@c9/model";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { type Editor, useValue } from "tldraw";
 import { iconFor } from "../data/champions";
@@ -387,8 +387,19 @@ function AlreadyPicked({ editor, reading, others }: { editor: Editor; reading: R
   const change = useChange(editor, reading);
   const [team, setTeam] = useState<LockFor>("both");
   const [mode, setMode] = useState<Exclude<FearlessMode, "off">>("full");
-  const own = reading.container.lockedOut;
+  // The container's own locks as saved: the reading's copy also holds any series locks (read as game N).
+  const own = useDraftStore((s) => s.containers[reading.container.id]?.lockedOut) ?? reading.container.lockedOut;
   const all = reading.resolved.lockedOut;
+  const plans = useDraftStore((s) => s.seriesPlans);
+  const index = useBundles((s) => s.index);
+  const { readAs } = reading.container;
+  const readPlan = readAs ? plans[readAs.seriesId] : undefined;
+  const seriesLocks = readPlan && readAs ? seriesLockouts(readPlan, readAs.gameNumber).lockedOut : undefined;
+  const { us: teamUs, them: teamThem } = reading.resolved.teams;
+  const matching = Object.values(plans).filter((p) => (!teamUs || p.ourTeamId === teamUs) && (!teamThem || p.opponentTeamId === teamThem));
+  const seriesName = (p: SeriesPlan) => p.name || `${index?.teams.find((t) => t.teamId === p.ourTeamId)?.name ?? "Us"} vs ${index?.teams.find((t) => t.teamId === p.opponentTeamId)?.name ?? "…"}`;
+  const fromWhere = (c: string) =>
+    seriesLocks && (seriesLocks.us.includes(c) || seriesLocks.them.includes(c)) && readPlan && readAs ? `Locked by ${seriesName(readPlan)} before game ${readAs.gameNumber}` : "From the container this continues from";
 
   const add = (us: readonly string[], them: readonly string[]) =>
     change({ lockedOut: { us: [...new Set([...own.us, ...us])], them: [...new Set([...own.them, ...them])] } });
@@ -404,6 +415,32 @@ function AlreadyPicked({ editor, reading, others }: { editor: Editor; reading: R
 
   return (
     <Section title="Already picked this series">
+      {(matching.length > 0 || readAs) && (
+        <label className="field">
+          <span>Read as a game of a series</span>
+          <select
+            aria-label="Read as a game of a series"
+            value={readAs ? `${readAs.seriesId}:${readAs.gameNumber}` : ""}
+            onChange={(e) => {
+              const [seriesId, game] = e.target.value.split(":");
+              change({ readAs: seriesId && game ? { seriesId, gameNumber: Number(game) } : undefined });
+            }}
+          >
+            <option value="">Not part of a series</option>
+            {(readPlan && !matching.includes(readPlan) ? [...matching, readPlan] : matching).map((p) => (
+              <optgroup key={p.id} label={seriesName(p)}>
+                {p.games.map((g) => (
+                  <option key={g.gameNumber} value={`${p.id}:${g.gameNumber}`}>
+                    Game {g.gameNumber}
+                    {g.gameNumber > 1 ? `, after ${g.gameNumber - 1} ${g.gameNumber === 2 ? "game" : "games"}` : ""}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      {readAs && !readPlan && <p className="panel-warn">The series this read as was deleted.</p>}
       {champions.length > 0 && (
         <p className="names">
           {champions.map((c) =>
@@ -419,7 +456,7 @@ function AlreadyPicked({ editor, reading, others }: { editor: Editor; reading: R
                 {who(c)} ×
               </button>
             ) : (
-              <span key={c} className="chip chip-fixed" title="From the container this continues from">
+              <span key={c} className="chip chip-fixed" title={fromWhere(c)}>
                 {c}
                 {who(c)}
               </span>

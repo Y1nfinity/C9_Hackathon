@@ -1,6 +1,7 @@
 import { branchesOf, DRAFT_ORDER, type GameReview, type MoveOutcome, reviewGame, seriesLockouts, seriesState, slotLabel } from "@c9/engine";
 import type { Branch, DraftAction, SeriesGamePlan, SeriesPlan } from "@c9/model";
 import { type ReactElement, useMemo, useState } from "react";
+import { FirstUseHint } from "../FirstUseHint";
 import { useDraftStore } from "../store/draftStore";
 import { Champ, teamName, useIndex } from "./common";
 
@@ -66,6 +67,7 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
 
   return (
     <div className="review">
+      <FirstUseHint id="review" />
       <section className="card review-summary" aria-labelledby="review-summary">
         <h2 id="review-summary" className="card-title">
           {state.over ? "Series review" : "Review so far"}{" "}
@@ -230,7 +232,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
   );
 }
 
-function Strip({ game }: { game: SeriesGamePlan }) {
+export function Strip({ game }: { game: SeriesGamePlan }) {
   const actions = game.result?.actions ?? [];
   return (
     <div className="live-strip review-strip" aria-label={`Game ${game.gameNumber} draft`}>

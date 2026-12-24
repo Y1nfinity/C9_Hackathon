@@ -1,16 +1,43 @@
 import type { Line, Party, Trigger } from "@c9/model";
 import { DRAFT_ORDER, type IgnoredLine, slotLabel } from "@c9/engine";
+import { useEffect, useRef, useState } from "react";
+import { labEditor } from "../nav";
 import { useDraftStore } from "../store/draftStore";
+import { changeLine } from "./labActions";
 import { ChampionPicker } from "./ChampionPicker";
 import { WHY_IGNORED } from "./lineText";
 
 /** What an arrow between two containers means: the second continues from the first, if this happens. */
+function updateNote(id: string, text: string) {
+  const editor = labEditor();
+  if (editor) changeLine(editor, id, { note: text || undefined });
+  else useDraftStore.getState().updateLine(id, { note: text || undefined });
+}
+
 export function LineEditor({ line, ignored }: { line: Line; ignored?: IgnoredLine["reason"] }) {
   const boards = useDraftStore((s) => s.boards);
   const containers = useDraftStore((s) => s.containers);
-  const updateLine = useDraftStore((s) => s.updateLine);
+  // Through the Lab, so trigger and note edits join its undo; the store directly if it isn't open.
+  const updateLine = (id: string, changes: Partial<Pick<Line, "trigger" | "note">>) => {
+    const editor = labEditor();
+    if (editor) changeLine(editor, id, changes);
+    else useDraftStore.getState().updateLine(id, changes);
+  };
   const nameOf = (id: string) => containers[id]?.name ?? boards[id]?.name ?? "Untitled";
   const { trigger } = line;
+  const [note, setNote] = useState(line.note ?? "");
+  useEffect(() => setNote(line.note ?? ""), [line.note]);
+  // A note saves when the field loses focus (one undo step, not one per key), and if the panel
+  // closes while it still has focus.
+  const pending = useRef({ id: line.id, note: line.note ?? "", saved: line.note ?? "" });
+  pending.current = { id: line.id, note, saved: line.note ?? "" };
+  useEffect(
+    () => () => {
+      const { id, note: text, saved } = pending.current;
+      if (text !== saved) updateNote(id, text);
+    },
+    [],
+  );
   const set = (next: Trigger) => updateLine(line.id, { trigger: next });
 
   const setKind = (kind: Trigger["kind"]) => {
@@ -66,7 +93,7 @@ export function LineEditor({ line, ignored }: { line: Line; ignored?: IgnoredLin
       )}
       <label className="field">
         <span>Note</span>
-        <textarea value={line.note ?? ""} onChange={(e) => updateLine(line.id, { note: e.target.value || undefined })} />
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== (line.note ?? "") && updateLine(line.id, { note: note || undefined })} />
       </label>
     </div>
   );

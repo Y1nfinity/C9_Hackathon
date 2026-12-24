@@ -18,7 +18,7 @@ function storage(): Storage | null {
   }
 }
 
-const wasDismissed = () => storage()?.getItem(DISMISSED) === "1";
+export const wasDismissed = () => storage()?.getItem(DISMISSED) === "1";
 
 function dismiss() {
   try {

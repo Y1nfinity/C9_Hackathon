@@ -29,6 +29,7 @@ import {
 } from "tldraw";
 import "tldraw/tldraw.css";
 import { loadChampions } from "../data/champions";
+import { FirstUseHint } from "../FirstUseHint";
 import { useNav } from "../nav";
 import { type LabRecords, newId, useDraftStore } from "../store/draftStore";
 import { CanvasNotes } from "./CanvasNotes";
@@ -80,6 +81,8 @@ const components: TLComponents = {
     </DefaultToolbar>
   ),
   StylePanel: LabStylePanel,
+  // One page is all the Lab uses: tldraw's page menu would only add a control to ignore.
+  PageMenu: null,
 };
 
 /** Colours and sizes only matter for ink, arrows, text and notes, so stay out of the way otherwise. */
@@ -134,6 +137,7 @@ function readCanvas(editor: Editor): Placed {
       placed.arrows.push({
         shapeId: shape.id,
         ...(typeof shape.meta.lineId === "string" ? { lineId: shape.meta.lineId } : {}),
+        ...(typeof shape.meta.rev === "string" ? { rev: shape.meta.rev } : {}),
         ...(from ? { start: from } : {}),
         ...(to ? { end: to } : {}),
       });
@@ -405,6 +409,7 @@ export function LabCanvas() {
           onMount={onMount}
           licenseKey={licenseKey}
         />
+        <FirstUseHint id="lab" floating />
         <Comparison />
       </div>
       <SidePanel editor={editor} />
