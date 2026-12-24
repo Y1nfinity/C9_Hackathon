@@ -68,6 +68,27 @@ export function continuations({ containers, lines }: Pick<LabData, "containers" 
 
 // ---- resolving: the container plus everything it continues from ------------------------------
 
+/**
+ * Live tokens grouped by container, built once per token map. The store replaces the map on every
+ * change and never edits it in place, so the map itself is the cache key.
+ */
+const byContainer = new WeakMap<LabData["tokens"], Map<string, Token[]>>();
+
+function tokensIn(tokens: LabData["tokens"], containerId: string): Token[] {
+  let index = byContainer.get(tokens);
+  if (!index) {
+    index = new Map();
+    for (const t of Object.values(tokens)) {
+      if (t.removed || t.containerId === null) continue;
+      const list = index.get(t.containerId);
+      if (list) list.push(t);
+      else index.set(t.containerId, [t]);
+    }
+    byContainer.set(tokens, index);
+  }
+  return index.get(containerId) ?? [];
+}
+
 export interface Replaced {
   /** The inherited token that no longer counts. */
   old: Token;
@@ -113,7 +134,7 @@ export function resolveContainer(data: LabData, id: string, links: Continuations
   let teams: Resolved["teams"] = {};
 
   for (const containerId of path) {
-    own = Object.values(data.tokens).filter((t) => t.containerId === containerId && !t.removed);
+    own = [...tokensIn(data.tokens, containerId)]; // a copy: the index is shared between reads
     const kept: Token[] = [];
     for (const old of tokens) {
       const by = own.find((t) => replaces(t, old));

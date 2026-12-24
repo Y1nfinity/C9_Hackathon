@@ -90,12 +90,17 @@ interface BundleState {
 
 export const useBundles = create<BundleState>(() => ({ leagues: {}, teams: {} }));
 
+/** How long to wait for a stats file before treating it as unavailable. */
+const FETCH_TIMEOUT_MS = 15_000;
+
+/** A missing file (pipeline not run for it) is normal and returns null; a failed request also warns. */
 async function getJson<T>(path: string): Promise<T | null> {
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}bundles/${path}`);
+    const res = await fetch(`${import.meta.env.BASE_URL}bundles/${path}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!res.ok) return null;
     return (await res.json()) as T;
-  } catch {
+  } catch (err) {
+    console.warn(`Stats file ${path} couldn't be loaded; showing it as unavailable.`, err);
     return null;
   }
 }

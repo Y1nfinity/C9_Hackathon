@@ -17,6 +17,7 @@
     "sync-skills": "node scripts/sync-skills.mjs",
     "fetch-docs": "node scripts/fetch-tldraw-docs.mjs",
     "prepare": "node scripts/setup-hooks.mjs && node scripts/sync-skills.mjs",
-    "check-names": "node scripts/check-file-names.mjs"
+    "check-names": "node scripts/check-file-names.mjs",
+    "review": "node scripts/redline.mjs"
   }
 }

@@ -5,11 +5,14 @@ import { execSync } from "node:child_process";
 const DATA_PATTERN =
   /\.(zst|jsonl|parquet|sqlite|duckdb)$|stl-hackathon-2026-grid-starter|^data\/(raw|derived)\//i;
 
+// If git can't list the files, fail: a check that can't look must not report "no data found".
 function list(cmd) {
   try {
-    return execSync(cmd, { encoding: "utf8" }).split(/\r?\n/).filter(Boolean);
-  } catch {
-    return [];
+    return execSync(cmd, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).split(/\r?\n/).filter(Boolean);
+  } catch (err) {
+    console.error(`check-data: couldn't run "${cmd}", so nothing was checked.`);
+    console.error(String(err.stderr || err.message).trim());
+    process.exit(1);
   }
 }
 

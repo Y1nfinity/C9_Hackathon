@@ -495,3 +495,5 @@ kbd { font: 600 11px var(--font-ui); border: 1px solid var(--line); border-botto
 .first-run { position: fixed; z-index: 1000; left: 50%; top: 96px; transform: translateX(-50%); width: min(520px, calc(100vw - 32px)); display: grid; gap: 8px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; box-shadow: 0 12px 40px rgba(24, 32, 46, 0.18); font-size: 15px; }
 .first-run h2 { margin: 0; font: 700 24px var(--font-board); }
 .first-run p { margin: 0; }
+
+.planner-loading { padding: 40px; color: var(--muted); }

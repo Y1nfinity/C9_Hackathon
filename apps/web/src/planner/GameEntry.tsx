@@ -71,8 +71,8 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
       </p>
 
       <div className="entry-board" aria-label="Draft">
-        {PHASES.map((phase, i) => (
-          <div key={i} className="entry-phase">
+        {PHASES.map((phase) => (
+          <div key={phase.steps[0]} className="entry-phase">
             <span className="entry-phase-label">{phase.label}</span>
             {phase.steps.map((step) => {
               const slot = DRAFT_ORDER[step - 1];

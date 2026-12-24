@@ -164,3 +164,18 @@ describe("version 6: live copies", () => {
     expect(migratePersistedDraftState({ seriesPlans }, 5).seriesPlans).toBe(seriesPlans);
   });
 });
+
+describe("checked migration", () => {
+  it("renames line ends and drops a line that has lost one, instead of keeping it broken", () => {
+    const lines = {
+      ok: { id: "ok", fromBoardId: "a", toBoardId: "b", trigger: { kind: "always" } },
+      broken: { id: "broken", fromBoardId: "a", trigger: { kind: "always" } },
+    };
+    const migrated = migratePersistedDraftState({ lines }, 3);
+    expect(migrated.lines).toEqual({ ok: { id: "ok", fromId: "a", toId: "b", trigger: { kind: "always" } } });
+  });
+
+  it("keeps tag edits only when they have all three parts", () => {
+    expect(migratePersistedDraftState({ tagEdits: { defs: {}, added: {} } }, 6).tagEdits).toEqual({ defs: {}, added: {}, removed: {} });
+  });
+});

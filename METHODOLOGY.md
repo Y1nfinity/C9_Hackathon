@@ -45,6 +45,7 @@ How the agents were kept on track:
 
 - **A shared memory in the repo.** `docs/STATUS.md` (decisions, task queue, data facts), one spec per task in `docs/tasks/`, `AGENTS.md` (rules every agent follows), and skills in `.agents/skills/` (draft rules, stat evidence, GRID data handling, tldraw shapes).
 - **Hard rules enforced by code.** A pre-commit hook and `pnpm check-data` refuse any licensed data; `pnpm test` also refuses file names that differ only by case.
+- **An outside reviewer.** [redline](https://github.com/Kevin-Liu-01/redline), a linter for antipatterns common in AI-written code, reviewed the whole repo. It found the data check passing when it couldn't run, and a token scan that made the Lab 17 times slower on a large canvas. Its high-severity rules now run in CI (`docs/redline-review.md`).
 - **Tests first for rules.** 171 engine tests (draft order, Fearless, First Selection, branch matching, playbooks, live mode), 89 web tests, 34 pipeline tests.
 - **Browser checks for everything a user touches.** Unit tests repeatedly passed while the product was broken: arrows that did nothing, a canvas crash when adding a piece, a followed plan shown as blocked. Each was caught by driving the built app in a browser or by testing the engine against the next task's needs.
 

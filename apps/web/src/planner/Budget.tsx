@@ -58,7 +58,7 @@ function TeamBudget({ team, label, players }: { team: TeamBundle | null | undefi
             </span>
           </span>
           {p.tiers.map((tier, i) => (
-            <span key={i} role="cell" className="budget-cell">
+            <span key={TIERS[i]} role="cell" className="budget-cell">
               {tier.length === 0 ? <span className="no-data">none</span> : tier.slice(0, i === 2 ? 8 : 12).map((c) => <BudgetChamp key={c.champion} c={c} />)}
             </span>
           ))}

@@ -39,3 +39,15 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run pytest
+
+  redline:
+    name: redline review (no high-severity antipatterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Pinned to a commit: redline isn't on PyPI, and its rules change.
+      - run: pip install "git+https://github.com/Kevin-Liu-01/redline@0f4bc684b688951961cd48cfc009eb6a16543ebb"
+      - run: node scripts/redline.mjs --fail-on high

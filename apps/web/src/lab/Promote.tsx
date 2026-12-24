@@ -71,8 +71,8 @@ export function Promote({ ids }: { ids: string[] }) {
       <h3 className="list-title">Promote to a playbook</h3>
       {!check.ok ? (
         <ul className="plain">
-          {check.problems.map((p, i) => (
-            <li key={i} className="panel-warn">
+          {check.problems.map((p) => (
+            <li key={`${p.code}-${p.containerIds.join(",")}`} className="panel-warn">
               {p.message}
             </li>
           ))}
@@ -82,8 +82,8 @@ export function Promote({ ids }: { ids: string[] }) {
           <p className="panel-hint">
             {containers[check.rootId]?.name} becomes the opening position, with {check.containerIds.length - 1} {check.containerIds.length === 2 ? "container" : "containers"} that continue from it. Arrows you add later join the playbook too.
           </p>
-          {check.notes.map((n, i) => (
-            <p key={i} className="panel-hint">
+          {check.notes.map((n) => (
+            <p key={`${n.code}-${n.containerIds.join(",")}-${n.lineId ?? ""}`} className="panel-hint">
               {n.message}
             </p>
           ))}

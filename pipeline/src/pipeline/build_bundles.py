@@ -21,7 +21,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import duckdb
 
@@ -139,8 +139,17 @@ def choose_window(patch_games: Sequence[tuple[str, int]], min_patches: int, min_
     return Window(tuple(chosen), games)
 
 
-def _set_window(con: duckdb.DuckDBPyConnection, where: str, params: list[Any]) -> None:
-    con.execute(f"CREATE OR REPLACE TEMP TABLE win_games AS SELECT DISTINCT game_id FROM {where}", params)
+# The two windows a bundle can use. Fixed SQL, with every value passed as a parameter.
+_WINDOW_SQL: dict[str, str] = {
+    "league": "CREATE OR REPLACE TEMP TABLE win_games AS SELECT DISTINCT game_id FROM valid_games "
+    "WHERE league = ? AND list_contains(?, patch)",
+    "team": "CREATE OR REPLACE TEMP TABLE win_games AS SELECT DISTINCT game_id FROM team_games "
+    "WHERE team_id = ? AND list_contains(?, patch)",
+}
+
+
+def _set_window(con: duckdb.DuckDBPyConnection, scope: Literal["league", "team"], key: str, patches: list[str]) -> None:
+    con.execute(_WINDOW_SQL[scope], [key, patches])
 
 
 def _rows(con: duckdb.DuckDBPyConnection, sql_name: str) -> list[dict[str, Any]]:
@@ -162,7 +171,7 @@ def _set_pairs(con: duckdb.DuckDBPyConnection, min_games: int, team_id: str | No
 
 
 def league_bundle(con: duckdb.DuckDBPyConnection, league: str, window: Window) -> dict[str, Any]:
-    _set_window(con, "valid_games WHERE league = ? AND list_contains(?, patch)", [league, list(window.patches)])
+    _set_window(con, "league", league, list(window.patches))
     slots: dict[str, dict[str, Any]] = {}
     for r in _rows(con, "stats/league_slots"):
         slots.setdefault(r["champion"], {})[r["label"]] = win_rate(r["wins"], r["picks"])
@@ -264,7 +273,7 @@ def _sum(rows: Iterable[dict[str, Any]], keep) -> tuple[int, int]:
 
 
 def team_bundle(con: duckdb.DuckDBPyConnection, team_id: str, name: str, league: str, window: Window) -> dict[str, Any]:
-    _set_window(con, "team_games WHERE team_id = ? AND list_contains(?, patch)", [team_id, list(window.patches)])
+    _set_window(con, "team", team_id, list(window.patches))
     con.execute("SET VARIABLE team_id = ?", [team_id])
 
     record = _rows(con, "stats/team_record")

@@ -44,16 +44,19 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   const [text, setText] = useState("");
   const [pick, setPick] = useState(0);
 
-  const locks = seriesLockouts(plan, game.gameNumber).lockedOut;
-  const board: Board = { ...(game.result ?? { id: "live", ourSide: game.side ?? "blue", ourDrafter: game.drafter ?? "first", actions: [] }), lockedOut: locks };
+  const locks = useMemo(() => seriesLockouts(plan, game.gameNumber).lockedOut, [plan, game.gameNumber]);
+  const board = useMemo<Board>(
+    () => ({ ...(game.result ?? { id: "live", ourSide: game.side ?? "blue", ourDrafter: game.drafter ?? "first", actions: [] }), lockedOut: locks }),
+    [game.result, game.side, game.drafter, locks],
+  );
   const actions = board.actions;
   const next = DRAFT_ORDER[actions.length];
   const ourTurn = next ? next.drafter === game.drafter : false;
-  const branches: Branch[] = game.live?.branches ?? [];
+  const branches = useMemo<Branch[]>(() => game.live?.branches ?? [], [game.live]);
   const nameOf = (id: string) => game.live?.names[id] ?? "Untitled";
 
-  const live = useMemo(() => (branches.length > 0 ? livePlan(branches, board) : undefined), [branches, board.actions, locks]); // eslint-disable-line react-hooks/exhaustive-deps
-  const broke = useMemo(() => (branches.length > 0 ? whatBroke(branches, board) : []), [branches, board.actions]); // eslint-disable-line react-hooks/exhaustive-deps
+  const live = useMemo(() => (branches.length > 0 ? livePlan(branches, board) : undefined), [branches, board]);
+  const broke = useMemo(() => (branches.length > 0 ? whatBroke(branches, board) : []), [branches, board]);
   const closest = live?.offPlan ? closestPositions(branches, board) : [];
 
   // Unavailable for the team on the clock: used this game, or a pick Fearless takes from them.
