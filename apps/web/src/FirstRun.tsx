@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LegalNote } from "./LegalNote";
 import { useNav } from "./nav";
 import { importAll } from "./planner/backup";
 import { useDraftStore } from "./store/draftStore";
@@ -77,6 +78,7 @@ export function FirstRun() {
           Start empty
         </button>
       </div>
+      <LegalNote />
     </div>
   );
 }

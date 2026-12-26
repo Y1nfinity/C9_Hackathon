@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Compliance review against the official rules
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t14-compliance`
+- **Asked for:** review the hackathon requirements and make sure we comply with everything
+- **Did:** checked the Devpost rules, Submission Specifics, Riot's developer policies and the GRID terms against the repo; added the Riot notice to the app (first-run dialog, Planner sidebar, shared view) and README; `.junie/guidelines.md`; `docs/submission/COMPLIANCE.md` (every rule, its status and evidence); video-script checks from the rules; METHODOLOGY test counts; the advisor table no longer runs off its card
+- **Checks:** confirmed the repo is public with MIT detected; first commit Nov 27 (inside the period); the example's two drafts match none of the 1,737 GRID games (closest shares 5 of 20 slots), so no real drafts ship; no per-game fields in the shipped bundles; 183 engine, 115 web, 34 pipeline tests; zero high redline findings; all 115 browser checks; no card overflows in any view at 1366x768
+- **Needed fixing by hand:** nothing; redline found a double cast in the T13 share reader (`pack.ts`), now a type guard
+- **Note:** open items are in COMPLIANCE.md: the JetBrains evidence (pass/fail stage), deploy with a tldraw licence key, the out-of-date write-ups, the video, and team names in the video (ask on Discord)
+
 ### 2026-12-24: T13, sharing and polish, with a design pass
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t13-polish`

@@ -46,6 +46,10 @@ Or set `STL_DATA_DIR` to its path. Only aggregate statistics derived from it are
 
 Agent instructions: [AGENTS.md](AGENTS.md). Skills: [.agents/skills](.agents/skills). Session log: [BUILD_LOG.md](BUILD_LOG.md).
 
+## Legal
+
+DraftGraph isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Champion names and icons come from Riot's Data Dragon. Match statistics are aggregates of GRID esports data provided for the Cloud9 x JetBrains hackathon; the data itself is not in this repository.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). `.agents/skills/frontend-design` and `.agents/skills/webapp-testing` are from [anthropics/skills](https://github.com/anthropics/skills) under Apache 2.0 (see their LICENSE.txt files).

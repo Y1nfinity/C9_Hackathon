@@ -7,6 +7,7 @@ import { Advisor } from "../planner/Advisor";
 import { Budget } from "../planner/Budget";
 import { Champ, teamName, useIndex, useLeagueOf, useTeam } from "../planner/common";
 import { Strip } from "../planner/SeriesReview";
+import { LegalNote } from "../LegalNote";
 import { copyIntoWorkspace } from "./copyIn";
 import type { SharePack } from "./pack";
 
@@ -93,6 +94,7 @@ export function SharedView({ pack }: { pack: SharePack }) {
           ))}
         </nav>
         {game && <SharedGame pack={pack} game={game} lab={lab} ours={ours} theirs={theirs} league={league} />}
+        <LegalNote />
       </div>
     </div>
   );

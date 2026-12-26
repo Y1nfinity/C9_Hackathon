@@ -697,3 +697,8 @@ kbd { font: 600 var(--t-xs) var(--font-ui); border: 1px solid var(--line); borde
 .hint .panel-button { flex: none; }
 .hint-floating { position: absolute; z-index: 400; top: var(--s-md); left: var(--s-md); max-width: 460px; box-shadow: var(--shadow-2); }
 .live-col .hint { align-items: start; flex-direction: column; gap: var(--s-sm); }
+
+.legal-note { margin: var(--s-lg) 0 0; font-size: var(--t-xs); line-height: 1.45; color: var(--ink-3); }
+.planner-side .legal-note { margin-top: auto; padding-top: var(--s-xl); }
+/* The advisor's long column headings wrap; the general table rule keeps headings on one line. */
+.stats.advisor thead tr:last-child td, .advisor .stats thead tr:last-child td { white-space: normal; }

@@ -1,4 +1,5 @@
 import { seriesState } from "@c9/engine";
+import { LegalNote } from "../LegalNote";
 import { useRef, useState } from "react";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
@@ -87,6 +88,7 @@ export function PlannerView() {
           />
           {importError && <p className="field-note">{importError}</p>}
         </div>
+        <LegalNote />
       </aside>
       <section className="planner-main">
         {plan ? (

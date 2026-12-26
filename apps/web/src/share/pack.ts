@@ -75,10 +75,12 @@ export function readPack(value: unknown): SharePack {
   if (typeof value.version !== "number" || value.version > SHARE_VERSION) throw new Error("That share comes from a newer version of DraftGraph.");
   const s = value.series;
   if (!isObject(s) || typeof s.id !== "string" || !Array.isArray(s.games)) throw new Error("That share has no series in it.");
-  for (const key of ["playbooks", "containers", "tokens", "lines"] as const) {
-    if (!Array.isArray(value[key])) throw new Error("That share is incomplete.");
-  }
-  return value as unknown as SharePack;
+  if (!hasPackShape(value)) throw new Error("That share is incomplete.");
+  return value;
+}
+
+function hasPackShape(value: Record<string, unknown>): value is Record<string, unknown> & SharePack {
+  return typeof value.sharedAt === "string" && isObject(value.series) && (["playbooks", "containers", "tokens", "lines"] as const).every((key) => Array.isArray(value[key]));
 }
 
 // ---- the link -------------------------------------------------------------------------------

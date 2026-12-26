@@ -12,4 +12,11 @@ Story: the night before game 3 of a Bo3 against Team Liquid, then the draft itse
 | 2:05-2:40 | Start live draft. Type bans and picks fast; let "they ban Orianna" happen | "Draft day is keyboard only. It follows the plan, tells us what's next, and the moment they ban Orianna it says which plan broke and where we are now." |
 | 2:40-3:00 | Quick cuts: DataGrip query, PyCharm tests, WebStorm with the repo and BUILD_LOG.md | "Built in DataGrip, PyCharm and WebStorm with Junie, every agent session logged. The coach makes every call; the tool shows the evidence." |
 
-Checks before uploading: under 3:00, public on YouTube, readable text (zoom in on the live screen), no personal tabs or notifications in frame.
+Checks before uploading (from the official rules):
+
+- Under 3:00 (judges don't have to watch past it), public on YouTube, link on the submission form.
+- Filmed on the target device: the web app in a desktop browser.
+- No copyrighted music or material without permission. Use no music, or a track whose licence you hold (YouTube Audio Library tracks marked "no attribution required" are the simplest).
+- No third-party trademarks without permission. Cloud9 is the sponsor; League of Legends names and icons are used under Riot's developer policies (the notice is in the app). Team names from GRID data (Team Liquid, and sponsor names such as "Kia" or "Alienware") are a grey area: ask in the hackathon Discord before recording, or keep them out of close-ups.
+- Readable text (zoom in on the live screen), no personal tabs or notifications in frame.
+- Show only what works in the deployed build: the rules require it to work as shown.
