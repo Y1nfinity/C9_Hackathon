@@ -56,7 +56,7 @@ export function SharedView({ pack }: { pack: SharePack }) {
   return (
     <div className="shared">
       <div className="shared-bar" role="region" aria-label="Shared series">
-        <span className="shared-badge">Shared · read-only</span>
+        <span className="shared-badge">Read-only</span>
         <span className="muted">Shared {new Date(pack.sharedAt).toLocaleString()}. Nothing here changes your own work.</span>
         <span className="dialog-spacer" />
         <button type="button" className="panel-button panel-button-strong" onClick={copy}>
@@ -76,7 +76,7 @@ export function SharedView({ pack }: { pack: SharePack }) {
           </div>
         </header>
         <p className="panel-hint">
-          {FORMAT[plan.format]} · {FEARLESS[plan.fearless]}
+          {FORMAT[plan.format]}, {FEARLESS[plan.fearless]}
         </p>
         {pack.scoutNote && (
           <div className="series-scout">

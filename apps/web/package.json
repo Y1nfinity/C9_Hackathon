@@ -14,6 +14,9 @@
   "dependencies": {
     "@c9/engine": "workspace:*",
     "@c9/model": "workspace:*",
+    "@fontsource-variable/big-shoulders": "^6.0.0",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
     "@xyflow/react": "^12.12.1",
     "idb-keyval": "^6.3.0",
     "react": "^19.1.0",

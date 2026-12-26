@@ -124,7 +124,7 @@ function Slot(props: { step: DraftStep; action: DraftAction | undefined; wide?: 
       {wide || !icon ? (
         <span className="slot-name">
           {slotText(champ, skipped, wide)}
-          {action?.role && <span className="slot-role"> · {action.role}</span>}
+          {action?.role && <span className="slot-role"> {action.role}</span>}
         </span>
       ) : null}
     </span>

@@ -118,7 +118,7 @@ export function Advisor({ plan, game, ours, theirs, league, readOnly = false }: 
           )}
         </div>
       )}
-      <p className="panel-hint">Side results swing a lot by event and patch. Read these as what happened, not what will. Windows: {windows.join(" · ") || "loading"}.</p>
+      <p className="panel-hint">Side results swing a lot by event and patch. Windows: {windows.join("; ") || "loading"}.</p>
     </section>
   );
 }

@@ -81,7 +81,7 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
             <span>games stayed on the main line</span>
           </div>
           <div>
-            <b>{grades.length === 0 ? "–" : grades.map((r) => r.game.review?.grade).join(" · ")}</b>
+            <b>{grades.length === 0 ? "–" : grades.map((r) => r.game.review?.grade).join(", ")}</b>
             <span>your draft grades, by game</span>
           </div>
         </div>
@@ -243,7 +243,7 @@ export function Strip({ game }: { game: SeriesGamePlan }) {
         const gap = s.step === 7 || s.step === 13 || s.step === 17;
         return (
           <div key={s.step} className={`live-slot entry-${colour} entry-${party}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`} title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}`}>
-            <span className="entry-label">{slotLabel(s.step).replace(" ban ", " ")}</span>
+            <span className="entry-label">{slotLabel(s.step).replace(" ban ", "")}</span>
             {a ? a.champion ? <Champ name={a.champion} size={28} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
           </div>
         );

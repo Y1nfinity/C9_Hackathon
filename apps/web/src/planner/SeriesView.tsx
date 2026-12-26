@@ -12,6 +12,7 @@ import { LiveDraft } from "./LiveDraft";
 import { PlaybookCard } from "./PlaybookCard";
 import { PlaybookEditor } from "./PlaybookEditor";
 import { ShareDialog } from "../share/ShareDialog";
+import { DraftStrip } from "../brand/DraftStrip";
 import { SeriesReview } from "./SeriesReview";
 
 const FEARLESS: Record<FearlessMode, { label: string; rule: string }> = {
@@ -156,9 +157,17 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
               setGameNumber(g.gameNumber);
             }}
           >
-            Game {g.gameNumber}
-            {g.outcome && <span className={`outcome outcome-${g.outcome}`}>{g.outcome === "win" ? "W" : "L"}</span>}
-            {g.playbookId && <span className="has-playbook" title="Has a playbook" />}
+            <span className="game-tab-name">
+              Game {g.gameNumber}
+              {g.outcome && <span className={`outcome outcome-${g.outcome}`}>{g.outcome === "win" ? "W" : "L"}</span>}
+              {g.playbookId && <span className="has-playbook" title="Has a playbook" />}
+            </span>
+            <DraftStrip
+              height={9}
+              actions={g.result?.actions ?? []}
+              firstSide={g.side && g.drafter ? (g.drafter === "first" ? g.side : g.side === "blue" ? "red" : "blue") : "blue"}
+              label=""
+            />
           </button>
         ))}
         {anyDraft && (

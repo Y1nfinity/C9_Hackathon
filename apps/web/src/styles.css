@@ -7,19 +7,21 @@
   /* Colour. Ink in three steps: data, labels, the least important. Lines in two: card edges
      and the softer dividers inside a card. The side colours differ in lightness as well as hue,
      so they stay apart for colour-blind viewers, and every side is labelled too (B1, R1). */
-  --ink: #17202d;
-  --ink-2: #5b6678;
-  --ink-3: #8f99aa;
+  --ink: #1a2740;
+  --ink-2: #556179;
+  --ink-3: #848ea2;
   --muted: var(--ink-2);
-  --paper: #f3f5f8;
+  --paper: #e8ecf1;
   --panel: #ffffff;
-  --line: #dde2ea;
-  --line-soft: #ebeef3;
-  --blue: #2357c6;
-  --blue-tint: #e9effb;
-  --red: #d24c35;
-  --red-tint: #fcede9;
-  --gold: #d9a11e;
+  --line: #d3dae4;
+  --line-soft: #e6eaf0;
+  --blue: #2850b4;
+  --blue-tint: #e7eefc;
+  --red: #d64b33;
+  --red-tint: #fbeceb;
+  --gold: #d9ad00;
+  /* Highlighter: what matters now (your turn, the main line, the open tab). Text on it stays ink. */
+  --marker: #ffe25a;
   --good: #2f7d4f;
   --error: #b3261e;
   --warn: #8a5a00;
@@ -40,10 +42,10 @@
   --t-md: 13px;
   --t-base: 14px;
   --t-lg: 16px;
-  --title-sm: 17px;
-  --title-md: 20px;
-  --title-lg: 24px;
-  --title-xl: 30px;
+  --title-sm: 19px;
+  --title-md: 23px;
+  --title-lg: 28px;
+  --title-xl: 38px;
   --w-normal: 400;
   --w-strong: 600;
 
@@ -54,7 +56,10 @@
   --shadow-2: 0 6px 24px rgba(23, 32, 45, 0.12);
 
   --font-ui: "Barlow", system-ui, sans-serif;
+  /* Barlow for reading (Condensed for small labels on the board and canvas); Big Shoulders only for
+     display: the wordmark, titles and big numbers. It is too narrow below about 16px. */
   --font-board: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: "Big Shoulders Variable", "Barlow Condensed", sans-serif;
   font-family: var(--font-ui);
   color: var(--ink);
   background: var(--paper);
@@ -702,3 +707,68 @@ kbd { font: 600 var(--t-xs) var(--font-ui); border: 1px solid var(--line); borde
 .planner-side .legal-note { margin-top: auto; padding-top: var(--s-xl); }
 /* The advisor's long column headings wrap; the general table rule keeps headings on one line. */
 .stats.advisor thead tr:last-child td, .advisor .stats thead tr:last-child td { white-space: normal; }
+
+/* ---- brand: the marked-up scouting sheet ------------------------------------------------- */
+/* White sheets on a cool desk; navy ink; red pen for what's gone; highlighter for what matters
+   now. Big Shoulders (condensed signage) for names and numbers, Barlow for reading. Panels are
+   flat: only things that float (dialogs, hints, menus) cast a shadow. See docs/design.md. */
+
+.app-header { box-shadow: none; border-bottom: 1px solid var(--line); }
+.app-title { display: inline-flex; align-items: center; gap: var(--s-md); font: 800 var(--title-md) var(--font-display); letter-spacing: 0.005em; color: var(--ink); }
+.app-title .draft-strip { flex: none; }
+.app-nav button { position: relative; font-weight: 500; color: var(--ink-2); background: none; }
+.app-nav button[aria-pressed="true"] { background: none; color: var(--ink); }
+
+/* The highlighter: a marker stroke behind the lower half of the text, slightly uneven. */
+.app-nav button[aria-pressed="true"]::after,
+.game-tabs [role="tab"][aria-selected="true"] .game-tab-name::after,
+.game-tabs .review-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; z-index: -1; left: -3px; right: -3px; bottom: 0.15em; height: 0.62em;
+  background: var(--marker); border-radius: 2px 6px 3px 5px; transform: rotate(-0.6deg);
+}
+.app-nav button, .game-tabs .game-tab-name, .game-tabs .review-tab { isolation: isolate; }
+.app-nav button > *, .game-tab-name { position: relative; }
+
+.draft-strip .strip-bar-blue { fill: var(--blue); }
+.draft-strip .strip-bar-red { fill: var(--red); }
+.draft-strip .strip-bar-empty { fill: var(--line); }
+.draft-strip .strip-bar-skip { fill: var(--ink-3); }
+
+/* Game tabs: the game's own draft strip under its name. */
+.game-tabs [role="tab"] { display: inline-grid; justify-items: start; gap: var(--s-xs); }
+.game-tab-name { display: inline-flex; align-items: center; gap: var(--s-sm); }
+.game-tabs [role="tab"][aria-selected="true"] { border-bottom-color: transparent; }
+
+/* Flat sheets. */
+.card, .live-col { box-shadow: none; }
+.panel-button { box-shadow: none; }
+
+/* Labels: sentence case, quieter than what they label. */
+.list-title { font-size: var(--t-sm); font-weight: var(--w-strong); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.pos-closest-badge, .shared-badge { letter-spacing: 0; text-transform: none; }
+.pos-closest-badge { background: var(--marker); color: var(--ink); }
+.review-main { background: var(--marker); color: var(--ink); }
+
+/* Names and numbers in the signage face. */
+.card-title, .series-name, .shared-title, .scouting-title h1, .live-title, .panel-section h3, .planner-side h2, .live-col h2, .pos-name, .game-tab-name { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.005em; }
+.series-score, .ds-count b, .review-stats b, .live-step, .live-position-name { font-family: var(--font-display); font-weight: 800; }
+.ds-count b { font-size: var(--title-md); }
+.review-stats b { font-size: var(--title-lg); }
+
+/* Red pen: struck champions read as crossed off, not greyed. */
+.chip-fixed { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; }
+
+/* Your turn: highlighter, not a glow. */
+.entry-next { outline: 2px solid var(--ink); outline-offset: 1px; background: var(--marker) !important; }
+
+.first-run { border-top-color: var(--marker); }
+
+/* Hints are sticky notes in the same yellow family. */
+.hint { background: #fff6c2; border-color: #f0dc7a; }
+.shared-bar { background: #fff6c2; box-shadow: 0 1px 0 #f0dc7a; }
+.shared-badge { background: var(--marker); color: var(--ink); }
+
+/* tldraw's top-left zone is empty here (no page menu): don't draw its panel. */
+.lab-canvas .tlui-menu-zone { display: none; }
+.first-run > .draft-strip { margin-bottom: var(--s-xs); }
+.first-run h2, #first-run-title { font-family: var(--font-display); font-weight: 800; }

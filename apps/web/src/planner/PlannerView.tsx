@@ -42,8 +42,8 @@ export function PlannerView() {
                 <button type="button" aria-current={p.id === selected} onClick={() => selectSeries(p.id)}>
                   <b>{p.name || `${teamName(index, p.ourTeamId)} vs ${p.opponentTeamId ? teamName(index, p.opponentTeamId) : "?"}`}</b>
                   <span>
-                    {p.format.toUpperCase()} · {s.us}-{s.them}
-                    {s.over ? " · done" : ""}
+                    {p.format.replace("bo", "Bo")}, {s.us}-{s.them}
+                    {s.over ? ", finished" : ""}
                   </span>
                 </button>
               </li>

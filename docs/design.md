@@ -5,26 +5,46 @@ DraftGraph is a dense working tool for coaches. The draft board carries the char
 These rules came out of the T13 design pass. The tokens live at the top of
 `apps/web/src/styles.css`.
 
+## Brand: the marked-up scouting sheet
+
+Coaches print scouting sheets, cross out what's gone and highlight what matters, and Fearless is
+literally crossing champions off. The app borrows that language:
+
+- **White sheets on a cool grey desk** (`--panel` on `--paper`), navy ink (`--ink`). Panels are flat;
+  only things that float (dialogs, hints, menus) cast a shadow.
+- **Red pen** (`--red`) for what's gone: struck champions, Fearless locks.
+- **Highlighter** (`--marker`, #ffe25a) for what matters now, and only that: the open tab, the slot
+  whose turn it is, the main line, the closest position. If everything is highlighted, nothing is.
+- **The mark is the draft.** `brand/DraftStrip.tsx` draws the 20 steps of a tournament draft from
+  the engine's own order: bans short, picks tall, each in its drafter's side colour, gaps between
+  the four phases. It is the logo, the favicon (`public/favicon.svg`) and, filled in, the strip
+  under each game tab. Don't redraw it by hand.
+- **Type:** Big Shoulders (`--font-display`) for the wordmark, titles and big numbers only: it's
+  condensed signage and too narrow below about 16px. Barlow for reading, Barlow Condensed
+  (`--font-board`) for small labels on the board and canvas. All three are bundled with the app.
+- **Avoid:** all-caps tracked labels, "A · B" meta strings, a shadow under every card, monospace
+  for numbers.
+
 ## Tokens
 
 | Kind | Tokens | Use |
 | --- | --- | --- |
-| Space | `--s-2xs` 2 · `--s-xs` 4 · `--s-sm` 6 · `--s-md` 8 · `--s-lg` 12 · `--s-xl` 16 · `--s-2xl` 24 · `--s-3xl` 32 | Every padding, gap and margin. No other px values for spacing outside canvas shapes. |
-| UI text | `--t-xs` 11 · `--t-sm` 12 · `--t-md` 13 · `--t-base` 14 · `--t-lg` 16 | Barlow. Body text is 13-14. |
-| Titles | `--title-sm` 17 · `--title-md` 20 · `--title-lg` 24 · `--title-xl` 30 | Barlow Condensed, weight 700. |
-| Weight | `--w-normal` 400 · `--w-strong` 600 | Two weights for UI text. Nothing lighter than 400. |
-| Ink | `--ink` data · `--ink-2` labels · `--ink-3` least important | Rank information with colour and weight before size. |
-| Lines | `--line` card edges · `--line-soft` dividers inside a card | Fewer lines: structure comes from spacing first. |
-| Sides | `--blue`, `--red` (and `-tint`) | They differ in lightness as well as hue, and every slot is also labelled (B1, R1): colour is never the only signal. |
-| Shape | `--r-sm` 4 · `--r-md` 6 · `--r-lg` 10 · `--shadow-1` · `--shadow-2` | Cards get `--shadow-1`; dialogs and floating hints `--shadow-2`. |
+| Space | `--s-2xs` 2, `--s-xs` 4, `--s-sm` 6, `--s-md` 8, `--s-lg` 12, `--s-xl` 16, `--s-2xl` 24, `--s-3xl` 32 | Every padding, gap and margin. No other px values for spacing outside canvas shapes. |
+| UI text | `--t-xs` 11, `--t-sm` 12, `--t-md` 13, `--t-base` 14, `--t-lg` 16 | Barlow. Body text is 13-14. |
+| Titles | `--title-sm` 19, `--title-md` 23, `--title-lg` 28, `--title-xl` 38 | Big Shoulders (`--font-display`), weight 800. |
+| Weight | `--w-normal` 400, `--w-strong` 600 | Two weights for UI text. Nothing lighter than 400. |
+| Ink | `--ink` data, `--ink-2` labels, `--ink-3` least important | Rank information with colour and weight before size. |
+| Lines | `--line` card edges, `--line-soft` dividers inside a card | Fewer lines: structure comes from spacing first. |
+| Sides | `--blue` #2850b4, `--red` #d64b33 (and `-tint`) | 14 points apart in lightness (L* 37 and 51), so they stay apart for colour-blind viewers, and every slot is also labelled (B1, R1). Red on white is 4.3:1: use it for large text, marks and fills, not small body text. |
+| Shape | `--r-sm` 4, `--r-md` 6, `--r-lg` 10, `--shadow-2` | Panels are flat; dialogs, floating hints and menus get `--shadow-2`. |
 
 Canvas shapes (draft board, tokens, containers, arrow labels) keep literal sizes: they are tied to
 shape geometry and zoom with the canvas.
 
 ## Rules
 
-- **Labels are quieter than data.** Section labels use `.list-title` (11px, uppercase,
-  letter-spaced, `--ink-3`); the number or name they label is `--ink` and often bold.
+- **Labels are quieter than data.** Section labels use `.list-title` (12px, semibold, sentence
+  case, `--ink-2`); the number or name they label is `--ink` and often bold.
 - **Numbers line up.** Anything compared across rows uses tabular figures (`.num`, `.stats`, the
   count classes). Not on running text: this font widens hyphens with tabular figures on.
 - **Chrome recedes.** The top nav and side tabs are muted until chosen. Prefer spacing and

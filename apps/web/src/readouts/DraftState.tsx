@@ -24,7 +24,7 @@ export function DraftState({ snapshot, facts, compact = false }: { snapshot: Dra
           {top.ourPicksBeforeTheirs && top.ourPicksBeforeTheirs.count > 0 && (
             <span className="muted">
               {" "}
-              · we pick {top.ourPicksBeforeTheirs.count === 1 ? "once" : `${top.ourPicksBeforeTheirs.count} times`} before their {top.ourPicksBeforeTheirs.theirNext}
+              (we pick {top.ourPicksBeforeTheirs.count === 1 ? "once" : `${top.ourPicksBeforeTheirs.count} times`} before their {top.ourPicksBeforeTheirs.theirNext})
             </span>
           )}
           <span className="ds-champs">

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { FirstRun } from "./FirstRun";
 import { LabCanvas } from "./lab/LabCanvas";
+import { DraftStrip } from "./brand/DraftStrip";
 import { useNav } from "./nav";
 import { packFromFragment } from "./share/pack";
 
@@ -30,7 +31,10 @@ export function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="app-title">DraftGraph</span>
+        <span className="app-title">
+          <DraftStrip height={22} label="" />
+          DraftGraph
+        </span>
         <nav className="app-nav" aria-label="Views">
           <button type="button" aria-pressed={!shared && view === "lab"} disabled={shared !== null} title={shared ? "Close the shared series first" : undefined} onClick={() => go("lab")}>
             Lab

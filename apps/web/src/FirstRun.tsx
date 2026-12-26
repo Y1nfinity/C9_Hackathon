@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { DraftStrip } from "./brand/DraftStrip";
 import { LegalNote } from "./LegalNote";
 import { useNav } from "./nav";
 import { importAll } from "./planner/backup";
@@ -57,6 +58,7 @@ export function FirstRun() {
 
   return (
     <div className="first-run" role="dialog" aria-labelledby="first-run-title">
+      <DraftStrip height={34} label="" />
       <h2 id="first-run-title">New to DraftGraph?</h2>
       <p>
         Load a worked example: Cloud9 against Team Liquid in a Bo3 under Full Fearless. Game 1 won, game 2 lost, and a playbook sketched for the deciding game 3.

@@ -16,6 +16,15 @@ importers:
       '@c9/model':
         specifier: workspace:*
         version: link:../../packages/model
+      '@fontsource-variable/big-shoulders':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/barlow':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/barlow-condensed':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@xyflow/react':
         specifier: ^12.12.1
         version: 12.12.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -328,6 +337,15 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/big-shoulders@6.0.0':
+    resolution: {integrity: sha512-PmWFKlqzoR+zw1RNxOsyg5MVQjR4avthDwgZ56Li/QqQ/blWMfRzmRH49Ij8vdAUkUQRosUQHzpGat/WW7FN/g==}
+
+  '@fontsource/barlow-condensed@6.0.0':
+    resolution: {integrity: sha512-NucIFqcGv/PlTiar2nwvhGGPMdoNPsucsU51uOLLDkGQlDgm1phvKq7x0HXb36MOOIxbSL6mh1HVppSk4vCvaA==}
+
+  '@fontsource/barlow@6.0.0':
+    resolution: {integrity: sha512-0zU7Q9otRAMJXmXuCzHE76c5kQwQGXW/NGvJYt85t4t7hWj9W3DP19/o+bILyAhe3NJWmh+fxY54YNBWGDPUnA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2232,6 +2250,12 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/big-shoulders@6.0.0': {}
+
+  '@fontsource/barlow-condensed@6.0.0': {}
+
+  '@fontsource/barlow@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

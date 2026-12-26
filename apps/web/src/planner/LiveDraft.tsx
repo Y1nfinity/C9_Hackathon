@@ -146,7 +146,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
               className={`live-slot entry-${colour} entry-${party}${next?.step === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
               title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}`}
             >
-              <span className="entry-label">{slotLabel(s.step).replace(" ban ", " ")}</span>
+              <span className="entry-label">{slotLabel(s.step).replace(" ban ", "")}</span>
               {a ? a.champion ? <Champ name={a.champion} size={34} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
             </div>
           );
@@ -184,7 +184,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
                 ))}
               </ul>
               <p className="live-keys">
-                <kbd>Enter</kbd> apply · <kbd>Tab</kbd> next match · empty field: <kbd>Space</kbd> no ban, <kbd>Backspace</kbd> undo
+                <kbd>Enter</kbd> applies, <kbd>Tab</kbd> goes to the next match. In an empty field, <kbd>Space</kbd> skips a ban and <kbd>Backspace</kbd> undoes.
               </p>
             </>
           ) : (

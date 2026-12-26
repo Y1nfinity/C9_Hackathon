@@ -87,7 +87,7 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
                   className={`entry-slot entry-${party} entry-${colour}${isNext ? " entry-next" : ""}`}
                   title={`${slotLabel(step)}${party ? `, ${party === "us" ? "ours" : "theirs"}` : ""}`}
                 >
-                  <span className="entry-label">{slotLabel(step).replace(" ban ", " ")}</span>
+                  <span className="entry-label">{slotLabel(step).replace(" ban ", "")}</span>
                   {action ? action.champion ? <Champ name={action.champion} size={30} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
                 </div>
               );

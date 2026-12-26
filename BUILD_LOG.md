@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Plainer copy, and a brand
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t15-voice-brand`
+- **Asked for:** find and fix AI-sounding or bloated text; put real thought into design and branding; explain the tldraw licence key
+- **Did:** tightened 27 UI strings and rewrote the README opening, Devpost text, workflow story and video script (also updated for T10-T13). Brand: "the marked-up scouting sheet" (white sheets, navy ink, red pen for what's gone, highlighter for what matters now), the draft strip as logo, favicon and per-game strip, Big Shoulders for display with Barlow and Barlow Condensed for reading, all fonts bundled instead of loaded from Google. Removed the all-caps labels, middle-dot strings and card shadows the T13 pass had added. Rules in `docs/design.md`
+- **Checks:** 183 engine, 115 web, 34 pipeline tests; zero high redline findings; all 115 browser checks; screenshots of every view reviewed
+- **Needed fixing by hand:** nothing; review caught Big Shoulders being unreadable at canvas label sizes (moved to display only), red and blue only 4.5 L* apart after the colour change (now 14), and "135 browser checks" in the T13 notes (it was 115)
+
 ### 2026-12-26: Compliance review against the official rules
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t14-compliance`
