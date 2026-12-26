@@ -9,10 +9,13 @@ Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026 (Category 2: L
 - **Planner:** a series with Full or Soft Fearless. Enter each game's draft and Fearless carries into the next; see each player's remaining champions and how the side and pick-order choices have gone for both teams.
 - **Promote:** turn a Lab container and the arrows below it into the playbook for a game, read like an opening book with a main line.
 - **Live draft:** a keyboard-only screen that follows the playbook as bans and picks come in: where you are, what's next, what just broke.
+- **Scouting:** a report for each team with its draft habits, player comfort picks, bans, first-rotation picks and pairs. Add champions, pairs or bans to the Lab, make a comfort-pick container, and keep team notes that also appear in the Planner.
 
 First visit: choose "Load the example" for Cloud9 vs Team Liquid, 1-1 in a Bo3, with game 3 to prepare.
 
 The coach makes every call: no win probabilities, no suggested picks. Every number carries its sample size and patch window.
+
+**Planned, not built yet:** T11 draft-state readouts (open top-tier champions, enemy options by role and counterpicks left); T12 post-series review against the playbook; and T13 read-only series sharing and workflow polish.
 
 ## Setup
 

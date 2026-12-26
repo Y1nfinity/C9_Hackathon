@@ -14,7 +14,10 @@ The night before a series is the moment DraftGraph is built for. A coach explore
 - **Planner (commit).** A series: opponent, Bo1/3/5, Full or Soft Fearless. Each game's real draft is entered and checked by the engine, which carries Fearless into the next game. A champion budget per player and a side and pick-order comparison sit beside it.
 - **Promote (the link).** Selecting a container and choosing Promote makes it the opening of a playbook for one game. The playbook points at the Lab rather than copying it: each arrow below the opening is a variation with its trigger, read like a chess opening book, with a main line the coach marks.
 - **Live draft (follow).** A keyboard-only screen. As bans and picks are typed, it shows the current position in the playbook, what's planned next for us, what just broke and on which action, and when the draft has left the book. The plan is frozen when the draft starts, so a stray Lab edit can't change it mid-draft.
+- **Scouting (prepare for an opponent).** A team report shows draft records by side and pick order, players' comfort picks, bans by and against the team, first-rotation picks and champion pairs. Comfort picks are ordered by games, then last patch, then name—not win rate—and show their sample sizes. A team's ban rate is called "well above" the league when it is at least 1.5x the same champion's league rate and the team has banned that champion at least three times. The report works without a league bundle, in which case it omits the comparison. From the report, a coach can add champions, pairs or bans to the Lab, create a container from each player's top three comfort picks, and save a per-team note shown beside that opponent in the Planner.
 - **The coach decides.** No win probability, no suggested picks, no chat. Every number is shown with its sample size and patch window.
+
+The next planned features are T11 draft-state counts (top-tier champions still open, enemy options by role and counterpicks left), T12 post-series review against the playbook with coach-entered grades and notes, and T13 read-only series sharing and polish. These are roadmap items, not built behavior.
 
 ## Data
 
@@ -46,7 +49,7 @@ How the agents were kept on track:
 - **A shared memory in the repo.** `docs/STATUS.md` (decisions, task queue, data facts), one spec per task in `docs/tasks/`, `AGENTS.md` (rules every agent follows), and skills in `.agents/skills/` (draft rules, stat evidence, GRID data handling, tldraw shapes).
 - **Hard rules enforced by code.** A pre-commit hook and `pnpm check-data` refuse any licensed data; `pnpm test` also refuses file names that differ only by case.
 - **An outside reviewer.** [redline](https://github.com/Kevin-Liu-01/redline), a linter for antipatterns common in AI-written code, reviewed the whole repo. It found the data check passing when it couldn't run, and a token scan that made the Lab 17 times slower on a large canvas. Its high-severity rules now run in CI (`docs/redline-review.md`).
-- **Tests first for rules.** 171 engine tests (draft order, Fearless, First Selection, branch matching, playbooks, live mode), 89 web tests, 34 pipeline tests.
+- **Tests first for rules.** 171 engine tests (draft order, Fearless, First Selection, branch matching, playbooks, live mode), 100 web tests, 34 pipeline tests.
 - **Browser checks for everything a user touches.** Unit tests repeatedly passed while the product was broken: arrows that did nothing, a canvas crash when adding a piece, a followed plan shown as blocked. Each was caught by driving the built app in a browser or by testing the engine against the next task's needs.
 
 ## Limitations

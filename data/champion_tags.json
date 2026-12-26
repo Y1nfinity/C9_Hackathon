@@ -375,9 +375,10 @@
    "name": "Annie",
    "tags": {
     "hard_engage": {"core": true, "via": ["R"]},
-    "point_click_cc": {"core": true, "via": ["P"]},
+    "point_click_cc": {"core": true, "via": ["Q"]},
     "aoe_cc": {"core": true, "via": ["R"]},
-    "burst": {"core": true}
+    "burst": {"core": true},
+    "enabler": {"core": false, "via": ["E"]}
    }
   },
   "Aphelios": {
@@ -430,7 +431,6 @@
     "disengage": {"core": true, "via": ["R"]},
     "zone_control": {"core": true, "via": ["W", "R"]},
     "waveclear": {"core": true},
-    "siege": {"core": true, "via": ["W"]},
     "poke": {"core": false},
     "scaling": {"core": true}
    }
@@ -444,7 +444,7 @@
     "disengage": {"core": true, "via": ["R"]},
     "untargetable": {"core": false, "via": ["R"]},
     "ally_save": {"core": false, "via": ["R"]},
-    "global_presence": {"core": true, "via": ["E"]},
+    "dash": {"core": false, "via": ["E"]},
     "poke": {"core": false},
     "early_game": {"core": true},
     "enabler": {"core": false, "via": ["W"]}
@@ -519,7 +519,7 @@
    "tags": {
     "hard_engage": {"core": false, "via": ["E", "R"]},
     "pick": {"core": true, "via": ["E", "R"]},
-    "dash": {"core": true, "via": ["E"]},
+    "dash": {"core": true, "via": ["E", "R"]},
     "dash_reliant": {"core": true, "via": ["E"]},
     "antidash": {"core": false, "via": ["R"]},
     "untargetable": {"core": false, "via": ["R"]},
@@ -567,6 +567,7 @@
    "name": "Darius",
    "tags": {
     "tank_shred": {"core": false, "via": ["R"]},
+    "antidash": {"core": false, "via": ["E"]},
     "early_game": {"core": true},
     "frontline": {"core": false}
    }
@@ -593,6 +594,7 @@
    "name": "Draven",
    "tags": {
     "disengage": {"core": false, "via": ["E"]},
+    "antidash": {"core": false, "via": ["E"]},
     "global_ult": {"core": true, "via": ["R"]},
     "burst": {"core": false},
     "early_game": {"core": true}
@@ -704,7 +706,7 @@
     "point_click_cc": {"core": false, "via": ["Q"]},
     "split_push": {"core": false},
     "burst": {"core": false},
-    "tank_shred": {"core": true, "via": ["R"]},
+    "tank_shred": {"core": true, "via": ["E", "R"]},
     "early_game": {"core": false},
     "frontline": {"core": true}
    }
@@ -718,6 +720,7 @@
     "split_push": {"core": false},
     "poke": {"core": false},
     "early_game": {"core": true},
+    "tank_shred": {"core": false, "via": ["W"]},
     "frontline": {"core": false}
    }
   },
@@ -729,6 +732,7 @@
     "dash": {"core": false, "via": ["E"]},
     "disengage": {"core": true, "via": ["E", "R"]},
     "waveclear": {"core": false},
+    "tank_shred": {"core": false, "via": ["W"]},
     "burst": {"core": false},
     "frontline": {"core": false}
    }
@@ -885,6 +889,7 @@
     "antidash": {"core": false, "via": ["E"]},
     "disengage": {"core": false, "via": ["E"]},
     "global_ult": {"core": true, "via": ["R"]},
+    "zone_control": {"core": false, "via": ["E"]},
     "waveclear": {"core": false},
     "siege": {"core": true},
     "scaling": {"core": true}
@@ -895,6 +900,7 @@
    "tags": {
     "dash": {"core": true, "via": ["W", "E", "R"]},
     "cc_immunity": {"core": false, "via": ["W"]},
+    "isolate": {"core": false, "via": ["R"]},
     "split_push": {"core": false},
     "tank_shred": {"core": false, "via": ["P"]},
     "frontline": {"core": true}
@@ -1005,7 +1011,6 @@
     "untargetable": {"core": true, "via": ["R"]},
     "ally_save": {"core": true, "via": ["R"]},
     "objective_secure": {"core": false, "via": ["R"]},
-    "tank_shred": {"core": false, "via": ["E"]},
     "scaling": {"core": false},
     "early_game": {"core": false}
    }
@@ -1073,6 +1078,7 @@
    "tags": {
     "aoe_cc": {"core": true, "via": ["R"]},
     "dash": {"core": false, "via": ["W"]},
+    "global_ult": {"core": false, "via": ["E", "R"]},
     "tank_shred": {"core": true, "via": ["P"]},
     "scaling": {"core": false}
    }
@@ -1083,7 +1089,7 @@
     "hard_engage": {"core": true, "via": ["E", "R"]},
     "pick": {"core": false, "via": ["R"]},
     "point_click_cc": {"core": true, "via": ["R"]},
-    "aoe_cc": {"core": false, "via": ["W", "R"]},
+    "aoe_cc": {"core": false, "via": ["W"]},
     "dash": {"core": false, "via": ["E"]},
     "untargetable": {"core": true, "via": ["R"]},
     "waveclear": {"core": false},
@@ -1162,9 +1168,11 @@
     "point_click_cc": {"core": true, "via": ["W"]},
     "aoe_cc": {"core": true, "via": ["Q", "R"]},
     "dash": {"core": false, "via": ["W"]},
-    "disengage": {"core": true, "via": ["R"]},
+    "antidash": {"core": false, "via": ["Q"]},
+    "disengage": {"core": true, "via": ["Q", "R"]},
     "untargetable": {"core": false, "via": ["W"]},
     "zone_control": {"core": false, "via": ["E"]},
+    "tank_shred": {"core": false, "via": ["Q"]},
     "early_game": {"core": false},
     "frontline": {"core": true}
    }
@@ -1196,6 +1204,7 @@
    "name": "Milio",
    "tags": {
     "disengage": {"core": true, "via": ["Q"]},
+    "antidash": {"core": false, "via": ["Q"]},
     "cc_immunity": {"core": true, "via": ["R"]},
     "ally_save": {"core": true, "via": ["R"]},
     "scaling": {"core": false},
@@ -1239,7 +1248,6 @@
    "name": "Morgana",
    "tags": {
     "pick": {"core": true, "via": ["Q"]},
-    "point_click_cc": {"core": false, "via": ["R"]},
     "cc_immunity": {"core": true, "via": ["E"]},
     "ally_save": {"core": true, "via": ["E"]},
     "zone_control": {"core": false, "via": ["W"]},
@@ -1273,7 +1281,7 @@
     "anti_auto": {"core": true, "via": ["W"]},
     "waveclear": {"core": false},
     "split_push": {"core": true},
-    "tank_shred": {"core": false, "via": ["E"]},
+    "tank_shred": {"core": false, "via": ["E", "R"]},
     "scaling": {"core": true},
     "frontline": {"core": false}
    }
@@ -1283,7 +1291,7 @@
    "tags": {
     "hard_engage": {"core": true, "via": ["Q", "R"]},
     "pick": {"core": true, "via": ["Q"]},
-    "point_click_cc": {"core": true, "via": ["R"]},
+    "point_click_cc": {"core": true, "via": ["P", "R"]},
     "aoe_cc": {"core": false, "via": ["R"]},
     "dash": {"core": false, "via": ["Q"]},
     "early_game": {"core": true},
@@ -1296,7 +1304,7 @@
     "hard_engage": {"core": true, "via": ["R"]},
     "pick": {"core": false, "via": ["E"]},
     "aoe_cc": {"core": true, "via": ["R"]},
-    "stealth": {"core": false, "via": ["P", "W"]},
+    "stealth": {"core": false, "via": ["W"]},
     "burst": {"core": false}
    }
   },
@@ -1307,7 +1315,8 @@
     "dash": {"core": true, "via": ["W"]},
     "poke": {"core": true},
     "burst": {"core": false},
-    "early_game": {"core": true}
+    "early_game": {"core": true},
+    "enabler": {"core": false, "via": ["E"]}
    }
   },
   "Nilah": {
@@ -1481,8 +1490,10 @@
     "aoe_cc": {"core": true, "via": ["W", "R"]},
     "dash": {"core": false, "via": ["W"]},
     "dash_reliant": {"core": false, "via": ["W"]},
+    "tank_shred": {"core": false, "via": ["E"]},
     "early_game": {"core": false},
-    "frontline": {"core": true}
+    "frontline": {"core": true},
+    "enabler": {"core": false, "via": ["E"]}
    }
   },
   "Renata": {
@@ -1533,6 +1544,7 @@
    "tags": {
     "zone_control": {"core": true, "via": ["R"]},
     "waveclear": {"core": true},
+    "tank_shred": {"core": false, "via": ["E"]},
     "early_game": {"core": true}
    }
   },
@@ -1562,7 +1574,6 @@
     "hard_engage": {"core": true, "via": ["Q", "R"]},
     "pick": {"core": false, "via": ["R"]},
     "point_click_cc": {"core": true, "via": ["E"]},
-    "aoe_cc": {"core": true, "via": ["R"]},
     "dash": {"core": false, "via": ["Q"]},
     "dash_reliant": {"core": false, "via": ["Q"]},
     "frontline": {"core": true}
@@ -1624,6 +1635,7 @@
     "dash": {"core": false, "via": ["E"]},
     "ally_save": {"core": true, "via": ["R"]},
     "anti_auto": {"core": true, "via": ["W"]},
+    "tank_shred": {"core": false, "via": ["Q"]},
     "global_presence": {"core": true, "via": ["R"]},
     "split_push": {"core": false},
     "frontline": {"core": true},
@@ -1661,6 +1673,7 @@
     "global_presence": {"core": false, "via": ["R"]},
     "waveclear": {"core": true},
     "split_push": {"core": true},
+    "tank_shred": {"core": false, "via": ["W"]},
     "scaling": {"core": false},
     "frontline": {"core": true}
    }
@@ -1684,6 +1697,7 @@
     "aoe_cc": {"core": true, "via": ["R"]},
     "dash": {"core": false, "via": ["E"]},
     "isolate": {"core": true, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["P", "Q"]},
     "frontline": {"core": true}
    }
   },
@@ -1831,6 +1845,7 @@
    "name": "Trundle",
    "tags": {
     "disengage": {"core": false, "via": ["E"]},
+    "anti_auto": {"core": false, "via": ["Q"]},
     "zone_control": {"core": true, "via": ["E"]},
     "split_push": {"core": true},
     "tank_shred": {"core": true, "via": ["R"]},
@@ -1875,7 +1890,7 @@
     "point_click_cc": {"core": false, "via": ["E"]},
     "cc_immunity": {"core": false, "via": ["E"]},
     "split_push": {"core": false},
-    "tank_shred": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["Q", "R"]},
     "early_game": {"core": true},
     "frontline": {"core": true}
    }
@@ -1886,6 +1901,7 @@
     "pick": {"core": false, "via": ["R"]},
     "dash": {"core": false, "via": ["E"]},
     "isolate": {"core": false, "via": ["R"]},
+    "tank_shred": {"core": false, "via": ["P"]},
     "waveclear": {"core": false},
     "split_push": {"core": false},
     "early_game": {"core": true},
@@ -1964,6 +1980,7 @@
    "name": "Viego",
    "tags": {
     "dash": {"core": false, "via": ["W", "R"]},
+    "untargetable": {"core": false, "via": ["P"]},
     "stealth": {"core": false, "via": ["E"]},
     "tank_shred": {"core": true, "via": ["Q"]},
     "scaling": {"core": true}
@@ -2014,6 +2031,7 @@
    "name": "Xayah",
    "tags": {
     "untargetable": {"core": true, "via": ["R"]},
+    "disengage": {"core": false, "via": ["E"]},
     "waveclear": {"core": true},
     "scaling": {"core": false}
    }
@@ -2070,6 +2088,7 @@
     "zone_control": {"core": false, "via": ["W"]},
     "waveclear": {"core": false},
     "split_push": {"core": true},
+    "tank_shred": {"core": false, "via": ["E", "R"]},
     "frontline": {"core": false}
    }
   },
@@ -2093,7 +2112,7 @@
   "Zaahen": {
    "name": "Zaahen",
    "tags": {
-    "dash": {"core": false, "via": ["E"]},
+    "dash": {"core": false, "via": ["E", "R"]},
     "split_push": {"core": false},
     "tank_shred": {"core": false, "via": ["E"]},
     "scaling": {"core": true},
@@ -2108,6 +2127,7 @@
     "aoe_cc": {"core": true, "via": ["R"]},
     "dash": {"core": false, "via": ["E"]},
     "dash_reliant": {"core": true, "via": ["E"]},
+    "tank_shred": {"core": false, "via": ["W"]},
     "frontline": {"core": true}
    }
   },

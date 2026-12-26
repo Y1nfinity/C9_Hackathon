@@ -16,6 +16,7 @@ Fearless turned drafting into a series-long budget. Every champion a team picks 
 - **The Planner: a whole series.** Set the opponent, Bo1/3/5 and Full or Soft Fearless. Enter each game's real draft; the engine refuses illegal moves and carries Fearless into the next game. Each player's remaining champions are shown in tiers by games played, and the four side and pick-order choices are compared for both teams.
 - **Promote: from idea to playbook.** One click turns a Lab container and the arrows below it into the playbook for a game, laid out as a tree with a main line. It reads the Lab live: edit an arrow in either place and both change.
 - **Live draft.** A keyboard-only screen for draft day. As bans and picks are typed it shows the current position in the playbook, what's planned next, what just broke and on which action, and when the draft has left the book.
+- **Scouting.** A report for each team shows how they draft, player comfort picks, bans by and against them, first-rotation picks and champion pairs. Add champions, pairs or bans to the Lab, make a comfort-pick container, and save notes that appear beside the opponent in the Planner.
 - **Honest numbers.** Every statistic shows its sample size and patch window; small samples are greyed out; side results carry a warning. No win probabilities, no suggested picks: the coach decides.
 
 Built on GRID data for LCK, LEC, LTA and LCS (1,697 games). Only aggregate statistics ship; per-game data stays on the developer's machine.
@@ -38,4 +39,4 @@ Agents worked from a shared memory in the repo (`docs/STATUS.md`, a spec per tas
 
 ### What's next
 
-Scrims and solo queue data, shared plans for a coaching staff, post-series review of which playbooks held up.
+Planned next: T11 draft-state readouts (top-tier champions still open, enemy options by role and counterpicks left), then T12 post-series review of which playbook lines held up, with coach-entered grades and notes. T13 read-only series sharing and hero-flow polish are also planned, not built yet. Scrims and solo queue data remain future possibilities.

@@ -2,6 +2,24 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: T10-T13 write-up updates
+
+- **Agent:** Junie (IDE not used)
+- **Asked for:** update README, methodology and Devpost text from the T10-T13 task specs, preserving every [Alex] marker
+- **Did:** documented T10 scouting as built and T11-T13 as planned in the three write-ups; recorded the documentation update in STATUS
+- **Checks:** `pnpm typecheck` passed; `pnpm test` passed (171 engine and 100 web tests)
+- **Needed fixing by hand:** nothing
+- **Note:** kept the IDE workflow prompt for Alex intact rather than filling it in
+
+### 2026-12-26: T03a kit-tag audit fixes
+
+- **Agent:** Junie (IDE not used)
+- **Asked for:** implement reviewed tag changes while avoiding AoE CC labels for merely conditional multi-target effects
+- **Did:** corrected source and generated kit tags, added regression tests, and updated the T03a spec and status
+- **Checks:** `pnpm import-tags`, `pnpm typecheck`, and `pnpm test` passed (171 engine and 100 web tests)
+- **Needed fixing by hand:** nothing; regression checks caught source-data and test-key mistakes, fixed before the final pass
+- **Note:** deferred Zaahen's brief CC-immunity tag pending a consistent threshold; human review remains pending
+
 ### 2026-12-24: T10, opponent scouting report
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t10-scouting`

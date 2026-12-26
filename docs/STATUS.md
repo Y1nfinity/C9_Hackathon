@@ -1,7 +1,7 @@
 # DraftGraph: status
 
 **Read this first in every session, and update it at the end of every session.**
-Last updated: 2026-12-24. Deadline: **Jan 12, 2027, 11:00 am PT** (21 days).
+Last updated: 2026-12-26. Deadline: **Jan 12, 2027, 11:00 am PT** (17 days).
 
 ## Decisions
 
@@ -53,14 +53,14 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T01 | Engine: `matchBranch` (which playbook branch is live) | WebStorm | done, PR `t01-match-branch` |
 | T02 | Pipeline: team bundles (aggregates) + role inference | PyCharm | done, PR `t02-team-bundles` |
 | T02b | Pipeline: game-number splits first (G1, G2, G3+; pick and ban rates), then league-level ban pairs and champion pairs with n >= 5. Too thin per team: 4 of 44 teams have any pair at n >= 5 | PyCharm | done Dec 15, on `t04-lab-cards` |
-| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | imported Dec 15, ten blank champions filled in; **human review to do**, list in the spec |
+| T03a | Kit tags: 29 tags on 173 champions, from `data/champion_tags.json` | WebStorm | automated audit fixes applied Dec 26; **Alex's human review pending**, list in the spec |
 | T03 | Lab: shared store + DraftBoard shape + champion palette + tag manager | WebStorm | done, PR `t03-lab-board` |
 | T04 | Freeform Lab: tokens, containers, readings, branching, pieces, evidence (7 steps, one session each) | WebStorm | built Dec 15, all 7 steps; needs Alex's try-out and a PR |
 | T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | built Dec 21 on `t05-planner-series`; needs Alex's try-out and a PR |
 | T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
 | T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | built Dec 21 on `t07-live-draft`; needs Alex's try-out and a PR |
 | T08 | Deploy, first-run example, demo video, write-ups, submit | all | prepared Dec 21 on `t08-ship` (example, deploy config, write-up drafts); deploy, video and submission left for Alex (see the spec) |
-| T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | built Dec 24 on `t10-scouting`; needs Alex's try-out and a PR |
+| T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | built Dec 24 on `t10-scouting`; README, methodology and Devpost updated to reflect shipped scope; needs Alex's try-out and a PR |
 | T11 | Draft-state readouts: top tier open, enemy options by role, counterpicks left | WebStorm | spec ready |
 | T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | spec ready |
 | T13 | Sharing a series read-only, and polish of the hero flow | WebStorm | spec ready; cut first if late |
@@ -85,6 +85,7 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 ## Open questions
 
 - **JetBrains use is the thinnest part of the story.** Judges score how thoroughly JetBrains tools were used, and most sessions in `BUILD_LOG.md` ran Claude outside the IDE. Before Jan 9, consider doing the remaining work (T03a review fixes, polish) with Junie or Air inside WebStorm, committing `.junie`, and recording a short clip of it for the video.
+- **T03a CC immunity:** agree whether short unstoppable windows and displacement-only immunity qualify; Zaahen's brief R immunity was left untagged pending that rule.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
 - tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
