@@ -52,7 +52,7 @@ export function ShareDialog({ seriesId, onClose }: { seriesId: string; onClose: 
           Share this series
         </h2>
         <p className="panel-hint">
-          Read-only for whoever opens it: they see the series, the playbooks and the advisor, and can copy it into their own workspace if they choose. Nothing is uploaded; the plan travels inside the link or the file.
+          Anyone you send this to can view the series and its playbooks, and copy them into their own workspace. The plan is stored in the link itself, so nothing is uploaded.
         </p>
         <p className="share-what">Includes the series, {what}.</p>
         {link === null ? (

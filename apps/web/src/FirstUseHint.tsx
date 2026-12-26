@@ -12,13 +12,13 @@ const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
     title: "Sketch a plan",
     body: (
       <>
-        Drag champions onto the canvas, press <kbd>F</kbd> to draw a container around them, and label them with the bar that appears. Draw an arrow between containers for "if this happens". When a line is ready, <b>Promote to a playbook</b> from the Reading tab.
+        Drag champions onto the canvas and press <kbd>C</kbd> to draw a container around them. An arrow between containers means "if this happens". To turn a container into a game plan, use <b>Promote to a playbook</b> in the Reading tab.
       </>
     ),
   },
   planner: {
     title: "Plan the series",
-    body: <>Choose side and pick order for each game (the advisor helps), then Start live draft. Fearless locks carry from game to game, and the budget shows what each player has left.</>,
+    body: <>Set side and pick order for each game, then start the live draft. Fearless locks carry over from game to game.</>,
   },
   live: {
     title: "Draft by keyboard",
@@ -30,11 +30,11 @@ const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
   },
   scouting: {
     title: "Scout, then sketch",
-    body: <>Click any champion to drop it into the Lab as theirs. "Comfort picks to a Lab container" builds one container from every player's pool.</>,
+    body: <>Click a champion to add it to the Lab as theirs, or send every player's comfort picks to the Lab at once.</>,
   },
   review: {
     title: "Look back",
-    body: <>Each game is read against the plan it was drafted with. Grade the draft, and carry notes into scouting for the next time you meet this team.</>,
+    body: <>Each game is checked against the plan it was drafted with. Notes can go to the scouting page for the next time you play this team.</>,
   },
 };
 

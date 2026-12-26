@@ -53,7 +53,7 @@ export function ReadingPanel({ editor }: { editor: Editor }) {
     return (
       <div className="panel-body">
         <h2 className="panel-title">Draft board</h2>
-        <p className="panel-hint">Boards are for reading. Turn it into a container to change it.</p>
+        <p className="panel-hint">Boards are read-only. Turn this one into a container to edit it.</p>
         <button type="button" className="panel-button" onClick={() => boardToContainer(editor, board)}>
           Turn into container
         </button>
@@ -76,7 +76,7 @@ function Overview({ editor, readings, selected }: { editor: Editor; readings: Ma
     <div className="panel-body">
       {all.length === 0 ? (
         <p className="panel-hint">
-          Nothing to read yet. Press C and draw a box around some champions to make a container. Each container is read as one draft experiment.
+          Press C and drag around some champions to make a container. Each container is read as one draft.
         </p>
       ) : (
         <>
@@ -89,7 +89,7 @@ function Overview({ editor, readings, selected }: { editor: Editor; readings: Ma
               <Promote ids={selected} />
             </>
           ) : (
-            <p className="panel-hint">Click one to read it. Shift-click two to four on the canvas to compare them.</p>
+            <p className="panel-hint">Click one to read it, or shift-click two to four on the canvas to compare them.</p>
           )}
           <ul className="overview">
             {all.map((r) => (
@@ -339,7 +339,7 @@ function VersionList({ editor, reading }: { editor: Editor; reading: Reading }) 
           ))}
         </ul>
       )}
-      {groups.length > 0 && count === 0 && <p className="panel-warn">No combination works. The maybes are already used or Fearless-locked.</p>}
+      {groups.length > 0 && count === 0 && <p className="panel-warn">No version works: every maybe is already used or locked by Fearless.</p>}
       {list.length > 0 && (
         <details open={list.length <= 4}>
           <summary>{count > list.length ? `First ${list.length} versions` : list.length === 1 ? "The only version" : "Each version"}</summary>

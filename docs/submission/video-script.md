@@ -4,13 +4,14 @@ Story: the night before game 3 of a Bo3 against Team Liquid, then the draft itse
 
 | Time | Screen | Say (roughly) |
 | --- | --- | --- |
-| 0:00-0:15 | Planner, series at 1-1 | "Fearless made drafting a series-long budget. Game 3 against Liquid, and twenty champions are already gone. This is DraftGraph, where we prepare it." |
-| 0:15-0:50 | Lab: the example canvas. Drag a champion in, press U then P, box two icons with Shift+C | "The Lab is a canvas for thinking out loud. Icons go anywhere; labels say what they mean. Box them and the engine reads it as a draft." Click the container: show the reading (problems, comp, Fearless "already picked", match data with n). |
-| 0:50-1:15 | Arrow "if they ban Orianna" between containers | "Arrows are what-ifs. If they ban Orianna, this draft continues from here." Show a pair number on a yellow ink line: "14 of 74 games". |
-| 1:15-1:40 | Select "Game 3 opening", Promote to game 3, Open in Planner | "When an idea is ready, promote it. It becomes tonight's playbook, read like an opening book. Mark the main line." Click a variation to show its trigger and evidence. |
-| 1:40-2:05 | Game 3 tab: advisor and champion budget | "The series view keeps Fearless honest: what each player has left, and how blue, red, first and second pick have gone for both teams, with every sample size shown." |
-| 2:05-2:40 | Start live draft. Type bans and picks fast; let "they ban Orianna" happen | "Draft day is keyboard only. It follows the plan, tells us what's next, and the moment they ban Orianna it says which plan broke and where we are now." |
-| 2:40-3:00 | Quick cuts: DataGrip query, PyCharm tests, WebStorm with the repo and BUILD_LOG.md | "Built in DataGrip, PyCharm and WebStorm with Junie, every agent session logged. The coach makes every call; the tool shows the evidence." |
+| 0:00-0:12 | Planner, series at 1-1 | "Game 3 against Liquid. Under Fearless, the twenty champions picked in games 1 and 2 are gone for both teams. DraftGraph is where we prepare for that." |
+| 0:12-0:40 | Scouting: Team Liquid. Click a comfort pick, then "Comfort picks to a Lab container" | "Their record by side, what they ban, what each player plays most. One click puts their comfort picks in the Lab." |
+| 0:40-1:10 | Lab: the example canvas. Box two icons (Shift+C), click the container, then the arrow "if they ban Orianna" | "In the Lab, a box of champions is read as a draft: what's illegal, what the comp lacks, what Fearless has taken, and how often each was played, with the number of games. An arrow is a branch: if they ban Orianna, continue from here." |
+| 1:10-1:30 | Promote "Game 3 opening" to game 3, Open in Planner | "Promote it and it becomes the playbook for game 3, a tree with a main line." |
+| 1:30-1:45 | Game 3 tab: side and pick order, champion budget | "Each player's remaining champions, and how both teams have done on each side and pick order." |
+| 1:45-2:30 | Start live draft. Type bans and picks; let "they ban Orianna" happen; point at the Draft state counts | "On draft day it's keyboard only. It follows the playbook, and when they ban Orianna it shows which branch broke and where we are now. These counts update every pick: top champions still open, what each of their players has left, and how many counterpicks they have." |
+| 2:30-2:45 | Finish the draft, "We won", Review tab | "After the series, each draft is checked against the plan it was played with. Notes go to the scouting page for next time." |
+| 2:45-3:00 | Quick cuts: Junie in WebStorm, a DataGrip query, PyCharm tests | "Built in WebStorm, PyCharm and DataGrip, with Junie and logged agent sessions." **[Alex: say what you did yourself.]** |
 
 Checks before uploading (from the official rules):
 

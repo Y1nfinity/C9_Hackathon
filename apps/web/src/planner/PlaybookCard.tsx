@@ -53,7 +53,7 @@ export function PlaybookCard({ plan, game, onOpen }: { plan: SeriesPlan; game: S
         Playbook
       </h3>
       <p className="panel-hint">
-        Sketch the draft in the Lab, select the opening container and choose Promote. Or start from a shape below: it lays out empty containers in the Lab for you to fill.
+        In the Lab, select the opening container and choose Promote. Or start from a template below, which lays out empty containers to fill.
       </p>
       <div className="templates">
         {TEMPLATES.map((t) => (

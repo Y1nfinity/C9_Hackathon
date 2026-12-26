@@ -97,7 +97,7 @@ export function ScoutingView() {
             <h2 id="sc-draft" className="card-title">
               How they draft
             </h2>
-            <p className="panel-hint">Their record with each map side and pick order. An empty cell means they never drafted that way in this window.</p>
+            <p className="panel-hint">Record by side and pick order. An empty cell means they never drafted that way in this window.</p>
             <table className="stats">
               <thead>
                 <tr>
@@ -171,7 +171,7 @@ export function ScoutingView() {
             <h2 id="sc-players" className="card-title">
               Players
             </h2>
-            <p className="panel-hint">Most-played champions first; the number is games played. Click one to add it to the Lab as theirs, with the player's role.</p>
+            <p className="panel-hint">Sorted by games played. Click a champion to add it to the Lab as theirs.</p>
             <div className="scouting-players">
               {report.players.map((p) => (
                 <div key={p.playerId} className="scouting-player">
@@ -202,8 +202,8 @@ export function ScoutingView() {
             </div>
           </section>
 
-          <BanCard id="sc-bans" title="What they ban" hint="Share of their games on that side. Marked when it's 1.5 times the league's ban rate or more, on 3+ bans." bans={report.bans.by} toLab={toLab} />
-          <BanCard id="sc-against" title="What gets banned against them" hint="What opponents take away from them, by the side they were on." bans={report.bans.against} toLab={toLab} />
+          <BanCard id="sc-bans" title="What they ban" hint="Percent of their games on that side. Marked “well above” at 1.5 times the league rate or more, from 3 or more bans." bans={report.bans.by} toLab={toLab} />
+          <BanCard id="sc-against" title="What gets banned against them" hint="Opponents' bans against them, by the side they were on." bans={report.bans.against} toLab={toLab} />
         </div>
       )}
     </div>
@@ -266,7 +266,7 @@ function Notes({ teamId }: { teamId: string }) {
     <textarea
       className="scouting-notes"
       aria-label="Scouting notes"
-      placeholder="What you've seen: habits, tells, what to take away from them. Saved in this browser and shown in the Planner."
+      placeholder="Notes on this team. They also show in the Planner."
       value={note}
       onChange={(e) => setScoutNote(teamId, e.target.value)}
       rows={6}

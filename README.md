@@ -1,18 +1,19 @@
 # DraftGraph
 
-Fearless draft prep for League of Legends coaches: sketch freely, commit to a plan, follow it live.
-Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026 (Category 2: LoL Macro Scouting & Draft Management System). Repo name: `C9_Hackathon`.
+A draft preparation tool for League of Legends coaches playing under Fearless rules. Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026, Category 2 (LoL Macro Scouting & Draft Management System).
 
-**Demo:** _link after deploy_ · **Video:** _link after upload_ · How it works and where the numbers come from: [METHODOLOGY.md](METHODOLOGY.md)
+**Demo:** _link after deploy_ · **Video:** _link after upload_ · Methods and data: [METHODOLOGY.md](METHODOLOGY.md)
 
-- **Lab:** an infinite canvas. Throw champion icons anywhere, label them as loosely as you like, box a few into a container and the engine reads it as a draft: problems, comp, Fearless conflicts, match data with sample sizes. Arrows say "continue from here if they ban Orianna".
-- **Planner:** a series with Full or Soft Fearless. Enter each game's draft and Fearless carries into the next; see each player's remaining champions and how the side and pick-order choices have gone for both teams.
-- **Promote:** turn a Lab container and the arrows below it into the playbook for a game, read like an opening book with a main line.
-- **Live draft:** a keyboard-only screen that follows the playbook as bans and picks come in: where you are, what's next, what just broke.
+Under Fearless, every champion picked in a series is gone for the games after it, so a Bo5 is planned as a whole. DraftGraph has four parts:
 
-First visit: choose "Load the example" for Cloud9 vs Team Liquid, 1-1 in a Bo3, with game 3 to prepare.
+- **Lab.** A canvas for sketching drafts. Drop champion icons, label them (ours or theirs, pick, ban or maybe, a slot, a role), and draw a container around a group. The app reads each container as a draft: illegal moves, comp tags, champions already used in the series, and match stats with their sample sizes. An arrow between containers is a branch, such as "if they ban Orianna".
+- **Planner.** The series itself: opponent, format, Fearless mode, each game's side and pick order, the real drafts as they happen, and what each player still has available. A Lab container can be promoted to a game's playbook, shown as a tree of branches.
+- **Live draft.** A keyboard screen for draft day. It tracks the playbook as picks and bans come in and says when a branch breaks, with counts of top-tier champions left, the enemy's remaining options per player, and how many counterpicks they still have.
+- **Scouting and review.** A report on any team (sides, comfort picks, bans by and against, pairs), and a review after the series that checks each draft against the plan it was played with. Series can be shared read-only by link.
 
-The coach makes every call: no win probabilities, no suggested picks. Every number carries its sample size and patch window.
+There are no win probabilities or suggested picks. Every stat shows how many games it comes from.
+
+To try it, open the app and choose "Load the example": Cloud9 against Team Liquid at 1-1 in a Bo3, with game 3 to prepare.
 
 ## Setup
 
@@ -52,4 +53,4 @@ DraftGraph isn't endorsed by Riot Games and doesn't reflect the views or opinion
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `.agents/skills/frontend-design` and `.agents/skills/webapp-testing` are from [anthropics/skills](https://github.com/anthropics/skills) under Apache 2.0 (see their LICENSE.txt files).
+MIT. See [LICENSE](LICENSE). The tldraw SDK, used for the Lab canvas, is a dependency under its own [tldraw license](https://tldraw.dev/community/license), not MIT; a production deploy needs a tldraw license key (see `docs/submission/DEPLOY.md`). `.agents/skills/frontend-design` and `.agents/skills/webapp-testing` are from [anthropics/skills](https://github.com/anthropics/skills) under Apache 2.0 (see their LICENSE.txt files).

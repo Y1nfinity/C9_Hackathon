@@ -33,7 +33,7 @@ export function PlannerView() {
     <div className="planner">
       <aside className="planner-side" aria-label="Series">
         <h2 className="panel-title">Series</h2>
-        {list.length === 0 && <p className="panel-hint">Plan a series: who you play, the format, and Fearless. Each game's draft then shapes the next.</p>}
+        {list.length === 0 && <p className="panel-hint">Set up a series: opponent, format and Fearless rules.</p>}
         <ul className="series-list">
           {list.map((p) => {
             const s = seriesState(p);
@@ -54,7 +54,7 @@ export function PlannerView() {
           New series
         </button>
         <div className="panel-section">
-          <p className="panel-hint">Everything you've made, Lab and Planner, in one file. It's your only backup: nothing leaves this browser otherwise.</p>
+          <p className="panel-hint">Your work is saved in this browser only. Export to keep a copy or move it to another computer.</p>
           <div className="panel-actions-inline">
             <button type="button" className="panel-button" onClick={exportAll}>
               Export
@@ -73,7 +73,7 @@ export function PlannerView() {
               const file = e.target.files?.[0];
               e.target.value = "";
               if (!file) return;
-              if (!window.confirm("Importing replaces everything in the Lab and the Planner with the file's contents. Go ahead?")) return;
+              if (!window.confirm("Importing replaces everything in the Lab and the Planner. Continue?")) return;
               try {
                 const text = await file.text();
                 // A share file opens read-only, like a share link; anything else is a full backup.

@@ -194,10 +194,10 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack, closest }
               <div className="panel-body">
                 <h2 className="panel-title">How to read this</h2>
                 <p className="panel-hint">
-                  Each box is a Lab container: the draft at that point. Each arrow is a variation, taken when its trigger happens. Bold boxes are the main line.
+                  Boxes are Lab containers. Arrows are variations, taken when their trigger happens. Bold boxes are the main line.
                 </p>
-                <p className="panel-hint">Click a box to see it in full or make it the main line. Click an arrow to change its trigger: the Lab arrow changes too.</p>
-                <p className="panel-hint">To add a variation, draw an arrow from a container in the Lab. It shows up here straight away.</p>
+                <p className="panel-hint">Click a box or an arrow to edit it; the Lab updates too.</p>
+                <p className="panel-hint">To add a variation, draw an arrow from a container in the Lab.</p>
               </div>
             )}
           </aside>

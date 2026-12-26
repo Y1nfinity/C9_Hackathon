@@ -8,13 +8,17 @@ Fearless draft turned League of Legends drafting into a series-long resource pro
 
 ## Approach
 
-The night before a series is the moment DraftGraph is built for. A coach explores ideas loosely, commits the good ones to a plan, and follows the plan on the day.
+DraftGraph is built around the night before a series and the draft itself: explore ideas loosely, turn the good ones into a plan, follow the plan on the day, then review it.
 
 - **Lab (explore).** An infinite canvas (tldraw). Champion icons go anywhere and carry optional labels: us or them, pick, ban or maybe, a slot (B1-R5), a role, free notes. A box drawn around icons is a **container**: one draft experiment, which the engine reads and explains (problems, comp tags, Fearless conflicts, versions of the "maybes", match data). An arrow between containers means "continues from, if this happens" ("if they ban Orianna"). Position on the canvas never means anything, so a messy, Caedrel-style canvas still reads correctly.
 - **Planner (commit).** A series: opponent, Bo1/3/5, Full or Soft Fearless. Each game's real draft is entered and checked by the engine, which carries Fearless into the next game. A champion budget per player and a side and pick-order comparison sit beside it.
 - **Promote (the link).** Selecting a container and choosing Promote makes it the opening of a playbook for one game. The playbook points at the Lab rather than copying it: each arrow below the opening is a variation with its trigger, read like a chess opening book, with a main line the coach marks.
 - **Live draft (follow).** A keyboard-only screen. As bans and picks are typed, it shows the current position in the playbook, what's planned next for us, what just broke and on which action, and when the draft has left the book. The plan is frozen when the draft starts, so a stray Lab edit can't change it mid-draft.
-- **The coach decides.** No win probability, no suggested picks, no chat. Every number is shown with its sample size and patch window.
+- **Draft-state counts (live and in the Lab).** Three numbers update with every action: how many of the league's 10 most-present champions are still open (for that game of the series in live mode), each enemy player's champions with 2+ games still available in their role, and how many picks the enemy still has after our last one. All three are counted from the draft order and the pools.
+- **Scouting.** A report per team from its bundle: record by side and pick order, first-rotation picks, each player's most-played champions, bans by and against them with the league's rate beside each (marked at 1.5 times the league rate, from 3 or more bans), and pairs. Notes per team carry into the Planner.
+- **Review.** After a series, each game's draft is checked against the plan it was played with (the copy frozen when live mode started), using the same rules as live mode: positions reached, the main line, each break and the action that caused it, and what happened to every planned move. The coach adds a grade and notes; the app computes no score of its own.
+- **Sharing.** A series, its playbooks and the containers they read can be packed into a link (compressed into the URL fragment, so nothing is uploaded) or a file. It opens read-only; copying it in gives every record a new id.
+- **No predictions.** No win probability, no suggested picks, no chat. Every number is shown with its sample size and patch window.
 
 ## Data
 
@@ -58,4 +62,4 @@ How the agents were kept on track:
 - **Pairs and ban trades are listed only from a minimum sample** (5 games in a league, 3 for a team). A pair that isn't listed means "fewer than that", never zero.
 - **Side and pick-order results swing by event and patch.** They are shown as history, not as advice.
 - **Kit tags are curated by hand** from an AI-drafted list and are still being reviewed; data tags (contested, blind, late, flex) are computed.
-- **Everything lives in one browser.** No accounts or server; Export is the only backup.
+- **No accounts or server.** Work is saved in the browser. Export makes a full backup; a share link sends a read-only copy of one series.

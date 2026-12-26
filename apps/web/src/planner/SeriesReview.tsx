@@ -59,7 +59,7 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
     [plan, playbooks, tokens, containers, lines],
   );
 
-  if (reviewed.length === 0) return <p className="no-data review-empty">No game has a draft entered yet. Enter or play a draft and it shows up here.</p>;
+  if (reviewed.length === 0) return <p className="no-data review-empty">No drafts entered yet.</p>;
 
   const withBook = reviewed.filter((r) => r.review);
   const held = withBook.filter((r) => r.review?.mainLine.held).length;
@@ -176,7 +176,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
               <Moves review={review} />
             </>
           ) : (
-            <p className="no-data">No playbook was linked to this game, so there's nothing to compare the draft against.</p>
+            <p className="no-data">No playbook for this game, so there's nothing to compare against.</p>
           )}
         </div>
         <div className="review-notes">
@@ -213,7 +213,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
             <textarea
               rows={5}
               value={notes}
-              placeholder="What worked, what to change, what they showed."
+              placeholder="Notes on this draft"
               aria-label={`Notes for game ${game.gameNumber}`}
               onChange={(e) => {
                 setCopied(false);

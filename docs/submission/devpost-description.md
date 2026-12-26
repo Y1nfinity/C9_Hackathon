@@ -1,41 +1,45 @@
 # Devpost text description (draft)
 
-Paste into the submission form and edit. Lines marked **[Alex]** need your own words: judges score how thoroughly JetBrains tools were used, and only you can describe your use of them.
+Paste into the submission form and edit. **[Alex]** marks what only you can write. Judges score how
+thoroughly JetBrains tools were used, so that part has to be in your words and true.
 
 ---
 
 ## DraftGraph
 
-**Fearless draft prep for League of Legends coaches: sketch freely, commit to a plan, follow it live.**
+Draft preparation for League of Legends coaches under Fearless rules.
 
-Fearless turned drafting into a series-long budget. Every champion a team picks is gone for the rest of the series, so coaches prepare trees of "if they do this, we do that" for each game, and improvise late in a series where data is thinnest. Today that work lives in spreadsheets, whiteboards and stream overlays. DraftGraph gives it one home.
+Fearless means a champion picked in game 1 can't be picked again in the series, so by game 4 of a Bo5 both teams have lost 30 or more champions. Coaches plan the series as a whole: a tree of "if they do this, we do that" for each game, kept in spreadsheets and on whiteboards, and redone between games with little time. DraftGraph puts that work in one place, from the night before to the review afterwards.
 
 ### What it does
 
-- **The Lab: a canvas that thinks like a coach.** Drop champion icons anywhere and label them as loosely as you like (ours, theirs, pick, ban, maybe, B1-R5, role, a note). Box a few into a container and the engine reads it as a draft: what's illegal, what the comp brings and lacks, which picks Fearless has already taken, and how often each champion was picked or banned, with the sample size beside every number. Draw an arrow, "if they ban Orianna", and the next container continues the draft from there.
-- **The Planner: a whole series.** Set the opponent, Bo1/3/5 and Full or Soft Fearless. Enter each game's real draft; the engine refuses illegal moves and carries Fearless into the next game. Each player's remaining champions are shown in tiers by games played, and the four side and pick-order choices are compared for both teams.
-- **Promote: from idea to playbook.** One click turns a Lab container and the arrows below it into the playbook for a game, laid out as a tree with a main line. It reads the Lab live: edit an arrow in either place and both change.
-- **Live draft.** A keyboard-only screen for draft day. As bans and picks are typed it shows the current position in the playbook, what's planned next, what just broke and on which action, and when the draft has left the book.
-- **Honest numbers.** Every statistic shows its sample size and patch window; small samples are greyed out; side results carry a warning. No win probabilities, no suggested picks: the coach decides.
+- **Lab.** A canvas for sketching drafts. Champion icons can go anywhere and take optional labels (ours or theirs; pick, ban or maybe; a slot such as B1; a role; a note). A container drawn around icons is read as a draft: what's illegal, what the comp has and lacks, which champions Fearless has already taken, and how often each was picked or banned, with the number of games beside every figure. An arrow from one container to another is a branch with a trigger, such as "if they ban Orianna".
+- **Planner.** One series: opponent, Bo1/3/5, Full or Soft Fearless. Each game's real draft is entered and checked, and its picks are locked for the games after. Beside it: each player's remaining champions by games played, and both teams' records by side and pick order.
+- **Playbooks.** Promote a Lab container and the arrows below it become the playbook for a game, drawn as a tree with a main line. The playbook reads the Lab directly, so an edit in either place shows in both.
+- **Live draft.** A keyboard-only screen for draft day. As picks and bans are typed it shows where the draft is in the playbook, what's planned next, which branch broke and on which action, and the closest prepared position once the draft leaves the plan. Three counts update with every action: top-tier champions still open, each enemy player's options left in their role, and how many counterpicks the enemy still has.
+- **Scouting.** A report on any team: record by side and pick order, first-rotation picks, each player's most-played champions, bans by and against them compared with the league, and pairs they play together. Any champion goes into the Lab in one click.
+- **Review and sharing.** After a series, each game is checked against the plan it was played with: which line held, where it broke, which planned moves happened. The coach grades each draft and can carry notes to the opponent's scouting page. A series can be shared read-only by link; the plan is stored in the link, so nothing is uploaded.
 
-Built on GRID data for LCK, LEC, LTA and LCS (1,697 games). Only aggregate statistics ship; per-game data stays on the developer's machine.
+No win probabilities and no suggested picks. Figures with fewer than 5 games are greyed out.
 
-### How we built it with JetBrains tools
+Data: GRID series data for LCK, LEC, LTA and LCS (1,697 games). Only aggregate statistics are shipped; per-game data stays on the developer's machine.
 
-- **DataGrip** explored the GRID files in DuckDB first. It found the trap that would have broken every draft stat (GRID drops skipped bans and renumbers the rest), and the pipeline's SQL lives in one folder that runs both in DataGrip and in Python.
-- **PyCharm** ran the Python pipeline: draft alignment, role inference (the data has no roles; they're inferred from what players did in the first five minutes), stats bundles, 34 tests.
-- **WebStorm** held the web app and the draft engine: 171 engine tests on draft order, Fearless and First Selection, one branch and pull request per task.
-- **Junie** planned and built the first freeform Lab.
-- **[Alex]** Describe your own workflow in the IDEs: run configurations, Git and PR flow, debugging, reviewing agent changes, anything Junie or Air did that you'd show.
+### JetBrains tools
 
-Agents worked from a shared memory in the repo (`docs/STATUS.md`, a spec per task, `AGENTS.md`, skills) and every session is logged in `BUILD_LOG.md`, `.idea` committed.
+- **DataGrip:** explored the GRID files in DuckDB before writing the pipeline. That's where we found that GRID drops skipped bans and renumbers the remaining actions, which would have shifted the draft step in 13 games. The SQL in `pipeline/sql/` runs both in DataGrip and in the Python pipeline.
+- **PyCharm:** the Python pipeline (draft alignment, role inference, stats bundles; 34 tests). The data has no role field, so roles are inferred from what each player did in the first five minutes.
+- **WebStorm:** the web app and the draft engine (183 engine tests on draft order, Fearless, First Selection, playbooks and live mode; 115 web tests), one branch and pull request per task.
+- **Junie:** planned and built the first version of the Lab. **[Alex: add what Junie did in the later sessions you ran, e.g. the kit-tag review or write-up updates.]**
+- **[Alex]** Your own workflow in the IDEs: run configurations, Git and PR flow, debugging, reviewing agent changes.
+
+Agents worked from files in the repo (`docs/STATUS.md`, one spec per task, `AGENTS.md`, `.junie/guidelines.md`), and every session is logged in `BUILD_LOG.md`.
 
 ### Challenges
 
-- The data has no roles, and skipped bans silently shift every draft step. Both had to be reconstructed before any statistic could be trusted.
-- Tiny samples. Most player-champion pairs have under five games, so the tool ranks by games played and shows n everywhere rather than pretending to precision.
-- A canvas that accepts anything and an engine that's strict about drafts: the Lab never refuses a move, it explains it.
+- The data has no roles, and skipped bans shift every later draft step. Both had to be rebuilt before any statistic could be trusted.
+- Small samples. 2,035 of 2,182 player-champion entries have fewer than 5 games, so champion pools are ranked by games played and every figure shows its sample size.
+- The Lab accepts anything, but the draft rules are strict. Instead of blocking a move, a container explains what's wrong with it.
 
 ### What's next
 
-Scrims and solo queue data, shared plans for a coaching staff, post-series review of which playbooks held up.
+Scrim and solo queue data, which is where most of a team's preparation happens, and a shared workspace for a coaching staff instead of share links.

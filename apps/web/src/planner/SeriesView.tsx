@@ -188,7 +188,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
                 ? "Choose our side and pick order first."
                 : playbook
                   ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
-                  : "No playbook for this game yet: live mode will track the draft and Fearless only."}
+                  : "No playbook for this game yet. Live mode still tracks the draft and Fearless locks."}
             </span>
           </div>
           <div className="game-grid">

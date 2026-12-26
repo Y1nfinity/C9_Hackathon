@@ -130,7 +130,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             </button>
           </>
         ) : (
-          <span className="panel-hint">No playbook for this game: entry and Fearless only.</span>
+          <span className="panel-hint">No playbook for this game. The draft and Fearless locks are still tracked.</span>
         )}
       </header>
 
@@ -230,7 +230,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
           ) : live.offPlan ? (
             <div className="live-off">
               <p className="live-off-banner">Off plan</p>
-              <p className="panel-hint">Every prepared variation has broken. Closest prepared positions:</p>
+              <p className="panel-hint">Off the plan. Closest prepared positions:</p>
               {closest.length === 0 ? (
                 <p className="no-data">None share a move with this draft.</p>
               ) : (

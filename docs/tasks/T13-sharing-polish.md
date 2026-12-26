@@ -51,5 +51,5 @@ Let a coach hand tonight's plan to the rest of the staff without touching their 
 - **Checked in a browser:**
   - `share.py`: 18 checks, the round trip across two browser profiles; the viewer's data is unchanged until they copy.
   - `polish.py`: 16 checks covering hints, arrow undo and redo, read-as, closest position, and the locked nav.
-  - The other 101 checks still pass. One of them (`flow.py`) now leaves the note field before checking the store.
+  - The other 81 checks still pass. One of them (`flow.py`) now leaves the note field before checking the store.
 
