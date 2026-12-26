@@ -1,6 +1,6 @@
 # T03a: Curated kit tags
 
-**Where:** WebStorm · **Agent:** Claude · **Status:** imported (Dec 15, as T04 step 1). **Human review still to do**
+**Where:** WebStorm · **Agent:** Claude · **Status:** automated audit updates applied Dec 26; human review still to do
 
 ## What's there now
 - **Source:** `data/champion_tags.json`: 29 tags on 173 champions. Edit this file, never the generated one.
@@ -9,10 +9,12 @@
 - **Left out:** the source's "relations" (beats, pairs with), which are opinion too. One points to a tag that doesn't exist.
 
 ## How to review
-1. Work down the table. These 60 champions make up 86% of all picks in the data, with 195 core tags between them.
+1. Work down the table. These 60 champions make up 86% of all picks in the data, with 192 core tags between them.
 2. Fix mistakes in `data/champion_tags.json`.
 3. Add `"reviewed": true` next to the champion's `"name"`. The app stops showing "haven't been reviewed yet".
 4. Run `pnpm import-tags`, then `pnpm test`.
+
+The Dec 26 automated audit corrected assignments and added clear minor mechanics; no champion was marked reviewed. Alex's manual check remains pending.
 
 ## Check these first
 - **The ten champions below** had no core tag, and now have the suggested ones.
@@ -32,7 +34,7 @@ Applied Dec 15, not reviewed. Each was already a minor tag; to undo one, change 
 | Zaahen | Scaling*, Frontline* | Sustained fighter whose stacks and revive pay off in long fights |
 | Kled | Hard engage (E R), Early game* | His ultimate is a team charge, and he wants a lane lead |
 | Swain | Zone control (R), Frontline* | Drains and holds ground in the middle of a fight |
-| Garen | Tank shred (R), Frontline* | Durable, with a true-damage finisher |
+| Garen | Tank shred (E R), Frontline* | Durable, with a true-damage finisher |
 | Urgot | Early game*, Frontline* | Lane strength, then a durable body |
 | Udyr | Early game*, Frontline* | Early tempo, then a durable body |
 | Illaoi | Zone control (R), Split push* | Wins ground she has set up, best in a side lane |
@@ -47,7 +49,7 @@ Letters are the abilities behind the tag (P = passive). \* = opinion.
 | Rumble | 467 | Zone control (R), Waveclear*, Early game* | |
 | Ezreal | 413 | Global ult (R), Poke* | |
 | Corki | 403 | Waveclear*, Poke* | |
-| Azir | 394 | AoE CC (R), Disengage (R), Zone control (W R), Waveclear*, Siege (W)*, Scaling* | |
+| Azir | 394 | AoE CC (R), Disengage (R), Zone control (W R), Waveclear*, Scaling* | |
 | Alistar | 384 | Hard engage (Q W), AoE CC (Q), Disengage (Q W), CC immunity (R), Frontline* | |
 | Rell | 380 | Hard engage (W R), AoE CC (W R), Frontline* | |
 | Rakan | 378 | Hard engage (W R), AoE CC (W R), Dash (W E), Dash-reliant (W E)*, Enabler (E) | |
@@ -56,14 +58,14 @@ Letters are the abilities behind the tag (P = passive). \* = opinion.
 | Varus | 350 | Pick threat (R), Poke*, Tank shred (W) | |
 | Vi | 344 | Hard engage (Q R), Pick threat (R), Point-and-click CC (R) | |
 | Wukong | 334 | Hard engage (E R), AoE CC (R) | |
-| Nautilus | 308 | Hard engage (Q R), Pick threat (Q), Point-and-click CC (R), Early game*, Frontline* | |
+| Nautilus | 308 | Hard engage (Q R), Pick threat (Q), Point-and-click CC (P R), Early game*, Frontline* | |
 | Ryze | 308 | Point-and-click CC (W), Global presence (R), Waveclear*, Scaling* | |
 | K'Sante | 304 | Dash (W E R), Frontline* | |
 | Pantheon | 297 | Point-and-click CC (W), Global presence (R), Early game* | |
 | Sion | 295 | Hard engage (R), Waveclear*, Split push*, Frontline* | |
 | Aurora | 283 | Dash (W E R) | |
 | Kai'Sa | 282 | Scaling* | |
-| Sejuani | 279 | Hard engage (Q R), Point-and-click CC (E), AoE CC (R), Frontline* | |
+| Sejuani | 279 | Hard engage (Q R), Point-and-click CC (E), Frontline* | |
 | Jayce | 272 | Waveclear*, Siege*, Poke*, Early game* | |
 | Ahri | 265 | Pick threat (E), Dash (R) | |
 | Jhin | 264 | Pick threat (W) | |
@@ -80,14 +82,14 @@ Letters are the abilities behind the tag (P = passive). \* = opinion.
 | Galio | 206 | Hard engage (E R), AoE CC (W R), Global presence (R), Frontline* | |
 | Jarvan IV | 206 | Hard engage (E Q R), Dash-reliant (E Q)*, Early game* | |
 | Gnar | 205 | AoE CC (R), Early game* | |
-| Bard | 203 | Pick threat (Q), AoE CC (R), Disengage (R), Global presence (E), Early game* | |
+| Bard | 203 | Pick threat (Q), AoE CC (R), Disengage (R), Early game* | |
 | Lucian | 200 | Early game* | |
 | Miss Fortune | 198 | Zone control (R) | |
 | Ashe | 187 | Hard engage (R), Pick threat (R), Global ult (R), Poke* | |
 | Xayah | 180 | Untargetable (R), Waveclear* | |
 | Yunara | 175 | Scaling* | |
-| Annie | 165 | Hard engage (R), Point-and-click CC (P), AoE CC (R), Burst* | |
-| Maokai | 161 | Hard engage (W R), Point-and-click CC (W), AoE CC (Q R), Disengage (R), Frontline* | |
+| Annie | 165 | Hard engage (R), Point-and-click CC (Q), AoE CC (R), Burst* | |
+| Maokai | 161 | Hard engage (W R), Point-and-click CC (W), AoE CC (Q R), Disengage (Q R), Frontline* | |
 | Jax | 158 | Anti-auto (E), Split push*, Scaling* | |
 | Aatrox | 157 | AoE CC (Q), Early game* | |
 | Sivir | 156 | CC immunity (E), Waveclear*, Enabler (R) | |

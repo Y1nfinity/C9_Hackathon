@@ -4,6 +4,7 @@ import { BUILT_IN_TAGS, KIT, KIT_TAGS, kitTagsFor } from "./tags";
 
 const leagues = import.meta.glob<LeagueBundle>("../../public/bundles/leagues/*.json", { eager: true, import: "default" });
 const index = import.meta.glob<BundleIndex>("../../public/bundles/index.json", { eager: true, import: "default" });
+const kitTag = (champion: string, id: string) => KIT.champions[champion]?.tags.find((tag) => tag.id === id);
 
 describe("curated kit tags", () => {
   it("covers every champion in the stats bundles, spelled the same way", () => {
@@ -30,6 +31,61 @@ describe("curated kit tags", () => {
       c.tags.filter((t) => facts.has(t.id) && !t.via?.length).map((t) => `${name}: ${t.id}`),
     );
     expect(missing).toEqual([]);
+  });
+
+  it("corrects audited assignments and ability slots", () => {
+    expect(kitTag("Azir", "siege")).toBeUndefined();
+    expect(kitTag("Bard", "global_presence")).toBeUndefined();
+    expect(kitTag("Bard", "dash")).toMatchObject({ via: ["E"] });
+    expect(kitTag("Kindred", "tank_shred")).toBeUndefined();
+    expect(kitTag("Lissandra", "aoe_cc")).toMatchObject({ via: ["W"] });
+    expect(kitTag("Morgana", "point_click_cc")).toBeUndefined();
+    expect(kitTag("Neeko", "stealth")).toMatchObject({ via: ["W"] });
+    expect(kitTag("Sejuani", "aoe_cc")).toBeUndefined();
+    expect(kitTag("Annie", "point_click_cc")).toMatchObject({ via: ["Q"] });
+    expect(kitTag("Nautilus", "point_click_cc")).toMatchObject({ via: ["P", "R"] });
+  });
+
+  it("includes clear non-AoE mechanics without promoting conditional AoE CC", () => {
+    const expectedTags = [
+      ["Annie", "enabler", false, ["E"]],
+      ["Camille", "dash", true, ["E", "R"]],
+      ["Darius", "antidash", false, ["E"]],
+      ["Draven", "antidash", false, ["E"]],
+      ["Garen", "tank_shred", true, ["E", "R"]],
+      ["Gnar", "tank_shred", false, ["W"]],
+      ["Gragas", "tank_shred", false, ["W"]],
+      ["Jinx", "zone_control", false, ["E"]],
+      ["K'Sante", "isolate", false, ["R"]],
+      ["Lillia", "global_ult", false, ["E", "R"]],
+      ["Maokai", "antidash", false, ["Q"]],
+      ["Maokai", "disengage", true, ["Q", "R"]],
+      ["Maokai", "tank_shred", false, ["Q"]],
+      ["Milio", "antidash", false, ["Q"]],
+      ["Nasus", "tank_shred", false, ["E", "R"]],
+      ["Nidalee", "enabler", false, ["E"]],
+      ["Rell", "enabler", false, ["E"]],
+      ["Rell", "tank_shred", false, ["E"]],
+      ["Rumble", "tank_shred", false, ["E"]],
+      ["Shen", "tank_shred", false, ["Q"]],
+      ["Sion", "tank_shred", false, ["W"]],
+      ["Skarner", "tank_shred", false, ["P", "Q"]],
+      ["Trundle", "anti_auto", false, ["Q"]],
+      ["Udyr", "tank_shred", false, ["Q", "R"]],
+      ["Urgot", "tank_shred", false, ["P"]],
+      ["Viego", "untargetable", false, ["P"]],
+      ["Xayah", "disengage", false, ["E"]],
+      ["Yorick", "tank_shred", false, ["E", "R"]],
+      ["Zaahen", "dash", false, ["E", "R"]],
+      ["Zac", "tank_shred", false, ["W"]],
+    ] as const;
+
+    for (const [champion, id, core, via] of expectedTags) {
+      expect(kitTag(champion, id), `${champion}: ${id}`).toMatchObject({ core, via });
+    }
+
+    expect(kitTag("Anivia", "aoe_cc")).toBeUndefined();
+    expect(kitTag("Darius", "aoe_cc")).toBeUndefined();
   });
 
   it("has no id or label that clashes with another built-in tag", () => {

@@ -28,7 +28,7 @@ Data: GRID series data for LCK, LEC, LTA and LCS (1,697 games). Only aggregate s
 
 - **DataGrip:** explored the GRID files in DuckDB before writing the pipeline. That's where we found that GRID drops skipped bans and renumbers the remaining actions, which would have shifted the draft step in 13 games. The SQL in `pipeline/sql/` runs both in DataGrip and in the Python pipeline.
 - **PyCharm:** the Python pipeline (draft alignment, role inference, stats bundles; 34 tests). The data has no role field, so roles are inferred from what each player did in the first five minutes.
-- **WebStorm:** the web app and the draft engine (183 engine tests on draft order, Fearless, First Selection, playbooks and live mode; 115 web tests), one branch and pull request per task.
+- **WebStorm:** the web app and the draft engine (183 engine tests on draft order, Fearless, First Selection, playbooks and live mode; 117 web tests), one branch and pull request per task.
 - **Junie:** planned and built the first version of the Lab. **[Alex: add what Junie did in the later sessions you ran, e.g. the kit-tag review or write-up updates.]**
 - **[Alex]** Your own workflow in the IDEs: run configurations, Git and PR flow, debugging, reviewing agent changes.
 
