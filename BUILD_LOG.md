@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Deployed to Vercel
+
+- **Agent:** Claude (claude.ai over the desktop bridge)
+- **Asked for:** a `vercel.json` the services import accepts, then applying the tldraw hobby key and checking the deploy
+- **Did:** one-service `vercel.json` (the static web app; the pipeline runs offline and isn't deployed). Alex set `VITE_TLDRAW_LICENSE_KEY` in Vercel and deployed to https://draftgraph.vercel.app. Demo link added to the README and Devpost text
+- **Checks:** `vercel build` locally in services mode; the key's signature checked offline with tldraw 4.5.12's own LicenseManager (valid on `draftgraph.vercel.app` and `www.`, refused elsewhere, expires 2027-12-27); on the live site the canvas stays up past the 5 s cutoff, the watermark shows, the example loads, Lab, Planner and Scouting render, and the console has no errors (one orange tldraw note about an unknown licence flag, which tldraw says is harmless)
+- **Needed fixing by hand:** the first services commit had no `vercel.json` in it (a chained command stopped early); caught before the import and fixed in the next commit
+
 ### 2026-12-26: Plainer copy, and a brand
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t15-voice-brand`

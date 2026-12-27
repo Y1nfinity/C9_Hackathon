@@ -2,7 +2,7 @@
 
 A draft preparation tool for League of Legends coaches playing under Fearless rules. Built for the Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026, Category 2 (LoL Macro Scouting & Draft Management System).
 
-**Demo:** _link after deploy_ · **Video:** _link after upload_ · Methods and data: [METHODOLOGY.md](METHODOLOGY.md)
+**Demo:** [draftgraph.vercel.app](https://draftgraph.vercel.app) · **Video:** _link after upload_ · Methods and data: [METHODOLOGY.md](METHODOLOGY.md)
 
 Under Fearless, every champion picked in a series is gone for the games after it, so a Bo5 is planned as a whole. DraftGraph has four parts:
 

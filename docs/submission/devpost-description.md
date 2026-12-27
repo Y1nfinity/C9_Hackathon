@@ -9,6 +9,8 @@ thoroughly JetBrains tools were used, so that part has to be in your words and t
 
 Draft preparation for League of Legends coaches under Fearless rules.
 
+Try it: https://draftgraph.vercel.app (no sign-in; press "Load the example" for a worked Bo3). Code: https://github.com/Y1nfinity/C9_Hackathon
+
 Fearless means a champion picked in game 1 can't be picked again in the series, so by game 4 of a Bo5 both teams have lost 30 or more champions. Coaches plan the series as a whole: a tree of "if they do this, we do that" for each game, kept in spreadsheets and on whiteboards, and redone between games with little time. DraftGraph puts that work in one place, from the night before to the review afterwards.
 
 ### What it does

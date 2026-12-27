@@ -59,7 +59,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T05 | Planner: series setup, game entry, Fearless budget, side/pick-order advisor, JSON export/import | WebStorm | built Dec 21 on `t05-planner-series`; needs Alex's try-out and a PR |
 | T06 | Planner: Promote containers to a playbook, React Flow tree, templates | WebStorm | built Dec 21 on `t05-planner-series` (same PR as T05) |
 | T07 | Live draft mode: engine fix for followed plans, `live.ts`, frozen plan, keyboard screen | WebStorm | built Dec 21 on `t07-live-draft`; needs Alex's try-out and a PR |
-| T08 | Deploy, first-run example, demo video, write-ups, submit | all | prepared Dec 21 on `t08-ship` (example, deploy config, write-up drafts); deploy, video and submission left for Alex (see the spec) |
+| T08 | Deploy, first-run example, demo video, write-ups, submit | all | prepared Dec 21 on `t08-ship` (example, deploy config, write-up drafts); deployed Dec 26 at https://draftgraph.vercel.app (tldraw hobby key, valid to 2027-12-27); video and submission left for Alex |
 | T10 | Opponent scouting report: one page per team, into the Lab, notes | WebStorm | built Dec 24 on `t10-scouting`; needs Alex's try-out and a PR |
 | T11 | Draft-state readouts: top tier open, enemy options by role, counterpicks left | WebStorm | built Dec 24 on `t11-readouts`; needs Alex's try-out and a PR |
 | T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | built Dec 24 on `t12-review`; needs Alex's try-out and a PR |
@@ -87,7 +87,6 @@ Details live in `.agents/skills/grid-data` and `draft-rules`. The short version:
 - **JetBrains use is the thinnest part of the story.** Judges score how thoroughly JetBrains tools were used, and most sessions in `BUILD_LOG.md` ran Claude outside the IDE. Before Jan 9, consider doing the remaining work (T03a review fixes, polish) with Junie or Air inside WebStorm, committing `.junie`, and recording a short clip of it for the video.
 - **T03a CC immunity:** agree whether short unstoppable windows and displacement-only immunity qualify; Zaahen's brief R immunity was left untagged pending that rule.
 - tldraw: stay on 4.5.12 for the hackathon, or upgrade to 5.x? The T04 spec assumes we stay.
-- tldraw hobby key vs 100-day trial key for the deployed demo.
 - Live mode in the demo video, or only the night-before prep story?
 
 ## Session protocol
