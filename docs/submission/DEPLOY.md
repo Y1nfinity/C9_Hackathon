@@ -15,7 +15,7 @@ Vercel builds the production site from `main`, and every merge to `main` redeplo
 1. Sign in at vercel.com with GitHub. The free Hobby plan is enough; it's for non-commercial use, which a hackathon entry is.
 2. **Add New → Project → Import** `Y1nfinity/C9_Hackathon`. Allow the Vercel GitHub app access to that repository when asked.
 3. **Project Name: `draftgraph`.** The name becomes the address: `draftgraph.vercel.app`. If it's taken, Vercel adds a suffix; pick another name, such as `draftgraph-c9`.
-4. Framework Preset: **Other**. Root Directory: the repo root (`./`). Leave the build settings alone: `vercel.json` sets them (pnpm install, `pnpm build`, output `apps/web/dist`), and Node 22 comes from `package.json`.
+4. Root Directory: the repo root (`./`). Leave the build settings alone: `vercel.json` sets them, and Node 22 comes from `package.json`. Vercel's import screen detects the Python folder and asks for a services config; `vercel.json` already has one with a single service, `web` (pnpm install, `pnpm build`, output `apps/web/dist`), and one catch-all rewrite to it. The pipeline is deliberately not a service: it's a local batch job over the licensed data, and its aggregate output is already committed under `apps/web/public/bundles`.
 5. **Deploy.** The first deploy has no tldraw key yet, so the Lab won't work in production. That's expected: this step only claims the address and proves the build.
 6. Check **Settings → Domains** shows `draftgraph.vercel.app`.
 
