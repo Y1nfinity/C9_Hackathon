@@ -1,5 +1,5 @@
 import type { CompTag, PickRead, Reading, TeamRead } from "@c9/engine";
-import { continuations, draftKey, fearlessLockouts, seriesLockouts, slotLabel, snapshotOfReading, toBoard, versionsOf } from "@c9/engine";
+import { continuations, draftKey, fearlessLockouts, maxGames, pressureChampions, seriesLockouts, slotLabel, snapshotOfReading, toBoard, versionsOf } from "@c9/engine";
 import type { Container, Drafter, FearlessMode, SeriesPlan, Side, Token } from "@c9/model";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { type Editor, useValue } from "tldraw";
@@ -8,6 +8,8 @@ import { loadTeam, useBundles } from "../data/bundles";
 import { useNav } from "../nav";
 import { useTeam } from "../planner/common";
 import { DraftState } from "../readouts/DraftState";
+import { PressureList } from "../readouts/PressureList";
+import { pressureFacts, pressureSource } from "../readouts/pressureFacts";
 import { draftStateFacts } from "../readouts/stateFacts";
 import { useDraftStore } from "../store/draftStore";
 import { ChampionPicker } from "./ChampionPicker";
@@ -133,12 +135,22 @@ interface ReadingProps {
 function ContainerDraftState({ reading }: { reading: Reading }) {
   const { league } = useLeague();
   const them = useTeam(reading.resolved.teams.them);
+  const ours = useTeam(reading.resolved.teams.us);
+  const series = useDraftStore((s) => (reading.container.readAs ? s.seriesPlans[reading.container.readAs.seriesId] : undefined));
   const facts = useMemo(() => (league ? draftStateFacts(league, them) : undefined), [league, them]);
   const snapshot = useMemo(() => (facts ? snapshotOfReading(reading, facts.usualRole) : undefined), [reading, facts]);
+  // Read as a game of a series, the Fearless cost counts the games that may follow it.
+  const context = useMemo(() => {
+    if (!league) return undefined;
+    const game = reading.container.readAs?.gameNumber;
+    return { league, ours, theirs: them, fearless: series?.fearless ?? "full", gamesAfter: series && game ? Math.max(0, maxGames(series.format) - game) : 0 } as const;
+  }, [league, ours, them, series, reading.container.readAs?.gameNumber]);
+  const pressures = useMemo(() => (context && snapshot ? pressureChampions(snapshot, pressureFacts(context)) : []), [context, snapshot]);
   if (!facts || !snapshot) return null;
   return (
     <Section title="Draft state">
       <DraftState snapshot={snapshot} facts={facts} />
+      {context && <PressureList pressures={pressures} source={pressureSource(context)} />}
     </Section>
   );
 }

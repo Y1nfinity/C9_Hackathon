@@ -1,5 +1,5 @@
 import type { Board, ChampionId, Container, InkLink, Line, Piece, Playbook, SeriesGamePlan, SeriesPlan, TagEdits, Token } from "@c9/model";
-import { applyAction, branchesOf, clearBoard, createTag, deleteTag, DRAFT_ORDER, EMPTY_TAG_EDITS, maxGames, renameTag, seriesLockouts, setChampionTag, setTagHidden, undoLast, withSeriesLocks } from "@c9/engine";
+import { applyAction, branchesOf, clearBoard, setSketchAction, createTag, deleteTag, DRAFT_ORDER, EMPTY_TAG_EDITS, maxGames, renameTag, seriesLockouts, setChampionTag, setTagHidden, undoLast, withSeriesLocks } from "@c9/engine";
 import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -54,6 +54,8 @@ interface DraftState extends PersistedDraftState {
   /** Enter the next step of a game's draft. `null` skips a ban. */
   playGame(seriesId: string, gameNumber: number, champion: ChampionId | null): boolean;
   undoGame(seriesId: string, gameNumber: number): void;
+  /** Change a step already entered. Refused, with the reason, if it breaks a rule (a champion used twice, a Fearless-locked pick). */
+  replaceGameStep(seriesId: string, gameNumber: number, step: number, champion: ChampionId | null): boolean;
   clearGame(seriesId: string, gameNumber: number): void;
   dismissGameMessage(): void;
   /** Make a playbook the plan for its game, replacing any earlier one. */
@@ -285,6 +287,21 @@ export const useDraftStore = create<DraftState>()(
           ...withGame(s, seriesId, gameNumber, (g) => ({ ...g, result: res.board })),
           gameMessage: warning ? { seriesId, gameNumber, kind: "warning", text: `${warning.champion} is already locked by Fearless for both teams.` } : null,
         }));
+        return true;
+      },
+      replaceGameStep(seriesId, gameNumber, step, champion) {
+        const plan = getState().seriesPlans[seriesId];
+        const game = plan?.games.find((g) => g.gameNumber === gameNumber);
+        const say = (text: string) => setState({ gameMessage: { seriesId, gameNumber, kind: "error", text } });
+        const slot = DRAFT_ORDER[step - 1];
+        if (!plan || !game?.result || !slot || !game.result.actions.some((a) => a.step === step)) return false;
+        const board: Board = { ...game.result, lockedOut: seriesLockouts(plan, gameNumber).lockedOut };
+        const res = setSketchAction(board, { step, drafter: slot.drafter, type: slot.type, champion });
+        if (!res.ok) {
+          say(res.error.message);
+          return false;
+        }
+        setState((s) => ({ ...withGame(s, seriesId, gameNumber, (g) => ({ ...g, result: res.board })), gameMessage: null }));
         return true;
       },
       undoGame(seriesId, gameNumber) {

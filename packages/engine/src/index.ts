@@ -47,3 +47,5 @@ export type { GameReview, MoveOutcome, ReviewedMove } from "./review";
 export type { Broke, Closeness, LivePlan } from "./live";
 export { counterpicksLeft, enemyOptions, filledSteps, nextStep, POOL_MIN_GAMES, snapshotOfBoard, snapshotOfReading, topTierOpen } from "./readouts";
 export type { Counterpicks, DraftSnapshot, EnemyOptions, GoneReason, PoolPlayer, Taken, TopTier } from "./readouts";
+export { COMFORT_GAMES, planRisk, PLAYER_MIN_GAMES, PRESSURE_LIMIT, pressureChampions, SCARCE_AT } from "./pressure";
+export type { Pressure, PressureChampion, PressureFacts, PressurePair, PressurePlan, PressureReason } from "./pressure";

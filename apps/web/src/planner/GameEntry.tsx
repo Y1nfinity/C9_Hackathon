@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { DRAFT_ORDER, type SeriesLocks, slotLabel } from "@c9/engine";
 import type { Drafter, GameOutcome, SeriesGamePlan, SeriesPlan, Side } from "@c9/model";
 import { ChampionPicker } from "../lab/ChampionPicker";
@@ -27,6 +28,12 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
   const ours = (drafter: Drafter) => drafter === game.drafter;
   const shown = message && message.seriesId === plan.id && message.gameNumber === game.gameNumber ? message : null;
   const play = (champion: string | null) => playGame(plan.id, game.gameNumber, champion);
+  const replaceGameStep = useDraftStore((s) => s.replaceGameStep);
+  // A filled slot can be changed in place; the rest of the draft is checked again.
+  const [editing, setEditing] = useState<number | null>(null);
+  const editSlot = editing ? DRAFT_ORDER[editing - 1] : undefined;
+  const editWas = editing ? actions[editing - 1]?.champion : undefined;
+  const change = (champion: string | null) => editing && replaceGameStep(plan.id, game.gameNumber, editing, champion) && setEditing(null);
 
   // An earlier game edited after this one was entered can leave picks here that Fearless now forbids.
   const nowLocked = actions.filter((a) => a.type === "pick" && a.champion && locks.lockedOut[ours(a.drafter) ? "us" : "them"].includes(a.champion));
@@ -82,21 +89,45 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
               const colour = !party || !game.side ? "" : party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
               const isNext = next?.step === step && ready;
               return (
-                <div
+                <button
+                  type="button"
                   key={step}
-                  className={`entry-slot entry-${party} entry-${colour}${isNext ? " entry-next" : ""}`}
-                  title={`${slotLabel(step)}${party ? `, ${party === "us" ? "ours" : "theirs"}` : ""}`}
+                  disabled={!action}
+                  aria-pressed={editing === step}
+                  className={`entry-slot entry-${party} entry-${colour}${isNext ? " entry-next" : ""}${editing === step ? " entry-editing" : ""}`}
+                  title={`${slotLabel(step)}${party ? `, ${party === "us" ? "ours" : "theirs"}` : ""}${action ? ". Click to change it" : ""}`}
+                  onClick={() => setEditing(editing === step ? null : step)}
                 >
                   <span className="entry-label">{slotLabel(step).replace(" ban ", "")}</span>
                   {action ? action.champion ? <Champ name={action.champion} size={30} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
-                </div>
+                </button>
               );
             })}
           </div>
         ))}
       </div>
 
-      {!ready ? (
+      {editing && editSlot ? (
+        <div className="entry-input">
+          <ChampionPicker
+            key={`edit-${editing}`}
+            label={`Change ${slotLabel(editing)}: ${ours(editSlot.drafter) ? "our" : "their"} ${editSlot.type} (was ${editWas ?? "no ban"})`}
+            value=""
+            clearAfter
+            onPick={(champion) => champion && change(champion)}
+          />
+          <div className="panel-actions-inline">
+            {editSlot.type === "ban" && (
+              <button type="button" className="panel-button" onClick={() => change(null)}>
+                No ban
+              </button>
+            )}
+            <button type="button" className="panel-button" onClick={() => setEditing(null)}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : !ready ? (
         <p className="panel-hint">Choose our side and pick order to enter the draft.</p>
       ) : next ? (
         <div className="entry-input">

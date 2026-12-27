@@ -1,4 +1,8 @@
-import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
+import { applyAction, closestPositions, DRAFT_ORDER, type LivePlan, livePlan, maxGames, pressureChampions, seriesLockouts, setSketchAction, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
+import { PressureList } from "../readouts/PressureList";
+import { pressureFacts, pressureSource } from "../readouts/pressureFacts";
+import { sketchFromDraft } from "../lab/sketchFromDraft";
+import { labEditor, useNav } from "../nav";
 import { DraftState } from "../readouts/DraftState";
 import { draftStateFacts } from "../readouts/stateFacts";
 import type { Board, Branch, PlannedToken, SeriesGamePlan, SeriesPlan } from "@c9/model";
@@ -46,6 +50,9 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   const inputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
   const [pick, setPick] = useState(0);
+  /** A filled step being changed, or null for the next step. */
+  const [editing, setEditing] = useState<number | null>(null);
+  const replaceGameStep = useDraftStore((s) => s.replaceGameStep);
 
   const locks = useMemo(() => seriesLockouts(plan, game.gameNumber).lockedOut, [plan, game.gameNumber]);
   const board = useMemo<Board>(
@@ -66,20 +73,57 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   const snapshot = useMemo(() => (stateFacts ? snapshotOfBoard(board, stateFacts.usualRole) : undefined), [board, stateFacts]);
 
   // Unavailable for the team on the clock: used this game, or a pick Fearless takes from them.
+  const slot = editing ? DRAFT_ORDER[editing - 1] : next;
+  const slotOurs = slot ? slot.drafter === game.drafter : false;
   const unavailable = useMemo(() => {
-    const keys = new Set(actions.flatMap((a) => (a.champion ? [championKey(a.champion)] : [])));
-    if (next?.type === "pick") for (const c of locks[ourTurn ? "us" : "them"]) keys.add(championKey(c));
+    const keys = new Set(actions.flatMap((a) => (a.champion && a.step !== editing ? [championKey(a.champion)] : [])));
+    if (slot?.type === "pick") for (const c of locks[slotOurs ? "us" : "them"]) keys.add(championKey(c));
     return keys;
-  }, [actions, next, locks, ourTurn]);
+  }, [actions, slot, locks, slotOurs, editing]);
   const matches = matchChampions(text, names, unavailable);
+
+  // Pressure: open champions where the next move matters most, with the reasons and their counts.
+  const pressureContext = useMemo(
+    () => (league ? { league, ours, theirs: opponent, fearless: plan.fearless, gamesAfter: Math.max(0, maxGames(plan.format) - game.gameNumber) } : undefined),
+    [league, ours, opponent, plan.fearless, plan.format, game.gameNumber],
+  );
+  const facts = useMemo(() => (pressureContext ? pressureFacts(pressureContext) : undefined), [pressureContext]);
+  const pressures = useMemo(
+    () => (facts && snapshot ? pressureChampions(snapshot, facts, branches.length > 0 ? { branches, board } : undefined) : []),
+    [facts, snapshot, branches, board],
+  );
+
+  // What if: the highlighted match, played into the slot on the clock (or the one being changed), without entering it.
+  const candidate = text.trim() ? (matches[pick] ?? matches[0]) : undefined;
+  const preview = useMemo(() => {
+    if (!candidate || !slot) return undefined;
+    const action = { step: slot.step, drafter: slot.drafter, type: slot.type, champion: candidate.name };
+    const res = editing ? setSketchAction(board, action) : applyAction(board, action);
+    if (!res.ok) return { champion: candidate.name, error: res.error.message };
+    const after = branches.length > 0 ? livePlan(branches, res.board) : undefined;
+    const then = facts && stateFacts ? pressureChampions(snapshotOfBoard(res.board, stateFacts.usualRole), facts, branches.length > 0 ? { branches, board: res.board } : undefined, 3) : [];
+    return { champion: candidate.name, ...(live && after ? { diff: planDiff(live, after) } : {}), then: then.map((p) => p.champion) };
+  }, [candidate, slot, editing, board, branches, live, facts, stateFacts]);
 
   useEffect(() => inputRef.current?.focus(), [actions.length]);
 
   const apply = (champion: string | null) => {
-    if (playGame(plan.id, game.gameNumber, champion)) {
+    const done = editing ? replaceGameStep(plan.id, game.gameNumber, editing, champion) : playGame(plan.id, game.gameNumber, champion);
+    if (done) {
       setText("");
       setPick(0);
+      setEditing(null);
     }
+  };
+  const tryChampion = (champion: string) => {
+    setText(champion);
+    setPick(0);
+    inputRef.current?.focus();
+  };
+  const sketch = () => {
+    const editor = labEditor();
+    const id = editor ? sketchFromDraft(editor, plan, game, board) : undefined;
+    if (id) useNav.getState().showInLab(id);
   };
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -92,13 +136,14 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
       setPick((p) => (p + (e.shiftKey ? matches.length - 1 : 1)) % matches.length);
     } else if (text === "" && e.key === " ") {
       e.preventDefault();
-      if (next?.type === "ban") apply(null);
-    } else if (text === "" && e.key === "Backspace") {
+      if (slot?.type === "ban") apply(null);
+    } else if (text === "" && e.key === "Backspace" && !editing) {
       e.preventDefault();
       undoGame(plan.id, game.gameNumber);
     } else if (e.key === "Escape") {
       setText("");
       setPick(0);
+      setEditing(null);
     }
   };
 
@@ -140,24 +185,34 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
           const colour = party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
           const gap = s.step === 7 || s.step === 13 || s.step === 17;
           return (
-            <div
+            <button
+              type="button"
               key={s.step}
-              className={`live-slot entry-${colour} entry-${party}${next?.step === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
-              title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}`}
+              disabled={!a}
+              aria-pressed={editing === s.step}
+              className={`live-slot entry-${colour} entry-${party}${(editing ?? next?.step) === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
+              title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}${a ? ". Click to change it" : ""}`}
+              onClick={() => {
+                setEditing(editing === s.step ? null : s.step);
+                setText("");
+                inputRef.current?.focus();
+              }}
             >
               <span className="entry-label">{slotLabel(s.step).replace(" ban ", "")}</span>
               {a ? a.champion ? <Champ name={a.champion} size={34} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
-            </div>
+            </button>
           );
         })}
       </div>
 
       <div className="live-body">
         <section className="live-col live-entry" aria-label="Enter the draft">
-          {next ? (
+          {slot ? (
             <>
               <label className="live-on-clock" htmlFor="live-input">
-                {slotLabel(next.step)}: <b className={ourTurn ? "live-ours" : "live-theirs"}>{ourTurn ? "our" : "their"} {next.type}</b>
+                {editing ? "Change " : ""}
+                {slotLabel(slot.step)}: <b className={slotOurs ? "live-ours" : "live-theirs"}>{slotOurs ? "our" : "their"} {slot.type}</b>
+                {editing && <span className="muted"> (was {actions[editing - 1]?.champion ?? "no ban"}). Esc cancels</span>}
               </label>
               <input
                 id="live-input"
@@ -182,6 +237,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
                   </li>
                 ))}
               </ul>
+              {preview && !(shown && preview.error) && <WhatIf preview={preview} slotText={`${slotOurs ? "we" : "they"} ${slot.type} ${preview.champion} at ${slotLabel(slot.step)}`} nameOf={nameOf} />}
               <p className="live-keys">
                 <kbd>Enter</kbd> applies, <kbd>Tab</kbd> goes to the next match. In an empty field, <kbd>Space</kbd> skips a ban and <kbd>Backspace</kbd> undoes.
               </p>
@@ -228,6 +284,9 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
           ) : live.offPlan ? (
             <div className="live-off">
               <p className="live-off-banner">Off plan</p>
+              <button type="button" className="panel-button" onClick={sketch}>
+                Sketch from here
+              </button>
               <p className="panel-hint">Off the plan. Closest prepared positions:</p>
               {closest.length === 0 ? (
                 <p className="no-data">None share a move with this draft.</p>
@@ -296,6 +355,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
               </ul>
             </details>
           )}
+          {pressureContext && <PressureList pressures={pressures} source={pressureSource(pressureContext)} nameOf={nameOf} onTry={tryChampion} compact />}
         </section>
 
         <section className="live-col live-fearless" aria-label="Our champions left">
@@ -341,5 +401,53 @@ function Variations({ branches, pending, nameOf }: { branches: Branch[]; pending
         ))}
       </ul>
     </>
+  );
+}
+
+interface PlanDiff {
+  /** Positions the move would make current, when that changes. */
+  moves: string[];
+  breaks: string[];
+  blocks: string[];
+  starts: string[];
+}
+
+/** What a move changes in the playbook: where the draft would stand, what breaks, what it sets off. */
+function planDiff(now: LivePlan, after: LivePlan): PlanDiff {
+  const ids = (bs: readonly { id: string }[]) => new Set(bs.map((b) => b.id));
+  const nowCurrent = ids(now.current);
+  const broken = ids(now.match.broken);
+  const blocked = new Set(now.blocked.map((b) => b.branchId));
+  const live = ids(now.match.live);
+  const moved = after.current.some((b) => !nowCurrent.has(b.id)) || after.current.length !== now.current.length;
+  return {
+    moves: moved ? after.current.map((b) => b.id) : [],
+    breaks: after.match.broken.filter((b) => !broken.has(b.id)).map((b) => b.id),
+    blocks: after.blocked.filter((b) => !blocked.has(b.branchId)).map((b) => b.branchId),
+    starts: after.match.live.filter((b) => !live.has(b.id) && b.parentId !== null).map((b) => b.id),
+  };
+}
+
+function WhatIf({ preview, slotText, nameOf }: { preview: { champion: string; error?: string; diff?: PlanDiff; then?: string[] }; slotText: string; nameOf: (id: string) => string }) {
+  const names = (xs: string[]) => xs.map(nameOf).join(", ");
+  const { diff } = preview;
+  const quiet = diff && diff.moves.length + diff.breaks.length + diff.blocks.length + diff.starts.length === 0;
+  return (
+    <div className="live-whatif" aria-live="polite">
+      <p className="list-title">What if {slotText}?</p>
+      {preview.error ? (
+        <p className="field-note">{preview.error}</p>
+      ) : (
+        <ul className="plain">
+          {diff && diff.starts.length > 0 && <li>Sets off {names(diff.starts)}</li>}
+          {diff && diff.moves.length > 0 && <li>Position becomes {names(diff.moves)}</li>}
+          {diff && diff.breaks.length > 0 && <li className="panel-warn">Breaks {names(diff.breaks)}</li>}
+          {diff && diff.blocks.length > 0 && <li className="panel-warn">Rules out a planned move in {names(diff.blocks)}</li>}
+          {quiet && <li className="muted">The plan stays where it is.</li>}
+          {preview.then && preview.then.length > 0 && <li className="muted">Pressure after it: {preview.then.join(", ")}</li>}
+        </ul>
+      )}
+      <p className="muted">Nothing is entered until you press Enter.</p>
+    </div>
   );
 }

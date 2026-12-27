@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Live improvising: pressure, what if, change a step, sketch from here
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t19-live-pressure` (from `t17-saving-quiet`)
+- **Asked for:** make the tool help with improvising in a live draft without restricting it, and notice when a champion is becoming volatile
+- **Did:** `engine/pressure.ts`: open champions where the next move matters most, each with reasons and counts: the plan (positions that break or lose a planned move if they take it at their next turn, isolated by comparing against the same draft with that turn going to nobody in particular), a player with an open role who plays it (2+ games), a pair with a champion that side picked (team pairs before league pairs), one of the last 3 or fewer champions with a tag a side lacks (hard engage, frontline, disengage, waveclear, for its open roles), flex across a side's open roles, and the Fearless cost of one of our 5+ game picks when games may follow. Ordered by what the plan rides on, then kinds of reason, then presence; no score. Shown in the live draft (click a champion to preview it) and in each container's Draft state in the Lab. What if: the highlighted match is previewed in the slot on the clock (position change, breaks, lost planned moves, what it sets off, pressure after) and nothing is entered until Enter. Any entered step can be changed by clicking its slot, in the live strip and the Planner grid; the engine's step replacement rechecks the rules and refuses with the reason. Sketch from here (off plan) copies the draft into a container on a new plan, read as that game of the series
+- **Checks:** 196 engine tests (13 new) and 131 web tests (4 new); new `check/pressure.py` (20 browser checks); all 11 browser suites pass (187 checks), including live mode fitting 1366x768; typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing; review caught a hover-to-highlight on the match list that let a resting mouse change what Enter would enter (typing "Vi" entered Anivia; removed), ranking by reason count putting Shen (two 2-game players, flex counted twice) above Orianna whose loss breaks the plan (plan first, flex for both sides now one reason), "costs a planned move" being wrong when the move is theirs ("rules out"), and a refusal shown twice (error and preview)
+
 ### 2026-12-26: Plans, the worked example as a plan, and a tutorial
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t17-saving-quiet`
