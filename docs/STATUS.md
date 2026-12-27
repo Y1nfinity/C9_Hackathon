@@ -65,6 +65,7 @@ Work top to bottom. Each task has a spec in `docs/tasks/`. One task per agent se
 | T12 | Post-series review: draft against playbook, grade, notes carried forward | WebStorm | built Dec 24 on `t12-review`; needs Alex's try-out and a PR |
 | T13 | Sharing a series read-only, and polish of the hero flow | WebStorm | built Dec 24 on `t13-polish` with a design pass (`docs/design.md`); needs Alex's try-out and a PR |
 | T17 | Safer local saving (save state, failed-write handling, backup reminder, keep-data request) and quieter controls | WebStorm | built Dec 26 on `t17-saving-quiet`; needs Alex's try-out |
+| T18 | Plans: several Lab canvases (switch, new, rename, duplicate, delete), the worked example as a plan with its series, a tutorial plan, an empty-plan card | WebStorm | built Dec 26 on `t17-saving-quiet` (same branch); needs Alex's try-out |
 
 Schedule: T10 by Dec 28 · T11 by Dec 31 · T12 by Jan 4 · T13 by Jan 8 · ship Jan 9-11 (submit Jan 11). Cut from the end: T13, then T12.
 

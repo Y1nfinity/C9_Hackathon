@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { wasDismissed } from "./FirstRun";
 import { useDraftStore } from "./store/draftStore";
 
@@ -12,7 +12,7 @@ const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
     title: "Sketch a plan",
     body: (
       <>
-        Drag champions onto the canvas and press <kbd>C</kbd> to draw a container around them. An arrow between containers means "if this happens". To turn a container into a game plan, use <b>Promote to a playbook</b> in the Reading tab.
+        Drag champions onto the canvas and press <kbd>C</kbd> to draw a container around them. An arrow between containers means "if this happens". To turn a container into a game plan, use <b>Promote to a playbook</b> in the Reading tab. The plan menu at the top left keeps separate plans and has a tutorial.
       </>
     ),
   },
@@ -49,8 +49,21 @@ function remember(id: HintId) {
   }
 }
 
+const DISMISSED_EVENT = "draftgraph-hint-dismissed";
+
+/** Dismiss a hint from elsewhere (opening the tutorial covers the Lab's). */
+export function dismissHint(id: HintId): void {
+  remember(id);
+  window.dispatchEvent(new CustomEvent(DISMISSED_EVENT, { detail: id }));
+}
+
 export function FirstUseHint({ id, floating = false }: { id: HintId; floating?: boolean }) {
   const [seen, setSeen] = useState(() => storage()?.getItem(KEY(id)) === "1");
+  useEffect(() => {
+    const onDismiss = (e: Event) => (e as CustomEvent<HintId>).detail === id && setSeen(true);
+    window.addEventListener(DISMISSED_EVENT, onDismiss);
+    return () => window.removeEventListener(DISMISSED_EVENT, onDismiss);
+  }, [id]);
   // The Lab's hint waits for the first-run offer to be dealt with.
   const firstRunOpen = useDraftStore((s) => id === "lab" && Object.keys(s.containers).length === 0 && Object.keys(s.seriesPlans).length === 0) && !wasDismissed();
   if (seen || firstRunOpen) return null;

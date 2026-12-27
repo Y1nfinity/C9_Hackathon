@@ -794,3 +794,39 @@ kbd { font: 600 var(--t-xs) var(--font-ui); border: 1px solid var(--line); borde
   .app-header { flex-wrap: wrap; gap: var(--s-sm) var(--s-lg); padding: var(--s-sm) var(--s-lg); }
   .app-nav button { padding: var(--s-xs) var(--s-md); }
 }
+
+/* Plans: the switcher at the top left of the canvas, and the card on an empty plan. */
+.plan-bar { pointer-events: all; display: flex; align-items: center; gap: var(--s-sm); margin: var(--s-md); }
+.plan-current {
+  display: inline-flex; align-items: center; gap: var(--s-sm); max-width: 320px; min-height: 34px;
+  padding: var(--s-xs) var(--s-lg); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink);
+  font: 700 var(--t-lg) var(--font-board);
+}
+.plan-current:hover { border-color: var(--blue); }
+.plan-current-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-caret { color: var(--ink-2); font-size: var(--t-sm); }
+.plan-menu {
+  inset: auto; top: 104px; left: var(--s-md); margin: 0; width: min(340px, calc(100vw - 2 * var(--s-md)));
+  padding: var(--s-lg); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink);
+  box-shadow: var(--shadow-2); display: none; flex-direction: column; gap: var(--s-md); font-size: var(--t-base);
+}
+.plan-menu:popover-open { display: flex; }
+.plan-menu h2, .plan-menu p { margin: 0; }
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); max-height: 40vh; overflow: auto; }
+.plan-list button { width: 100%; display: flex; justify-content: space-between; gap: var(--s-md); text-align: left; border: 1px solid transparent; background: none; border-radius: var(--r-md); padding: var(--s-sm) var(--s-md); }
+.plan-list button:hover { background: var(--paper); }
+.plan-list button[aria-current="true"] { background: var(--blue-tint); border-color: #c5d6f4; }
+.plan-list span { color: var(--ink-2); font-size: var(--t-md); white-space: nowrap; }
+.plan-this, .plan-starters { display: grid; gap: var(--s-sm); padding-top: var(--s-md); border-top: 1px solid var(--line-soft); }
+.empty-plan {
+  pointer-events: all; position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); width: min(460px, calc(100% - 32px));
+  display: grid; gap: var(--s-md); padding: var(--s-xl) var(--s-2xl); background: var(--panel); border: 1px solid var(--line);
+  border-top: 4px solid var(--marker); border-radius: var(--r-lg); font-size: var(--t-base);
+}
+.empty-plan h2 { margin: 0; font: 800 var(--title-md) var(--font-display); }
+.empty-plan p { margin: 0; line-height: 1.45; }
+.overview-plan { display: grid; gap: var(--s-xs); margin-top: var(--s-md); }
+.overview-plan .list-title { margin: 0; }
+/* The Lab's first-use hint sits under the plan bar. */
+.lab-canvas .hint-floating { top: 60px; }
+.plan-bar .panel-button { white-space: nowrap; min-height: 34px; }

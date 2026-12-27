@@ -62,5 +62,8 @@ shape geometry and zoom with the canvas.
 - **Hints don't cover controls.** First-use hints are inline strips, except in the Lab, where one
   floats in the empty top-left corner of the canvas.
 - **Check at 1366x768.** Live mode must not scroll at that size (`check/live.py`).
-- **tldraw matches the app** through its `--tl-color-*` variables (see the end of `styles.css`);
-  unused tldraw UI (the page menu) is hidden.
+- **tldraw matches the app** through its `--tl-color-*` variables (see the end of `styles.css`).
+  tldraw's page menu is replaced by the plan bar: a plan is a page, named and managed in our UI.
+- **No blank canvas without a next step.** An empty plan shows a card: how to start, the tutorial
+  and the worked example. The tutorial teaches on the canvas itself (numbered notes, each above
+  containers to try the step on) rather than in a tour that covers the work.

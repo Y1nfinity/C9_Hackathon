@@ -1,18 +1,20 @@
 import type { Editor, TLFrameShape } from "tldraw";
 import { continueFrom, createContainer, type TokenInput } from "../lab/labActions";
+import { createPlan } from "../lab/plans";
 import { CONTAINER_W } from "../lab/shapes/ContainerShapeUtil";
 import { newId, useDraftStore } from "../store/draftStore";
 import { layoutOrder, remapSeries, type SharePack } from "./pack";
 
 // "Copy into my workspace": the only path from a share into the coach's own data, and only when
-// they ask. Containers are drawn fresh to the right of their canvas (new ids, so nothing of theirs
-// is overwritten), then the series and playbooks are saved pointing at them.
+// they ask. Containers are drawn fresh on a plan of their own (new ids, so nothing of theirs is
+// overwritten), then the series and playbooks are saved pointing at them.
 
 const COLUMN = CONTAINER_W + 260;
 const ROW = 460;
 
 /** Returns the new series id, or undefined when the Lab isn't ready. */
 export function copyIntoWorkspace(editor: Editor, pack: SharePack): string | undefined {
+  createPlan(editor, `Shared: ${pack.series.name || "a shared series"}`);
   const bounds = editor.getCurrentPageBounds();
   const x0 = bounds ? bounds.maxX + 300 : 0;
   const y0 = bounds ? bounds.y : 0;

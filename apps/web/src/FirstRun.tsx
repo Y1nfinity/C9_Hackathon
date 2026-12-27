@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { DraftStrip } from "./brand/DraftStrip";
 import { LegalNote } from "./LegalNote";
 import { useNav } from "./nav";
+import { addTutorialPlan, EXAMPLE_PLAN } from "./lab/starters";
+import { renamePlan } from "./lab/plans";
 import { importAll } from "./planner/backup";
 import { useDraftStore } from "./store/draftStore";
 import { requestPersistence } from "./store/saveStatus";
@@ -43,6 +45,12 @@ export function FirstRun() {
   useEffect(() => useDraftStore.persist.onFinishHydration(() => setHydrated(true)), []);
   if (!hydrated || !empty || closed || !editor) return null;
 
+  const finish = () => {
+    dismiss();
+    setClosed(true);
+    useNav.getState().closeFirstRun();
+  };
+
   const load = async () => {
     requestPersistence();
     setState("loading");
@@ -50,8 +58,8 @@ export function FirstRun() {
       const res = await fetch(`${import.meta.env.BASE_URL}example/draftgraph-example.json`, { signal: AbortSignal.timeout(EXAMPLE_TIMEOUT_MS) });
       if (!res.ok) throw new Error(String(res.status));
       importAll(await res.text());
-      dismiss();
-      setClosed(true);
+      renamePlan(editor, editor.getCurrentPageId(), EXAMPLE_PLAN);
+      finish();
     } catch (err) {
       console.warn("The example couldn't be loaded.", err);
       setState("failed");
@@ -66,6 +74,7 @@ export function FirstRun() {
         Load a worked example: Cloud9 against Team Liquid in a Bo3 under Full Fearless. Game 1 won, game 2 lost, and a playbook sketched for the deciding game 3.
       </p>
       <p className="panel-hint">The draft ideas are made up; every number comes from real 2025-26 matches.</p>
+      <p>Or learn the moves first: a tutorial plan puts each step on a note beside containers to try it on.</p>
       {state === "failed" && <p className="field-note">The example couldn't be loaded. You can still start from an empty canvas.</p>}
       <div className="panel-actions-inline">
         <button type="button" className="panel-button panel-button-strong" disabled={state === "loading"} onClick={load}>
@@ -76,8 +85,18 @@ export function FirstRun() {
           className="panel-button"
           onClick={() => {
             requestPersistence();
-            dismiss();
-            setClosed(true);
+            addTutorialPlan(editor, true);
+            finish();
+          }}
+        >
+          Show me how
+        </button>
+        <button
+          type="button"
+          className="link"
+          onClick={() => {
+            requestPersistence();
+            finish();
           }}
         >
           Start empty

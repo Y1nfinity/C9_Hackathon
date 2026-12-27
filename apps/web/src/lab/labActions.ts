@@ -327,11 +327,21 @@ const obstacles = (editor: Editor): Box[] =>
     .filter((s) => s.parentId === editor.getCurrentPageId() && s.type !== "arrow" && s.type !== "draw")
     .flatMap((s) => editor.getShapePageBounds(s) ?? []);
 
+// Ids are unique across plans, so these look on every page: a playbook or a reading can point at
+// a container on a plan that isn't open.
+const allShapes = (editor: Editor) => editor.store.query.records("shape").get();
+
 export const shapeOfContainer = (editor: Editor, containerId: string): TLFrameShape | undefined =>
-  editor.getCurrentPageShapes().find((s): s is TLFrameShape => isContainer(s) && s.meta.containerId === containerId);
+  allShapes(editor).find((s): s is TLFrameShape => isContainer(s) && s.meta.containerId === containerId);
 
 const shapeOfToken = (editor: Editor, tokenId: string) =>
-  editor.getCurrentPageShapes().find((s): s is ChampionTokenShape => isToken(s) && s.props.tokenId === tokenId);
+  allShapes(editor).find((s): s is ChampionTokenShape => isToken(s) && s.props.tokenId === tokenId);
+
+/** Open the plan a shape is on, if it isn't the open one. */
+function openPlanOf(editor: Editor, shape: TLShape): void {
+  const page = editor.getAncestorPageId(shape);
+  if (page && page !== editor.getCurrentPageId()) editor.setCurrentPage(page);
+}
 
 /** Turn versions into containers of their own, each continuing from the one being read. */
 export function splitVersions(editor: Editor, reading: Reading, versions: readonly Version[]): void {
@@ -429,11 +439,14 @@ export function addFromOutside(editor: Editor, items: readonly TokenInput[]): TL
 export function showContainer(editor: Editor, containerId: string): void {
   const shape = shapeOfContainer(editor, containerId);
   if (!shape) return;
+  openPlanOf(editor, shape);
   editor.select(shape.id);
   editor.zoomToSelectionIfOffscreen(80, { animation: { duration: 200 } });
 }
 
 export function showLine(editor: Editor, lineId: string): void {
-  const arrow = editor.getCurrentPageShapes().find((s) => s.type === "arrow" && s.meta.lineId === lineId);
-  if (arrow) editor.select(arrow.id);
+  const arrow = allShapes(editor).find((s) => s.type === "arrow" && s.meta.lineId === lineId);
+  if (!arrow) return;
+  openPlanOf(editor, arrow);
+  editor.select(arrow.id);
 }

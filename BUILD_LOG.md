@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Plans, the worked example as a plan, and a tutorial
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t17-saving-quiet`
+- **Asked for:** a way to keep several plans and jump between them or start one as it comes up; bring back the pre-built example; a tutorial so a blank Lab isn't a dead end
+- **Did:** The T13 design pass had hidden tldraw's page menu, which was the only way to add pages. A plan is now a page again, behind our own plan bar at the top left: switch, New plan, rename, duplicate, delete (undo brings it back; the last plan can't go). The sync already read every page; the jump-to helpers only searched the open one, so Show in Lab, Reading and line links now find a container on any plan and open it. Reading lists this plan's containers and then each other plan's. A shared series copies onto a plan of its own. The worked example comes back as a plan (from the plan menu or the empty-plan card) with its series in the Planner, so Planner, live draft and Review can be tried. The tutorial is a plan of six numbered notes, each above containers to try the step on (drop, label, box up, branch, promote, plans); it dismisses the Lab hint it repeats. The first-run offer gains "Show me how". Every empty plan shows a card with how to start, the tutorial and the example
+- **Checks:** 183 engine and 127 web tests (3 new for plan names); new `check/plans.py` (22 browser checks: tutorial contents, example plan with its series, Reading across plans, Show in Lab across plans, new/empty card/rename/duplicate/delete/undo, reload, last plan kept); `share.py` checks the copy lands on its own plan; all 10 browser suites pass (167 checks); typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing; review caught the empty practice container covering step 4's note (rows now spaced by container height), the plan menu's name field keeping "Page 1" after a rename, the tutorial branch inheriting a second mid (its opening now holds only bans, like the example's), and three older checks that used the removed Reading-tab example button
+
 ### 2026-12-26: Safer local saving, and quieter controls
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t17-saving-quiet`

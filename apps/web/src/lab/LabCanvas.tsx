@@ -37,6 +37,7 @@ import { Comparison } from "./Comparison";
 import { touchedBy } from "./ink";
 import { addTokens, containerOf, memoryOf, showContainer } from "./labActions";
 import { LabelBar } from "./LabelBar";
+import { EmptyPlan, PlanBar } from "./PlanBar";
 import { dropRemoved, type Placed, type PlacedArrow, syncLab } from "./labSync";
 import { CHAMPION_DRAG } from "./Palette";
 import { PIECE_DRAG } from "./PiecesPanel";
@@ -66,7 +67,14 @@ const overrides: TLUiOverrides = {
 };
 
 const components: TLComponents = {
-  InFrontOfTheCanvas: LabelBar,
+  InFrontOfTheCanvas: () => (
+    <>
+      <LabelBar />
+      <EmptyPlan />
+    </>
+  ),
+  // Top left: the plan switcher in place of tldraw's page menu (a plan is a page).
+  MenuPanel: PlanBar,
   OnTheCanvas: CanvasNotes,
   Toolbar: () => (
     <DefaultToolbar>
@@ -81,8 +89,6 @@ const components: TLComponents = {
     </DefaultToolbar>
   ),
   StylePanel: LabStylePanel,
-  // One page is all the Lab uses: tldraw's page menu would only add a control to ignore.
-  PageMenu: null,
 };
 
 /** Colours and sizes only matter for ink, arrows, text and notes, so stay out of the way otherwise. */

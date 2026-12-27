@@ -63,7 +63,8 @@ function ink(editor: Editor, container: TLFrameShape, from: [number, number], to
   });
 }
 
-export function loadExample(editor: Editor): void {
+/** Draw the example containers right of whatever is on the page. Returns them, or [] if drawing failed. */
+export function loadExample(editor: Editor): TLFrameShape[] {
   const page = editor.getCurrentPageBounds();
   const x = page ? page.maxX + 200 : 0;
   const y = page ? page.y : 0;
@@ -74,7 +75,7 @@ export function loadExample(editor: Editor): void {
   const orianna = createContainer(editor, ORIANNA, { x: right, y });
   const gone = createContainer(editor, NO_ORIANNA, { x: right, y: y + 450 });
   const dive = createContainer(editor, DIVE, { x, y: y + 640 });
-  if (!opening || !orianna || !gone || !dive) return;
+  if (!opening || !orianna || !gone || !dive) return [];
   continueFrom(editor, opening, orianna, { kind: "open-at", champion: "Orianna", step: 7 });
   continueFrom(editor, opening, gone, { kind: "banned", champion: "Orianna", by: "them" });
   ink(editor, orianna, [1, 1], [1, 2]);
@@ -88,4 +89,5 @@ export function loadExample(editor: Editor): void {
   editor.select(...made);
   editor.zoomToSelection({ animation: { duration: 300 } });
   editor.selectNone();
+  return [opening, orianna, gone, dive];
 }

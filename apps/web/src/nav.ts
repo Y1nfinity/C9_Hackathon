@@ -20,6 +20,8 @@ interface NavState {
   editor: Editor | null;
   /** The team the Scouting view shows. */
   scoutTeamId: string | null;
+  /** The first-run offer was answered this visit (it also remembers that in the browser). */
+  firstRunClosed: boolean;
   /** A game the Planner should open, after a Promote from the Lab. */
   plannerTarget: { seriesId: string; gameNumber: number; openPlaybook: boolean } | null;
   go(view: View): void;
@@ -32,6 +34,7 @@ interface NavState {
   closeShared(error?: string): void;
   focused(): void;
   setEditor(editor: Editor | null): void;
+  closeFirstRun(): void;
 }
 
 export const useNav = create<NavState>((set) => ({
@@ -43,6 +46,7 @@ export const useNav = create<NavState>((set) => ({
   editor: null,
   plannerTarget: null,
   scoutTeamId: null,
+  firstRunClosed: false,
   go: (view) => set({ view }),
   openInPlanner: (seriesId, gameNumber, openPlaybook) => {
     useDraftStore.getState().selectSeries(seriesId);
@@ -56,6 +60,7 @@ export const useNav = create<NavState>((set) => ({
   closeShared: (error) => set({ shared: null, shareError: error ?? null }),
   focused: () => set({ focusContainerId: null, focusShapeIds: null }),
   setEditor: (editor) => set({ editor }),
+  closeFirstRun: () => set({ firstRunClosed: true }),
 }));
 
 export const labEditor = (): Editor | null => useNav.getState().editor;

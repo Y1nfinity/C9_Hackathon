@@ -11,7 +11,7 @@ import { DraftState } from "../readouts/DraftState";
 import { draftStateFacts } from "../readouts/stateFacts";
 import { useDraftStore } from "../store/draftStore";
 import { ChampionPicker } from "./ChampionPicker";
-import { loadExample } from "./example";
+import { containerPlans } from "./plans";
 import { boardToContainer, changeContainer, containerOf, openAsBoard, shapeOfContainer, showContainer, showLine, showTokens, splitVersions } from "./labActions";
 import { LineEditor } from "./LineEditor";
 import { MatchData } from "./MatchData";
@@ -71,46 +71,53 @@ export function ReadingPanel({ editor }: { editor: Editor }) {
 
 function Overview({ editor, readings, selected }: { editor: Editor; readings: Map<string, Reading>; selected: string[] }) {
   const compare = useDraftStore((s) => s.compare);
+  // Which plan each container is on, kept as a string so moving shapes doesn't re-render this.
+  const where = new Map<string, string>(JSON.parse(useValue("container plans", () => JSON.stringify([...containerPlans(editor)]), [editor])) as [string, string][]);
+  const current = useValue("current plan", () => editor.getCurrentPageId(), [editor]);
+  const pages = useValue("plan names", () => editor.getPages().map((p) => ({ id: p.id as string, name: p.name })), [editor]);
   const all = [...readings.values()];
+  const here = all.filter((r) => (where.get(r.container.id) ?? current) === current);
+  const elsewhere = pages.filter((p) => p.id !== current).map((p) => ({ ...p, readings: all.filter((r) => where.get(r.container.id) === p.id) })).filter((p) => p.readings.length > 0);
+
+  const item = (r: Reading) => (
+    <li key={r.container.id}>
+      <button type="button" onClick={() => showContainer(editor, r.container.id)}>
+        <b>{r.container.name}</b>
+        <span>
+          {statusText(r)}
+          {r.status === "read" && r.problems.length > 0 && <em>, {r.problems.length} to check</em>}
+        </span>
+      </button>
+    </li>
+  );
+
   return (
     <div className="panel-body">
-      {all.length === 0 ? (
-        <p className="panel-hint">
-          Press C and drag around some champions to make a container. Each container is read as one draft.
-        </p>
+      {selected.length > 1 ? (
+        <>
+          <h2 className="panel-title">{selected.length} containers selected</h2>
+          <button type="button" className="panel-button" disabled={selected.length > 4} onClick={() => compare(selected)}>
+            {selected.length > 4 ? "Select 2 to 4 to compare" : "Compare side by side"}
+          </button>
+          <Promote ids={selected} />
+        </>
       ) : (
         <>
-          <h2 className="panel-title">{selected.length > 1 ? `${selected.length} containers selected` : "All containers"}</h2>
-          {selected.length > 1 ? (
-            <>
-              <button type="button" className="panel-button" disabled={selected.length > 4} onClick={() => compare(selected)}>
-                {selected.length > 4 ? "Select 2 to 4 to compare" : "Compare side by side"}
-              </button>
-              <Promote ids={selected} />
-            </>
-          ) : (
-            <p className="panel-hint">Click one to read it, or shift-click two to four on the canvas to compare them.</p>
-          )}
-          <ul className="overview">
-            {all.map((r) => (
-              <li key={r.container.id}>
-                <button type="button" onClick={() => showContainer(editor, r.container.id)}>
-                  <b>{r.container.name}</b>
-                  <span>
-                    {statusText(r)}
-                    {r.status === "read" && r.problems.length > 0 && <em>, {r.problems.length} to check</em>}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <h2 className="panel-title">This plan</h2>
+          <p className="panel-hint">
+            {here.length === 0
+              ? "Press C and drag around some champions to make a container. Each container is read as one draft."
+              : "Click one to read it, or shift-click two to four on the canvas to compare them."}
+          </p>
         </>
       )}
-      {all.length === 0 && (
-        <button type="button" className="panel-button panel-button-quiet" onClick={() => loadExample(editor)}>
-          Add the example canvas
-        </button>
-      )}
+      {here.length > 0 && <ul className="overview">{here.map(item)}</ul>}
+      {elsewhere.map((p) => (
+        <section key={p.id} className="overview-plan" aria-label={`Containers on ${p.name}`}>
+          <h3 className="list-title">On {p.name}</h3>
+          <ul className="overview">{p.readings.map(item)}</ul>
+        </section>
+      ))}
     </div>
   );
 }
