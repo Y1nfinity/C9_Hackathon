@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-27: Pressure made compact; T17-T19 finalized on main
+
+- **Agent:** Claude (claude.ai over the desktop bridge)
+- **Asked for:** less text in the pressure list; drop the counters idea; finalize the product as it stands
+- **Did:** Pressure is now a row of champion icons, each with one short tag (breaks 1 line, in the plan, both mids, pair with Xayah, last hard engage, flex, Fearless cost) and a +N for its other reasons. In the live draft a tap previews the champion and the what-if box lists every reason; in the Lab a tap opens them. A pro-answers counter stat was started in the pipeline and dropped at Alex's call before anything was written to the bundles. README updated for plans, the tutorial, pressure and backups. `t17-saving-quiet` and `t19-live-pressure` fast-forwarded into `main`
+- **Checks:** 196 engine, 132 web and 34 pipeline tests; all 11 browser suites (189 checks); typecheck clean; no high redline findings across the app and engine
+- **Needed fixing by hand:** nothing; review renamed two unclear tags ("breaks 1 of plan", "plan move")
+
 ### 2026-12-26: Live improvising: pressure, what if, change a step, sketch from here
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t19-live-pressure` (from `t17-saving-quiet`)

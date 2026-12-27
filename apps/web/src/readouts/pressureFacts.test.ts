@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Evidence, LeagueBundle, TeamBundle } from "../data/bundles";
 import { NEED_TAGS, pressureFacts, pressureSource, rolesOf } from "./pressureFacts";
-import { reasonText } from "./PressureList";
+import { reasonText, shortTag } from "./PressureList";
 
 const ev = (k: number, n: number): Evidence => ({ value: n === 0 ? null : k / n, k, n, lowEvidence: n < 5 });
 const c = (champion: string, roles: Record<string, Evidence>, tags: string[] = []) => ({ champion, tags, roles, presence: ev(30, 74), pickRate: ev(0, 74), banRate: ev(0, 74), winRate: ev(0, 0) });
@@ -65,5 +65,23 @@ describe("reason text", () => {
     expect(reasonText({ kind: "flex", sides: ["them"], roles: ["top", "jungle", "support"] })).toBe("flex for them: top, jungle and support");
     expect(reasonText({ kind: "flex", sides: ["us", "them"], roles: ["top", "support"] })).toBe("flex for both teams: top and support");
     expect(reasonText({ kind: "spend", player: "Loki", games: 6, gamesAfter: 1 })).toBe("spends Loki's 6-game pick, 1 game may follow");
+  });
+});
+
+describe("short tag", () => {
+  const p = (reasons: Parameters<typeof shortTag>[0]["reasons"]) => ({ champion: "X", openFor: { us: true, them: true }, reasons });
+  it("leads with the plan, then the strongest of the rest", () => {
+    expect(shortTag(p([{ kind: "player", side: "us", player: "Loki", role: "mid", games: 6 }, { kind: "plan", breaks: ["b"], blocks: [], of: 3 }]))).toBe("breaks 1 line");
+    expect(shortTag(p([{ kind: "plan", breaks: [], blocks: ["c"], of: 3 }]))).toBe("in the plan");
+    expect(
+      shortTag(
+        p([
+          { kind: "player", side: "us", player: "Loki", role: "mid", games: 6 },
+          { kind: "player", side: "them", player: "Quid", role: "mid", games: 3 },
+        ]),
+      ),
+    ).toBe("both mids");
+    expect(shortTag(p([{ kind: "flex", sides: ["us"], roles: ["top", "mid"] }, { kind: "scarce", side: "us", tag: "hard_engage", label: "Hard engage", left: 1 }]))).toBe("last hard engage");
+    expect(shortTag(p([{ kind: "flex", sides: ["us"], roles: ["top", "mid"] }, { kind: "spend", player: "Loki", games: 6, gamesAfter: 1 }]))).toBe("flex");
   });
 });

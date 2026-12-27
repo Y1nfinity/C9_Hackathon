@@ -30,50 +30,68 @@ export function reasonText(r: PressureReason, nameOf: (branchId: string) => stri
   }
 }
 
+/** The one reason shown beside the icon: what the plan rides on first, then the strongest of the rest. */
+export function shortTag(p: Pressure): string {
+  const by = <K extends PressureReason["kind"]>(k: K) => p.reasons.filter((r): r is Extract<PressureReason, { kind: K }> => r.kind === k);
+  const plan = by("plan")[0];
+  if (plan) return plan.breaks.length > 0 ? `breaks ${plan.breaks.length} ${plan.breaks.length === 1 ? "line" : "lines"}` : "in the plan";
+  const players = by("player");
+  const [a, b] = players;
+  if (a && b && a.role === b.role) return `both ${a.role}s`;
+  if (by("pair")[0]) return `pair with ${by("pair")[0]?.with}`;
+  const scarce = by("scarce")[0];
+  if (scarce) return scarce.left === 1 ? `last ${scarce.label.toLowerCase()}` : `${scarce.left} ${scarce.label.toLowerCase()} left`;
+  if (a) return `${whose(a.side)} ${a.role}`;
+  if (by("flex")[0]) return "flex";
+  return "Fearless cost";
+}
+
 interface Props {
   pressures: readonly Pressure[];
   source: string;
   nameOf?: (branchId: string) => string;
-  /** Preview a move with this champion (live draft). */
+  /** Preview a move with this champion (live draft); its reasons then show in the preview. */
   onTry?: (champion: string) => void;
-  compact?: boolean;
 }
 
-export function PressureList({ pressures, source, nameOf, onTry, compact = false }: Props) {
+export function PressureList({ pressures, source, nameOf, onTry }: Props) {
   return (
-    <div className={`pressure${compact ? " pressure-compact" : ""}`}>
-      <p className="list-title" title={`Sorted by how many reasons apply, then how much of the plan rides on it, then league presence. Counts from ${source}.`}>
+    <div className="pressure">
+      <p className="list-title" title={`Open champions where the next move matters most. Sorted by what the plan rides on, then how many kinds of reason apply, then league presence. Counts from ${source}.`}>
         Pressure
       </p>
       {pressures.length === 0 ? (
-        <p className="no-data">No open champion has two reasons or more yet.</p>
+        <p className="no-data">Nothing stands out yet.</p>
       ) : (
-        <ul className="pressure-list">
+        <ul className="pressure-row">
           {pressures.map((p) => {
-            const only = p.openFor.us && !p.openFor.them ? "only we can pick it" : !p.openFor.us && p.openFor.them ? "only they can pick it" : null;
-            const head = (
+            const more = p.reasons.length - 1;
+            const label = (
               <>
-                <Champ name={p.champion} size={compact ? 22 : 24} />
-                <b>{p.champion}</b>
-                {only && <span className="muted"> {only}</span>}
+                <Champ name={p.champion} size={28} />
+                <span className="pressure-tag">
+                  {shortTag(p)}
+                  {more > 0 && <span className="muted"> +{more}</span>}
+                </span>
               </>
             );
+            const why = p.reasons.map((r) => reasonText(r, nameOf)).join("\n");
             return (
               <li key={p.champion}>
                 {onTry ? (
-                  <button type="button" className="pressure-name" title={`See what ${p.champion} would do next`} onClick={() => onTry(p.champion)}>
-                    {head}
+                  <button type="button" className="pressure-chip" title={`${p.champion}\n${why}`} aria-label={`${p.champion}: ${shortTag(p)}. Preview it`} onClick={() => onTry(p.champion)}>
+                    {label}
                   </button>
                 ) : (
-                  <span className="pressure-name">{head}</span>
+                  <details className="pressure-chip">
+                    <summary title={p.champion} aria-label={`${p.champion}: ${shortTag(p)}. Show the reasons`}>{label}</summary>
+                    <ul className="pressure-reasons">
+                      {p.reasons.map((r) => (
+                        <li key={`${r.kind}-${"side" in r ? r.side : "sides" in r ? r.sides.join() : ""}`}>{reasonText(r, nameOf)}</li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
-                <ul className="pressure-reasons">
-                  {p.reasons.map((r) => (
-                    <li key={`${r.kind}-${"side" in r ? r.side : "sides" in r ? r.sides.join() : ""}`} className={r.kind === "plan" ? "pressure-plan" : undefined}>
-                      {reasonText(r, nameOf)}
-                    </li>
-                  ))}
-                </ul>
               </li>
             );
           })}

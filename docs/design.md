@@ -64,8 +64,8 @@ shape geometry and zoom with the canvas.
 - **Check at 1366x768.** Live mode must not scroll at that size (`check/live.py`).
 - **tldraw matches the app** through its `--tl-color-*` variables (see the end of `styles.css`).
   tldraw's page menu is replaced by the plan bar: a plan is a page, named and managed in our UI.
-- **Pressure is reasons, not a score.** Each pressure champion lists why, in words, with the
-  count behind each reason. The order is stated in the list's tooltip: what the plan rides on,
+- **Pressure is reasons, not a score.** The row shows each champion with one short tag (its main
+  reason) and a count of the others; tapping it shows every reason in words with its count. The order is stated in the list's tooltip: what the plan rides on,
   then kinds of reason, then presence. A reason with thin data is left out, not weighted down.
 - **Previews never write.** The live draft's what-if shows a move's effect while the coach types;
   only Enter enters it. Nothing that follows the mouse may change what Enter does.

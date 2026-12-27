@@ -1,5 +1,5 @@
 import { applyAction, closestPositions, DRAFT_ORDER, type LivePlan, livePlan, maxGames, pressureChampions, seriesLockouts, setSketchAction, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
-import { PressureList } from "../readouts/PressureList";
+import { PressureList, reasonText } from "../readouts/PressureList";
 import { pressureFacts, pressureSource } from "../readouts/pressureFacts";
 import { sketchFromDraft } from "../lab/sketchFromDraft";
 import { labEditor, useNav } from "../nav";
@@ -237,7 +237,14 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
                   </li>
                 ))}
               </ul>
-              {preview && !(shown && preview.error) && <WhatIf preview={preview} slotText={`${slotOurs ? "we" : "they"} ${slot.type} ${preview.champion} at ${slotLabel(slot.step)}`} nameOf={nameOf} />}
+              {preview && !(shown && preview.error) && (
+                <WhatIf
+                  preview={preview}
+                  slotText={`${slotOurs ? "we" : "they"} ${slot.type} ${preview.champion} at ${slotLabel(slot.step)}`}
+                  nameOf={nameOf}
+                  why={pressures.find((x) => x.champion === preview.champion)?.reasons.map((x) => reasonText(x, nameOf)) ?? []}
+                />
+              )}
               <p className="live-keys">
                 <kbd>Enter</kbd> applies, <kbd>Tab</kbd> goes to the next match. In an empty field, <kbd>Space</kbd> skips a ban and <kbd>Backspace</kbd> undoes.
               </p>
@@ -355,7 +362,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
               </ul>
             </details>
           )}
-          {pressureContext && <PressureList pressures={pressures} source={pressureSource(pressureContext)} nameOf={nameOf} onTry={tryChampion} compact />}
+          {pressureContext && <PressureList pressures={pressures} source={pressureSource(pressureContext)} nameOf={nameOf} onTry={tryChampion} />}
         </section>
 
         <section className="live-col live-fearless" aria-label="Our champions left">
@@ -428,7 +435,7 @@ function planDiff(now: LivePlan, after: LivePlan): PlanDiff {
   };
 }
 
-function WhatIf({ preview, slotText, nameOf }: { preview: { champion: string; error?: string; diff?: PlanDiff; then?: string[] }; slotText: string; nameOf: (id: string) => string }) {
+function WhatIf({ preview, slotText, nameOf, why }: { preview: { champion: string; error?: string; diff?: PlanDiff; then?: string[] }; slotText: string; nameOf: (id: string) => string; why: string[] }) {
   const names = (xs: string[]) => xs.map(nameOf).join(", ");
   const { diff } = preview;
   const quiet = diff && diff.moves.length + diff.breaks.length + diff.blocks.length + diff.starts.length === 0;
@@ -446,6 +453,16 @@ function WhatIf({ preview, slotText, nameOf }: { preview: { champion: string; er
           {quiet && <li className="muted">The plan stays where it is.</li>}
           {preview.then && preview.then.length > 0 && <li className="muted">Pressure after it: {preview.then.join(", ")}</li>}
         </ul>
+      )}
+      {why.length > 0 && (
+        <>
+          <p className="list-title">Why {preview.champion} is under pressure</p>
+          <ul className="plain pressure-why">
+            {why.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </>
       )}
       <p className="muted">Nothing is entered until you press Enter.</p>
     </div>

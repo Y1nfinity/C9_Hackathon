@@ -831,15 +831,19 @@ kbd { font: 600 var(--t-xs) var(--font-ui); border: 1px solid var(--line); borde
 .lab-canvas .hint-floating { top: 60px; }
 .plan-bar .panel-button { white-space: nowrap; min-height: 34px; }
 
-/* Pressure: open champions where the next move matters most, with reasons in words. */
+/* Pressure: a row of champions, each with one short tag; the reasons show on tap. */
 .pressure { display: grid; gap: var(--s-sm); margin-top: var(--s-lg); }
 .pressure .list-title { margin: 0; cursor: help; }
-.pressure-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-md); }
-.pressure-name { display: inline-flex; align-items: center; gap: var(--s-sm); border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: left; }
-button.pressure-name:hover b { color: var(--blue); text-decoration: underline; }
-.pressure-reasons { list-style: none; margin: var(--s-2xs) 0 0; padding: 0 0 0 32px; display: grid; gap: 1px; font-size: var(--t-md); color: var(--ink-2); }
-.pressure-reasons .pressure-plan { color: var(--ink); font-weight: var(--w-strong); }
-.pressure-compact .pressure-reasons { font-size: var(--t-sm); }
+.pressure-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-sm); }
+.pressure-row > li:has(details[open]) { flex-basis: 100%; }
+.pressure-chip { display: grid; justify-items: center; gap: var(--s-2xs); width: 88px; padding: var(--s-xs); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); font: inherit; color: var(--ink); text-align: center; }
+button.pressure-chip:hover, details.pressure-chip summary:hover { border-color: var(--blue); }
+details.pressure-chip { width: auto; justify-items: stretch; }
+details.pressure-chip summary { display: grid; justify-items: center; gap: var(--s-2xs); width: 80px; list-style: none; cursor: pointer; }
+details.pressure-chip summary::-webkit-details-marker { display: none; }
+.pressure-tag { font-size: var(--t-sm); line-height: 1.2; color: var(--ink-2); }
+.pressure-reasons { list-style: none; margin: var(--s-xs) 0 0; padding: 0; display: grid; gap: 1px; font-size: var(--t-md); color: var(--ink-2); text-align: left; }
+.pressure-why { font-size: var(--t-sm); color: var(--ink-2); }
 .live-whatif { display: grid; gap: var(--s-xs); padding: var(--s-md) var(--s-lg); border: 1px dashed var(--gold); border-radius: var(--r-md); background: color-mix(in srgb, var(--marker) 18%, var(--panel)); font-size: var(--t-md); }
 .live-whatif .list-title, .live-whatif p, .live-whatif ul { margin: 0; }
 button.entry-slot, button.live-slot { font: inherit; color: inherit; cursor: pointer; }
