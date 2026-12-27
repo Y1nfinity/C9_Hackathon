@@ -5,7 +5,7 @@ import { useDraftStore } from "./store/draftStore";
 // One short hint the first time each view opens: the keys, and where Promote lives. "Got it"
 // remembers it in this browser. Where storage is blocked, the hint comes back next visit.
 
-export type HintId = "lab" | "planner" | "live" | "scouting" | "review";
+export type HintId = "lab" | "planner" | "scouting" | "review";
 
 const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
   lab: {
@@ -19,14 +19,6 @@ const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
   planner: {
     title: "Plan the series",
     body: <>Set side and pick order for each game, then start the live draft. Fearless locks carry over from game to game.</>,
-  },
-  live: {
-    title: "Draft by keyboard",
-    body: (
-      <>
-        Type a champion and press <kbd>Enter</kbd>. <kbd>Tab</kbd> moves through matches, <kbd>Space</kbd> on an empty field skips a ban, <kbd>Backspace</kbd> undoes.
-      </>
-    ),
   },
   scouting: {
     title: "Scout, then sketch",

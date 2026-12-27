@@ -107,7 +107,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         </button>
         <button
           type="button"
-          className="panel-button panel-button-quiet"
+          className="link link-danger"
           onClick={() => window.confirm("Delete this series and its playbooks? Lab containers stay.") && deleteSeries(plan.id)}
         >
           Delete series

@@ -51,6 +51,14 @@ shape geometry and zoom with the canvas.
   `--line-soft` over borders inside cards.
 - **One button shape.** `.panel-button` (30px high, `--r-md`), `.panel-button-strong` for the
   one main action in a view, `.link` for inline actions.
+- **Say a thing once.** If a view already explains its keys or actions in a permanent line, it
+  gets no first-use hint repeating them (live mode). Don't show an empty stat as a dash: say in a
+  sentence why there's nothing yet, and drop table columns that would be all dashes (Review).
+- **Setup isn't a tab.** Things a coach does once (editing tags) sit behind a link in the view
+  they belong to, with a Done button, rather than taking a tab beside the daily tools.
+- **One place for files.** Saving state and backups live in the header's Back up panel, not in
+  any one view. "Saved" is quiet; the highlighter marks Back up only when a backup is due (two
+  days of changes without one) or a save failed. Destructive actions are red text links.
 - **Hints don't cover controls.** First-use hints are inline strips, except in the Lab, where one
   floats in the empty top-left corner of the canvas.
 - **Check at 1366x768.** Live mode must not scroll at that size (`check/live.py`).

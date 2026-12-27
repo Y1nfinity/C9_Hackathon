@@ -106,9 +106,11 @@ function Overview({ editor, readings, selected }: { editor: Editor; readings: Ma
           </ul>
         </>
       )}
-      <button type="button" className="panel-button panel-button-quiet" onClick={() => loadExample(editor)}>
-        Add the example canvas
-      </button>
+      {all.length === 0 && (
+        <button type="button" className="panel-button panel-button-quiet" onClick={() => loadExample(editor)}>
+          Add the example canvas
+        </button>
+      )}
     </div>
   );
 }

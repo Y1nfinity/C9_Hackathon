@@ -37,6 +37,7 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
   const champions = useChampions();
   const showIconTags = useDraftStore((s) => s.showIconTags);
   const setShowIconTags = useDraftStore((s) => s.setShowIconTags);
+  const setTab = useDraftStore((s) => s.setTab);
   const tagEdits = useDraftStore((s) => s.tagEdits);
 
   const [query, setQuery] = useState("");
@@ -118,7 +119,6 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
                     {tags.map((d) => (
                       <option key={d.id} value={d.id}>
                         {d.label}
-                        {d.opinion ? " (opinion)" : ""}
                       </option>
                     ))}
                   </optgroup>
@@ -134,11 +134,24 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
             {mode === "champions" && (
               <>
                 <p className="palette-hint">Drag a champion onto the canvas, or click to add it to the selected container.</p>
-                <label className="check check-small">
-                  <input type="checkbox" checked={showIconTags} onChange={(e) => setShowIconTags(e.target.checked)} />
-                  Show core tags on the canvas
-                </label>
+                <div className="palette-row">
+                  <label className="check check-small">
+                    <input type="checkbox" checked={showIconTags} onChange={(e) => setShowIconTags(e.target.checked)} />
+                    Show core tags on the canvas
+                  </label>
+                  <button type="button" className="link" onClick={() => setTab("tags")}>
+                    Edit tags
+                  </button>
+                </div>
               </>
+            )}
+            {mode === "tags" && (
+              <div className="palette-row">
+                <b>Editing tags</b>
+                <button type="button" className="panel-button" onClick={() => setTab("champions")}>
+                  Done
+                </button>
+              </div>
             )}
             {champions.status === "offline" && <p className="palette-note">Champion icons unavailable offline. Names still work.</p>}
         </div>

@@ -10,7 +10,6 @@ const TABS: { tab: LabTab; label: string }[] = [
   { tab: "champions", label: "Champions" },
   { tab: "reading", label: "Reading" },
   { tab: "pieces", label: "Pieces" },
-  { tab: "tags", label: "Edit tags" },
 ];
 
 export function SidePanel({ editor }: { editor: Editor | null }) {
@@ -35,7 +34,7 @@ export function SidePanel({ editor }: { editor: Editor | null }) {
     <aside className="palette" aria-label="Lab tools">
       <div className="palette-modes" role="tablist">
         {TABS.map((t) => (
-          <button key={t.tab} type="button" role="tab" aria-selected={tab === t.tab} onClick={() => setTab(t.tab)}>
+          <button key={t.tab} type="button" role="tab" aria-selected={tab === t.tab || (t.tab === "champions" && tab === "tags")} onClick={() => setTab(t.tab)}>
             {t.label}
           </button>
         ))}

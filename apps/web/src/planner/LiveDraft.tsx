@@ -1,5 +1,4 @@
 import { closestPositions, DRAFT_ORDER, livePlan, seriesLockouts, slotLabel, snapshotOfBoard, whatBroke } from "@c9/engine";
-import { FirstUseHint } from "../FirstUseHint";
 import { DraftState } from "../readouts/DraftState";
 import { draftStateFacts } from "../readouts/stateFacts";
 import type { Board, Branch, PlannedToken, SeriesGamePlan, SeriesPlan } from "@c9/model";
@@ -215,7 +214,6 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             </div>
           )}
           {shown && <p className={shown.kind === "error" ? "field-note" : "panel-warn"}>{shown.text}</p>}
-          <FirstUseHint id="live" />
           {stateFacts && snapshot && (
             <div className="live-state" aria-label="Draft state">
               <p className="list-title">Draft state</p>

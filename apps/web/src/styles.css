@@ -772,3 +772,25 @@ kbd { font: 600 var(--t-xs) var(--font-ui); border: 1px solid var(--line); borde
 .lab-canvas .tlui-menu-zone { display: none; }
 .first-run > .draft-strip { margin-bottom: var(--s-xs); }
 .first-run h2, #first-run-title { font-family: var(--font-display); font-weight: 800; }
+
+/* Saving: a quiet "Saved" and one Back up button in the header; the highlighter when a backup is due. */
+.save-control { margin-left: auto; display: flex; align-items: center; gap: var(--s-lg); }
+.save-status { font-size: var(--t-md); color: var(--ink-2); }
+.save-failed { color: var(--error); font-weight: var(--w-strong); }
+.save-button.save-due { background: var(--marker); border-color: var(--gold); color: var(--ink); }
+.backup-panel {
+  inset: auto; top: 56px; right: var(--s-xl); margin: 0; width: min(380px, calc(100vw - 2 * var(--s-xl)));
+  padding: var(--s-xl); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink);
+  box-shadow: var(--shadow-2); display: none; flex-direction: column; gap: var(--s-md);
+}
+.backup-panel:popover-open { display: flex; }
+.backup-panel p { margin: 0; font-size: var(--t-base); line-height: 1.45; }
+.backup-panel .panel-hint { font-size: var(--t-md); }
+.save-failed-text b { color: var(--error); }
+.palette-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-md); }
+.palette-row .link { font-size: var(--t-md); }
+.link-danger { color: var(--error); font-size: var(--t-md); }
+@media (max-width: 640px) {
+  .app-header { flex-wrap: wrap; gap: var(--s-sm) var(--s-lg); padding: var(--s-sm) var(--s-lg); }
+  .app-nav button { padding: var(--s-xs) var(--s-md); }
+}

@@ -2,6 +2,7 @@ import { getSnapshot, loadSnapshot } from "tldraw";
 import { labEditor } from "../nav";
 import { fromExportFile, toExportFile } from "../store/persistedState";
 import { useDraftStore } from "../store/draftStore";
+import { noteExported } from "../store/saveStatus";
 
 // One file holds everything: the shared store and the Lab canvas. It's the coach's only backup,
 // and how the demo data gets loaded.
@@ -17,6 +18,7 @@ export function exportAll(): void {
   a.download = `draftgraph-${file.savedAt.slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
+  noteExported();
 }
 
 /** Replace everything with a file's contents. Throws with a readable message. */

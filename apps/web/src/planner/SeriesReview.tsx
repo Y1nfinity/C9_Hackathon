@@ -75,24 +75,38 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
             {teamName(index, plan.ourTeamId)} {state.us}-{state.them} {plan.opponentTeamId ? teamName(index, plan.opponentTeamId) : ""}
           </span>
         </h2>
-        <div className="review-stats">
-          <div>
-            <b>{withBook.length === 0 ? "–" : `${held} of ${withBook.length}`}</b>
-            <span>games stayed on the main line</span>
+        {withBook.length === 0 && grades.length === 0 ? (
+          <p className="panel-hint">No game here was drafted with a playbook or graded yet, so there's nothing to add up. Grade a draft below, or promote a plan before the next game.</p>
+        ) : (
+          <div className="review-stats">
+            {withBook.length > 0 && (
+              <div>
+                <b>
+                  {held} of {withBook.length}
+                </b>
+                <span>games stayed on the main line</span>
+              </div>
+            )}
+            {grades.length > 0 && (
+              <div>
+                <b>{grades.map((r) => r.game.review?.grade).join(", ")}</b>
+                <span>your draft grades, by game</span>
+              </div>
+            )}
           </div>
-          <div>
-            <b>{grades.length === 0 ? "–" : grades.map((r) => r.game.review?.grade).join(", ")}</b>
-            <span>your draft grades, by game</span>
-          </div>
-        </div>
+        )}
         <table className="stats review-table">
           <thead>
             <tr>
               <th>Game</th>
               <td>Result</td>
-              <td>Playbook</td>
-              <td>Main line</td>
-              <td>Ended at</td>
+              {withBook.length > 0 && (
+                <>
+                  <td>Playbook</td>
+                  <td>Main line</td>
+                  <td>Ended at</td>
+                </>
+              )}
               <td>Grade</td>
             </tr>
           </thead>
@@ -103,7 +117,8 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
                   <a href={`#review-game-${r.game.gameNumber}`}>Game {r.game.gameNumber}</a>
                 </th>
                 <td>{r.game.outcome ? <span className={`outcome outcome-${r.game.outcome}`}>{r.game.outcome === "win" ? "W" : "L"}</span> : <span className="muted">–</span>}</td>
-                <td>{r.playbookName ?? <span className="muted">none</span>}</td>
+                {withBook.length > 0 && <td>{r.playbookName ?? <span className="muted">none</span>}</td>}
+                {withBook.length > 0 && (
                 <td>
                   {!r.review ? (
                     <span className="muted">–</span>
@@ -115,7 +130,8 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
                     </span>
                   )}
                 </td>
-                <td>{r.review ? r.review.offPlan ? <span className="review-broke">off plan</span> : r.review.deepest.map((b) => r.names[b.id]).join(" / ") : <span className="muted">–</span>}</td>
+                )}
+                {withBook.length > 0 && <td>{r.review ? r.review.offPlan ? <span className="review-broke">off plan</span> : r.review.deepest.map((b) => r.names[b.id]).join(" / ") : <span className="muted">–</span>}</td>}
                 <td>{r.game.review?.grade !== undefined ? gradeText(r.game.review.grade) : <span className="muted">–</span>}</td>
               </tr>
             ))}

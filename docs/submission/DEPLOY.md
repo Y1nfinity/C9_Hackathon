@@ -43,7 +43,7 @@ tldraw needs a key in production and none in development. Keys are tied to a dom
 - [ ] Champion icons load (Riot Data Dragon), and no "Get a license for production" notice shows. A "made with tldraw" watermark with a hobby key is expected.
 - [ ] Planner: game 3's playbook opens as a tree; "Start live draft" works by keyboard; the Review tab appears after the game.
 - [ ] Scouting opens on Team Liquid; Share produces a link that opens read-only in another private window.
-- [ ] Reload keeps everything; Export downloads a file.
+- [ ] Reload keeps everything; Back up → Download backup gives a file.
 - [ ] No red errors in the browser console (F12).
 
 ## 7. Put the link everywhere

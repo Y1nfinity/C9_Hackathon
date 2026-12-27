@@ -1,10 +1,8 @@
 import { seriesState } from "@c9/engine";
 import { LegalNote } from "../LegalNote";
-import { useRef, useState } from "react";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
-import { isShare, readPack } from "../share/pack";
-import { exportAll, importAll } from "./backup";
+import { requestPersistence } from "../store/saveStatus";
 import { teamName, useIndex } from "./common";
 import { SeriesView } from "./SeriesView";
 
@@ -19,12 +17,11 @@ export function PlannerView() {
   const selectSeries = useDraftStore((s) => s.selectSeries);
   const createSeries = useDraftStore((s) => s.createSeries);
   const index = useIndex();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [importError, setImportError] = useState<string | null>(null);
   const plan = selected ? plans[selected] : undefined;
   const list = Object.values(plans);
 
   const newSeries = () => {
+    requestPersistence();
     const ours = index?.teams.some((t) => t.teamId === CLOUD9) ? CLOUD9 : (index?.teams[0]?.teamId ?? "");
     createSeries({ name: "", ourTeamId: ours, opponentTeamId: "", format: "bo3", fearless: "full" });
   };
@@ -53,41 +50,6 @@ export function PlannerView() {
         <button type="button" className="panel-button" onClick={newSeries}>
           New series
         </button>
-        <div className="panel-section">
-          <p className="panel-hint">Your work is saved in this browser only. Export to keep a copy or move it to another computer.</p>
-          <div className="panel-actions-inline">
-            <button type="button" className="panel-button" onClick={exportAll}>
-              Export
-            </button>
-            <button type="button" className="panel-button" onClick={() => fileRef.current?.click()}>
-              Import
-            </button>
-          </div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            aria-label="Import a DraftGraph file"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              e.target.value = "";
-              if (!file) return;
-              if (!window.confirm("Importing replaces everything in the Lab and the Planner. Continue?")) return;
-              try {
-                const text = await file.text();
-                // A share file opens read-only, like a share link; anything else is a full backup.
-                const parsed: unknown = JSON.parse(text);
-                if (isShare(parsed)) useNav.getState().openShared(readPack(parsed));
-                else importAll(text);
-                setImportError(null);
-              } catch (err) {
-                setImportError(err instanceof Error ? err.message : "That file couldn't be read.");
-              }
-            }}
-          />
-          {importError && <p className="field-note">{importError}</p>}
-        </div>
         <LegalNote />
       </aside>
       <section className="planner-main">

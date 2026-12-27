@@ -4,6 +4,7 @@ import { del, get, set } from "idb-keyval";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { BUILT_IN_TAGS } from "../data/tags";
+import { noteFailed, noteLoaded, noteSaved, noteSavedElsewhere } from "./saveStatus";
 import { DRAFT_STORE_VERSION, migratePersistedDraftState, type PersistedDraftState, selectPersistedDraftState } from "./persistedState";
 
 // The shared store: every plan object lives here by id. Canvas shapes hold only an id and
@@ -87,17 +88,30 @@ const otherTabs = typeof BroadcastChannel === "undefined" ? null : new Broadcast
 
 let lastSaved = "";
 
+// A failed write is shown in the header (saveStatus) instead of being lost: the work stays in this
+// tab, the next change tries again, and closing the tab asks first.
 const idbStorage = createJSONStorage<PersistedDraftState>(() => ({
   getItem: async (name: string) => {
-    const value = (await get<string>(name)) ?? null;
-    lastSaved = value ?? "";
-    return value;
+    try {
+      const value = (await get<string>(name)) ?? null;
+      lastSaved = value ?? "";
+      noteLoaded();
+      return value;
+    } catch (err) {
+      noteFailed(err);
+      return null;
+    }
   },
   setItem: async (name: string, value: string) => {
     if (value === lastSaved) return; // selecting a line and the like change nothing we save
-    lastSaved = value;
-    await set(name, value);
-    otherTabs?.postMessage("saved");
+    try {
+      await set(name, value);
+      lastSaved = value;
+      noteSaved();
+      otherTabs?.postMessage("saved");
+    } catch (err) {
+      noteFailed(err);
+    }
   },
   removeItem: (name: string) => del(name),
 }));
@@ -394,4 +408,8 @@ export const useDraftStore = create<DraftState>()(
   ),
 );
 
-if (otherTabs) otherTabs.onmessage = () => void useDraftStore.persist.rehydrate();
+if (otherTabs)
+  otherTabs.onmessage = () => {
+    noteSavedElsewhere();
+    void useDraftStore.persist.rehydrate();
+  };

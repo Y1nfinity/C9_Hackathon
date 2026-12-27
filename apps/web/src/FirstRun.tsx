@@ -4,6 +4,7 @@ import { LegalNote } from "./LegalNote";
 import { useNav } from "./nav";
 import { importAll } from "./planner/backup";
 import { useDraftStore } from "./store/draftStore";
+import { requestPersistence } from "./store/saveStatus";
 
 // A judge or a coach opening the app for the first time sees a ready example rather than an empty
 // canvas. Shown only while nothing has been made; dismissing it is remembered in this browser.
@@ -43,6 +44,7 @@ export function FirstRun() {
   if (!hydrated || !empty || closed || !editor) return null;
 
   const load = async () => {
+    requestPersistence();
     setState("loading");
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}example/draftgraph-example.json`, { signal: AbortSignal.timeout(EXAMPLE_TIMEOUT_MS) });
@@ -73,6 +75,7 @@ export function FirstRun() {
           type="button"
           className="panel-button"
           onClick={() => {
+            requestPersistence();
             dismiss();
             setClosed(true);
           }}

@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-26: Safer local saving, and quieter controls
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t17-saving-quiet`
+- **Asked for:** improve local saving, and find and cut controls that add noise
+- **Did:** Saving: the header shows "Saved" (or "Not saved" in red) and one Back up button whose panel holds the save state, the last backup date, Download backup and Open a file (moved out of the Planner sidebar). A failed IndexedDB write used to vanish; now it's shown with the reason (out of space, private window), the next change retries, and closing the tab asks first. The app asks the browser to keep its data (`navigator.storage.persist()`) on the first click that creates work. Back up is highlighted after two days of changes without a backup. Multi-tab sync was already there and is now checked. Controls: Edit tags is a mode of the champion list instead of a fourth Lab tab; the tag filter drops ten "(opinion)" suffixes; the live screen's yellow keyboard hint repeated the permanent key line, so it's gone; "Add the example canvas" only shows on an empty canvas; Delete series is a red text link instead of a button beside Share; Review says why there's nothing to add up instead of showing dashes, and drops the playbook columns when no game had one. The header wraps on phones, which was what made the page wider than the screen
+- **Checks:** 183 engine and 124 web tests (7 new: backup rules, error text, a save arriving before the backup times load, failed write then retry); new `check/saving.py` (29 browser checks: save line, backup states, a forced quota failure and recovery, two tabs, each trimmed control); all 9 browser suites pass (144 checks); typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing; review caught Prettier reformatting two whole files (reverted, the repo doesn't use it), a save during load that would have wiped the last-backup time (now held until the times are read), and "Saved" text below small-text contrast (darkened)
+
 ### 2026-12-26: Deployed to Vercel
 
 - **Agent:** Claude (claude.ai over the desktop bridge)
