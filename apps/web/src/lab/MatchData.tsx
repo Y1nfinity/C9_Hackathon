@@ -38,8 +38,10 @@ export function MatchData({ reading }: { reading: Reading }) {
   const side = reading.resolved.ourSide;
 
   return (
-    <section className="panel-section">
-      <h3>From match data</h3>
+    <details className="panel-section panel-fold">
+      <summary>
+        <h3>From match data</h3>
+      </summary>
       <p className="panel-hint">
         {league.league}, patches {league.window.label}, {league.window.games} games.
       </p>
@@ -116,7 +118,7 @@ export function MatchData({ reading }: { reading: Reading }) {
 
       {them && <TeamHabits team={them} reading={reading} side={side && (side === "blue" ? "red" : "blue")} order={reading.ourDrafter && (reading.ourDrafter === "first" ? "second" : "first")} />}
       {us && <TeamCard team={us} />}
-    </section>
+    </details>
   );
 }
 

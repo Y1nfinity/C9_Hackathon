@@ -38,6 +38,13 @@ literally crossing champions off. The app borrows that language:
 | Sides | `--blue` #2850b4, `--red` #d64b33 (and `-tint`) | 14 points apart in lightness (L* 37 and 51), so they stay apart for colour-blind viewers, and every slot is also labelled (B1, R1). Red on white is 4.3:1: use it for large text, marks and fills, not small body text. |
 | Shape | `--r-sm` 4, `--r-md` 6, `--r-lg` 10, `--shadow-2` | Panels are flat; dialogs, floating hints and menus get `--shadow-2`. |
 
+| Colour | every colour is a token in `:root`, with the same names set again under `:root[data-theme="dark"]` | No hex values outside those two blocks (the ban slash is the one exception). Notes and hints use `--note*`; tag kinds `--data-*`, `--kit-*`, `--custom-*`; text on a strong fill `--on-strong`; text on the highlighter `--on-marker`; shadows `rgb(var(--shade) / a)`. |
+
+Dark theme: chosen in the ? menu (System, Light, Dark; System follows the device and is the
+default). `src/theme.ts` sets `data-theme` on `<html>` before the first paint, and tldraw follows
+through its user preference. Every text pair in the dark set is at least 4.5:1. The highlighter
+stays yellow with dark text on it; under the open view and game it becomes an underline in dark.
+
 Canvas shapes (draft board, tokens, containers, arrow labels) keep literal sizes: they are tied to
 shape geometry and zoom with the canvas.
 
@@ -61,9 +68,15 @@ shape geometry and zoom with the canvas.
   days of changes without one) or a save failed. Destructive actions are red text links.
 - **Hints don't cover controls.** First-use hints are inline strips, except in the Lab, where one
   floats in the empty top-left corner of the canvas.
+- **One thing per step.** A game page shows one of its four steps (side and order, game plan,
+  live draft, review) at a time, each ticked when done. A game opens on its first step not done
+  (a finished one on its review) and stays on the step the coach is in until they move.
+- **Detail follows zoom.** Below 70% zoom the canvas drops tokens' label lines and notes; the icon,
+  slot badge and name stay. Core tags on tokens are off until turned on in the palette; tiles show
+  at most two tags, the rest in the tooltip.
 - **Check at 1366x768.** Live mode must not scroll at that size (`check/live.py`).
 - **tldraw matches the app** through its `--tl-color-*` variables (see the end of `styles.css`).
-  tldraw's page menu is replaced by the plan bar: a plan is a page, named and managed in our UI.
+  tldraw's page menu is replaced by the board bar: a board is a page, named and managed in our UI.
 - **Pressure is reasons, not a score.** The row shows each champion with one short tag (its main
   reason) and a count of the others; tapping it shows every reason in words with its count. The order is stated in the list's tooltip: what the plan rides on,
   then kinds of reason, then presence. A reason with thin data is left out, not weighted down.

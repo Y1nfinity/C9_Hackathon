@@ -5,8 +5,9 @@ import { useDraftStore } from "../store/draftStore";
 import { advisorOptions, contestedInGame } from "./readouts";
 import { Champ, Ev } from "./common";
 
-// The four side and pick-order choices side by side. No score and no "recommended": the coach
-// weighs them. Empty cells mean the team never played that way in the window, not 0%.
+// The four side and pick-order choices, one row each: click a row to choose it. No score and no
+// "recommended": the coach weighs them. "No games" means the team never played that way in the
+// window, not 0%.
 
 const SIDE = { blue: "Blue", red: "Red" } as const;
 const ORDER = { first: "first", second: "second" } as const;
@@ -34,49 +35,61 @@ export function Advisor({ plan, game, ours, theirs, league, readOnly = false }: 
         Side and pick order
       </h3>
       {!plan.opponentTeamId && <p className="panel-hint">Choose an opponent to see their side.</p>}
-      <table className="stats advisor">
-        <thead>
-          <tr>
-            <th>Side, pick order</th>
-            <td>Our record</td>
-            <td>Their record, the other way round</td>
-            <td>League, this side</td>
-            <td>League, this pick order</td>
-          </tr>
-        </thead>
-        <tbody>
-          {options.map((o) => {
-            const chosen = game.side === o.side && game.drafter === o.order;
-            return (
-              <tr key={`${o.side}-${o.order}`} className={chosen ? "advisor-chosen" : undefined}>
-                <th>
-                  <span className={`side-dot side-${o.side}`} />
-                  {SIDE[o.side]}, {ORDER[o.order]}
-                  {readOnly ? (
-                    chosen && <span className="advisor-use muted">chosen</span>
-                  ) : !started && (
-                    <button type="button" className="link advisor-use" aria-pressed={chosen} onClick={() => updateGame(plan.id, game.gameNumber, { side: o.side, drafter: o.order })}>
-                      {chosen ? "chosen" : "choose"}
-                    </button>
-                  )}
-                </th>
-                <td>
-                  <Ev e={o.ours} />
-                </td>
-                <td>
-                  <Ev e={o.theirs} />
-                </td>
-                <td>
-                  <Ev e={o.leagueSide} empty="no data" />
-                </td>
-                <td>
-                  <Ev e={o.leagueOrder} empty="no data" />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <ul className="advisor-options">
+        {options.map((o) => {
+          const chosen = game.side === o.side && game.drafter === o.order;
+          const head = (
+            <span className="advisor-head">
+              <span className={`side-dot side-${o.side}`} />
+              <b>
+                {SIDE[o.side]}, {ORDER[o.order]}
+              </b>
+              {chosen && <span className="advisor-chosen-mark">chosen</span>}
+            </span>
+          );
+          const facts = (
+            <span className="advisor-facts">
+              <span>
+                <span className="muted">We won </span>
+                <Ev e={o.ours} />
+              </span>
+              <span>
+                <span className="muted">They won, the other way </span>
+                <Ev e={o.theirs} />
+              </span>
+              <span>
+                <span className="muted">League, {SIDE[o.side].toLowerCase()} side </span>
+                <Ev e={o.leagueSide} empty="no data" />
+              </span>
+              <span>
+                <span className="muted">League, picking {ORDER[o.order]} </span>
+                <Ev e={o.leagueOrder} empty="no data" />
+              </span>
+            </span>
+          );
+          return (
+            <li key={`${o.side}-${o.order}`} className={chosen ? "advisor-chosen" : undefined}>
+              {readOnly || started ? (
+                <div className="advisor-option">
+                  {head}
+                  {facts}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="advisor-option"
+                  aria-pressed={chosen}
+                  title={chosen ? "This game's side and pick order" : "Choose this side and pick order"}
+                  onClick={() => updateGame(plan.id, game.gameNumber, { side: o.side, drafter: o.order })}
+                >
+                  {head}
+                  {facts}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
       {theirs && (
         <div className="advisor-rotation">
           <p className="list-title">What they took in the first rotation</p>

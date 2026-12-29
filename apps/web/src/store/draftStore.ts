@@ -155,7 +155,7 @@ export const useDraftStore = create<DraftState>()(
       inkLinks: {},
       tagEdits: EMPTY_TAG_EDITS,
       league: null,
-      showIconTags: true,
+      showIconTags: false,
       tab: "champions",
       selectedLineId: null,
       pinnedReading: null,

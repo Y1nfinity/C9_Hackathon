@@ -174,7 +174,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             </button>
           </>
         ) : (
-          <span className="panel-hint">No playbook for this game. The draft and Fearless locks are still tracked.</span>
+          <span className="panel-hint">No game plan for this game. The draft and Fearless locks are still tracked.</span>
         )}
       </header>
 
@@ -287,7 +287,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
 
         <section className="live-col live-plan" aria-label="Where we are">
           {!live ? (
-            <p className="panel-hint">Promote a playbook to this game to follow it here.</p>
+            <p className="panel-hint">Give this game a game plan in the Lab (Use for a game) to follow it here.</p>
           ) : live.offPlan ? (
             <div className="live-off">
               <p className="live-off-banner">Off plan</p>

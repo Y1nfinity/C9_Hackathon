@@ -29,7 +29,8 @@ function actionText(a: DraftAction | undefined, ourDrafter: string | undefined):
   return `at ${slotLabel(a.step)}: ${who} ${a.type === "ban" ? "banned" : "picked"} ${a.champion ?? "nothing"}`;
 }
 
-export function SeriesReview({ plan }: { plan: SeriesPlan }) {
+/** The whole series, or with `onlyGame` just that game's card (the game page's Review step). */
+export function SeriesReview({ plan, onlyGame }: { plan: SeriesPlan; onlyGame?: number }) {
   const playbooks = useDraftStore((s) => s.playbooks);
   const tokens = useDraftStore((s) => s.tokens);
   const containers = useDraftStore((s) => s.containers);
@@ -60,6 +61,10 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
   );
 
   if (reviewed.length === 0) return <p className="no-data review-empty">No drafts entered yet.</p>;
+  if (onlyGame !== undefined) {
+    const one = reviewed.find((r) => r.game.gameNumber === onlyGame);
+    return one ? <GameCard plan={plan} r={one} /> : <p className="no-data review-empty">This game's draft isn't entered yet. Play it live or enter it in Live draft first.</p>;
+  }
 
   const withBook = reviewed.filter((r) => r.review);
   const held = withBook.filter((r) => r.review?.mainLine.held).length;
@@ -76,7 +81,7 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
           </span>
         </h2>
         {withBook.length === 0 && grades.length === 0 ? (
-          <p className="panel-hint">No game here was drafted with a playbook or graded yet, so there's nothing to add up. Grade a draft below, or promote a plan before the next game.</p>
+          <p className="panel-hint">No game here was drafted with a game plan or graded yet, so there's nothing to add up. Grade a draft below, or give the next game a game plan.</p>
         ) : (
           <div className="review-stats">
             {withBook.length > 0 && (
@@ -102,7 +107,7 @@ export function SeriesReview({ plan }: { plan: SeriesPlan }) {
               <td>Result</td>
               {withBook.length > 0 && (
                 <>
-                  <td>Playbook</td>
+                  <td>Game plan</td>
                   <td>Main line</td>
                   <td>Ended at</td>
                 </>
@@ -167,7 +172,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
         Game {game.gameNumber}
         {game.outcome && <span className={`outcome outcome-${game.outcome}`}>{game.outcome === "win" ? "W" : "L"}</span>}
         <span className="muted review-source">
-          {r.source === "live" ? `Against "${r.playbookName ?? "the playbook"}" as frozen when the draft started` : r.source === "playbook" ? `Against "${r.playbookName}" as it is now (not drafted live)` : "No playbook for this game"}
+          {r.source === "live" ? `Against "${r.playbookName ?? "the game plan"}" as frozen when the draft started` : r.source === "playbook" ? `Against "${r.playbookName}" as it is now (not drafted live)` : "No game plan for this game"}
         </span>
       </h2>
       <Strip game={game} />
@@ -175,7 +180,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
         <div>
           {review ? (
             <>
-              <p className="list-title">The playbook, and the path the draft took</p>
+              <p className="list-title">The game plan, and the path the draft took</p>
               <Tree branches={r.branches} names={r.names} review={review} mainLine={r.mainLine} ourDrafter={game.result?.ourDrafter} />
               {review.breaks.length > 0 && (
                 <>
@@ -192,7 +197,7 @@ function GameCard({ plan, r }: { plan: SeriesPlan; r: Reviewed }) {
               <Moves review={review} />
             </>
           ) : (
-            <p className="no-data">No playbook for this game, so there's nothing to compare against.</p>
+            <p className="no-data">No game plan for this game, so there's nothing to compare against.</p>
           )}
         </div>
         <div className="review-notes">

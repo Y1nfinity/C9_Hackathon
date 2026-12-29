@@ -22,7 +22,7 @@ import { statusText, useLeague, useReadings } from "./readings";
 import { CONTAINER } from "./shapes/ContainerShapeUtil";
 import { DRAFT_BOARD, type DraftBoardShape } from "./shapes/DraftBoardShapeUtil";
 
-// The side panel's "Reading" tab: what the selected container, arrow or board says in full, or a
+// The side panel's "This draft" tab: what the selected container, arrow or board says in full, or a
 // list of every container when nothing is selected.
 
 /** Space-separated ids of the containers around the selection. */
@@ -105,7 +105,7 @@ function Overview({ editor, readings, selected }: { editor: Editor; readings: Ma
         </>
       ) : (
         <>
-          <h2 className="panel-title">This plan</h2>
+          <h2 className="panel-title">This board</h2>
           <p className="panel-hint">
             {here.length === 0
               ? "Press C and drag around some champions to make a container. Each container is read as one draft."
@@ -155,12 +155,15 @@ function ContainerDraftState({ reading }: { reading: Reading }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+/** A section of the reading; reference sections start folded so the decisions come first. */
+export function Section({ title, children, open = true }: { title: string; children: ReactNode; open?: boolean }) {
   return (
-    <section className="panel-section">
-      <h3>{title}</h3>
+    <details className="panel-section panel-fold" open={open}>
+      <summary>
+        <h3>{title}</h3>
+      </summary>
       {children}
-    </section>
+    </details>
   );
 }
 
@@ -222,7 +225,7 @@ function FullReading({ editor, reading, readings }: ReadingProps) {
             </Section>
           )}
           {resolved.replaced.length > 0 && (
-            <Section title="Changed from earlier">
+            <Section title="Changed from earlier" open={false}>
               <ul className="plain">
                 {resolved.replaced.map(({ old, by }) => (
                   <li key={old.id}>{replacedText(old, by)}</li>
@@ -435,7 +438,7 @@ function AlreadyPicked({ editor, reading, others }: { editor: Editor; reading: R
   const champions = [...new Set([...all.us, ...all.them])];
 
   return (
-    <Section title="Already picked this series">
+    <Section title="Already picked this series" open={Boolean(readAs)}>
       {(matching.length > 0 || readAs) && (
         <label className="field">
           <span>Read as a game of a series</span>
@@ -558,7 +561,7 @@ function Setup({ editor, reading }: { editor: Editor; reading: Reading }) {
   );
 
   return (
-    <Section title="Setup">
+    <Section title="Setup" open={!container.ourDrafter || !reading.resolved.teams.us || !reading.resolved.teams.them}>
       <div className="two-fields">
         <label className="field">
           <span>Pick order</span>

@@ -1,9 +1,9 @@
 import { maxGames, promotable, seriesState } from "@c9/engine";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNav } from "../nav";
 import { useDraftStore } from "../store/draftStore";
 
-// Promote: the selected containers become a playbook for one game of a series. Nothing is copied:
+// Use for a game: the selected containers become the game plan (a playbook) for one game of a series. Nothing is copied:
 // the playbook points at the opening container and reads the arrows below it from the Lab.
 
 const NEW = "new";
@@ -19,6 +19,15 @@ export function Promote({ ids }: { ids: string[] }) {
   const [seriesId, setSeriesId] = useState<string>(() => useDraftStore.getState().selectedSeriesId ?? Object.keys(plans)[0] ?? NEW);
   const [gameNumber, setGameNumber] = useState<number | null>(null);
   const [done, setDone] = useState<{ seriesId: string; gameNumber: number } | null>(null);
+  // "Use for a game" on a container's header opens this straight away.
+  const request = useNav((s) => s.promoteRequest);
+  useEffect(() => {
+    if (request && ids.includes(request)) {
+      setOpen(true);
+      setDone(null);
+      useNav.getState().askPromote(null);
+    }
+  }, [request, ids]);
 
   const check = useMemo(() => promotable({ tokens, containers, lines }, ids), [tokens, containers, lines, ids]);
   const plan = seriesId === NEW ? undefined : plans[seriesId];
@@ -29,7 +38,7 @@ export function Promote({ ids }: { ids: string[] }) {
   if (done) {
     return (
       <div className="panel-section promote">
-        <p className="plain">Promoted to game {done.gameNumber}.</p>
+        <p className="plain">Game {done.gameNumber} uses it now.</p>
         <div className="panel-actions-inline">
           <button type="button" className="panel-button" onClick={() => useNav.getState().openInPlanner(done.seriesId, done.gameNumber, true)}>
             Open in Planner
@@ -46,7 +55,7 @@ export function Promote({ ids }: { ids: string[] }) {
     return (
       <div className="panel-section promote">
         <button type="button" className="panel-button panel-button-strong" onClick={() => setOpen(true)}>
-          Promote to a playbook
+          Use for a game
         </button>
       </div>
     );
@@ -68,7 +77,7 @@ export function Promote({ ids }: { ids: string[] }) {
 
   return (
     <div className="panel-section promote">
-      <h3 className="list-title">Promote to a playbook</h3>
+      <h3 className="list-title">Use for a game</h3>
       {!check.ok ? (
         <ul className="plain">
           {check.problems.map((p) => (
@@ -80,7 +89,7 @@ export function Promote({ ids }: { ids: string[] }) {
       ) : (
         <>
           <p className="panel-hint">
-            {containers[check.rootId]?.name} becomes the opening position, with {check.containerIds.length - 1} {check.containerIds.length === 2 ? "container" : "containers"} that continue from it. Arrows you add later join the playbook too.
+            {containers[check.rootId]?.name} becomes the opening position, with {check.containerIds.length - 1} {check.containerIds.length === 2 ? "container" : "containers"} that continue from it. Arrows you add later join the game plan too.
           </p>
           {check.notes.map((n) => (
             <p key={`${n.code}-${n.containerIds.join(",")}-${n.lineId ?? ""}`} className="panel-hint">
@@ -121,7 +130,7 @@ export function Promote({ ids }: { ids: string[] }) {
       )}
       <div className="panel-actions-inline">
         <button type="button" className="panel-button panel-button-strong" disabled={!check.ok} onClick={promote}>
-          Promote
+          Use for this game
         </button>
         <button type="button" className="panel-button panel-button-quiet" onClick={() => setOpen(false)}>
           Cancel

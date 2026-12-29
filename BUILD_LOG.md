@@ -2,6 +2,15 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-29: Usability round: plainer names, dark theme, four steps per game
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t20-usability` (from `main` at `c3dcb82`)
+- **Asked for:** everything in the usability review before the user test: the quick fixes, dark mode, the game page as four steps and detail by zoom
+- **Did:** Names: a Lab page is a board, a playbook is a game plan, Promote is "Use for a game" (also a button in a selected container's header, opening the reading panel's choice), Reading is This draft, Pieces is Saved pieces. A New container button in the palette. The side and pick order advisor is four rows with the evidence in words. The reading folds Changed from earlier, Already picked this series (until used) and Setup (once both teams and our order are set). Tiles show two tags, the rest in the tooltip. A ? menu in the header: tutorial board, worked example, show hints again, theme, keys. Scouting's added note names the board. Filled live and Planner slots show a pencil on hover. Hints are shorter. Dark theme: every literal colour became a token, a dark set of the same tokens, `theme.ts` (System/Light/Dark, saved in localStorage, set before first paint), tldraw following via its user preference; all text pairs 4.5:1 or better. The game page shows one of four steps (side and order, game plan with the Fearless budget, live draft, review of this game) with a tick and a status each, opening on the first not done (a finished game on its review) and staying put while the coach works; the series-level tab is now Series review. Below 70% zoom tokens drop their label lines and notes; core tags on tokens are off by default for new users
+- **Checks:** 196 engine, 135 web (3 new: theme resolution, step status) and 34 pipeline tests; all 11 browser suites updated for the new wording and steps, plus a new `check/t20.py` (21 checks: help menu, theme choice and reload and device following, New container, two tags, Use for a game from the container, zoom detail, four steps, Next); 12 suites, 212 checks pass; screenshots of Lab, Planner, live draft, reading and Scouting in both themes; typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing; review caught the step panel jumping away when a side was chosen (steps are now pinned per game), a finished game without a plan opening on its Game plan step (now its review), two tabs both named Review, Setup folding while the opponent was still unset, light text on the yellow highlighter in dark (an underline there now) and the scouting notes box falling back to the browser's grey
+- **Left open:** `scripts/make_example.py` has been stale since T18 (it clicks "Add the example canvas", which became the worked-example board). The bundled example still loads; the script needs reworking before the next store-format change
+
 ### 2026-12-27: Pressure made compact; T17-T19 finalized on main
 
 - **Agent:** Claude (claude.ai over the desktop bridge)

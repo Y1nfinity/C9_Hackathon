@@ -99,7 +99,7 @@ function BackupPanel({ hasWork }: { hasWork: boolean }) {
         {persisted
           ? "This browser keeps the saved work until its site data is cleared."
           : "A browser can clear saved work when space runs low, and Safari can clear it after a week without a visit. The backup file is the safe copy."}{" "}
-        A backup holds everything: the Lab, series, playbooks, notes and tag edits. Open it on another computer to carry on there.
+        A backup holds everything: the Lab, series, game plans, notes and tag edits. Open it on another computer to carry on there.
       </p>
       <div className="panel-actions-inline">
         <button

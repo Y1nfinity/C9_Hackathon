@@ -8,8 +8,8 @@ import { ReadingPanel } from "./ReadingPanel";
 
 const TABS: { tab: LabTab; label: string }[] = [
   { tab: "champions", label: "Champions" },
-  { tab: "reading", label: "Reading" },
-  { tab: "pieces", label: "Pieces" },
+  { tab: "reading", label: "This draft" },
+  { tab: "pieces", label: "Saved pieces" },
 ];
 
 export function SidePanel({ editor }: { editor: Editor | null }) {

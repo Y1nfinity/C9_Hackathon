@@ -13,10 +13,10 @@ export interface Plan {
   containers: number;
 }
 
-/** "Plan 3" after Plan 1 and Plan 2: one more than the highest number used. */
+/** "Board 3" after Board 1 and Board 2: one more than the highest number used. */
 export function nextPlanName(names: readonly string[]): string {
-  const used = names.map((n) => Number(/^Plan (\d+)$/.exec(n)?.[1] ?? 0));
-  return `Plan ${Math.max(0, ...used) + 1}`;
+  const used = names.map((n) => Number(/^Board (\d+)$/.exec(n)?.[1] ?? 0));
+  return `Board ${Math.max(0, ...used) + 1}`;
 }
 
 /** The name, or the name with " 2", " 3"… when it's taken. */
@@ -27,8 +27,8 @@ export function uniqueName(name: string, names: readonly string[]): string {
   return `${name} ${n}`;
 }
 
-/** tldraw names new pages "Page 1"; here they're plans. */
-export const tidyName = (name: string): string => name.replace(/^Page (\d+)$/, "Plan $1");
+/** tldraw names new pages "Page 1", and boards were called plans until Dec 2026; here they're boards. */
+export const tidyName = (name: string): string => name.replace(/^(?:Page|Plan) (\d+)$/, "Board $1");
 
 export function listPlans(editor: Editor): Plan[] {
   const counts = new Map<string, number>();

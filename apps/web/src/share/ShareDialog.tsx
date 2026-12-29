@@ -33,7 +33,7 @@ export function ShareDialog({ seriesId, onClose }: { seriesId: string; onClose: 
 
   if (!pack) return null;
   const tooLong = link !== null && link.length > MAX_LINK_CHARS;
-  const what = `${pack.playbooks.length} ${pack.playbooks.length === 1 ? "playbook" : "playbooks"}, ${pack.containers.length} Lab ${pack.containers.length === 1 ? "container" : "containers"}${pack.scoutNote ? ", your scouting note" : ""}`;
+  const what = `${pack.playbooks.length} ${pack.playbooks.length === 1 ? "game plan" : "game plans"}, ${pack.containers.length} Lab ${pack.containers.length === 1 ? "container" : "containers"}${pack.scoutNote ? ", your scouting note" : ""}`;
 
   const download = () => {
     const blob = new Blob([JSON.stringify(pack)], { type: "application/json" });
@@ -52,7 +52,7 @@ export function ShareDialog({ seriesId, onClose }: { seriesId: string; onClose: 
           Share this series
         </h2>
         <p className="panel-hint">
-          Anyone you send this to can view the series and its playbooks, and copy them into their own workspace. The plan is stored in the link itself, so nothing is uploaded.
+          Anyone you send this to can view the series and its game plans, and copy them into their own workspace. The plan is stored in the link itself, so nothing is uploaded.
         </p>
         <p className="share-what">Includes the series, {what}.</p>
         {link === null ? (

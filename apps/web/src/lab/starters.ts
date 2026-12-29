@@ -55,10 +55,10 @@ const them = (champion: string, step?: number, more: Partial<TokenInput> = {}): 
 export const TUTORIAL_STEPS = [
   "1. Add champions. Drag one from the list on the right onto the canvas. With a container selected, clicking a name drops it in.",
   "2. Label them. Select champions and press U for us or T for them, then P pick, B ban or M maybe, and 1-5 for the slot. The bar above the selection does the same.",
-  "3. Make a container. Press C and drag around the loose champions below, or select them and press Shift+C. Each container is read as one draft in the Reading tab.",
+  "3. Make a container. Press C and drag around the loose champions below, or select them and press Shift+C. Each container is read as one draft under This draft on the right.",
   '4. Branch. An arrow from one container to another means "if this happens", like the one below. Draw your own with A, and click an arrow to say what triggers it.',
-  "5. Make it the plan. Select Our opening, open the Reading tab and choose Promote to a playbook. The Planner's live draft then follows it.",
-  "6. Plans. Use the plan menu at the top left to start another plan or switch between them. Add the worked example to see a whole series.",
+  "5. Make it a game plan. Select Our opening and choose Use for a game. The Planner's live draft then follows it.",
+  "6. Boards. Use the board menu at the top left to start another board or switch between them. Add the worked example to see a whole series.",
 ] as const;
 
 const TRY_HERE: ContainerInput = { settings: { name: "Try it: drop champions here" }, rows: [] };
@@ -67,7 +67,7 @@ const TO_LABEL: ContainerInput = {
   rows: [[us("Orianna", undefined, { role: "mid" }), { champion: "Vi" }, { champion: "Lee Sin" }]],
 };
 const OPENING: ContainerInput = {
-  settings: { name: "Our opening", note: "Promote this one (step 5)." },
+  settings: { name: "Our opening", note: "Use this one for a game (step 5)." },
   rows: [[{ champion: "Cassiopeia", by: "us", as: "ban" }, { champion: "Vi", by: "them", as: "ban" }]],
 };
 const ANSWER: ContainerInput = {

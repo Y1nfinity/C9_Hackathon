@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import { type LeagueChampion, useBundles } from "../data/bundles";
 import { championKey, useChampions } from "../data/champions";
 import { BUILT_IN_TAGS, kitTagsFor, kitTagsReviewed } from "../data/tags";
+import { labEditor } from "../nav";
 import { useDraftStore } from "../store/draftStore";
+import { newContainerInView } from "./labActions";
 import { useLeague } from "./readings";
 
 const ROLES = ["top", "jungle", "mid", "bot", "support"] as const;
@@ -133,7 +135,12 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
             )}
             {mode === "champions" && (
               <>
-                <p className="palette-hint">Drag a champion onto the canvas, or click to add it to the selected container.</p>
+                <div className="palette-row">
+                  <p className="palette-hint">Drag a champion onto the canvas, or click to add it to the selected container.</p>
+                  <button type="button" className="panel-button" onClick={() => { const editor = labEditor(); if (editor) newContainerInView(editor); }}>
+                    New container
+                  </button>
+                </div>
                 <div className="palette-row">
                   <label className="check check-small">
                     <input type="checkbox" checked={showIconTags} onChange={(e) => setShowIconTags(e.target.checked)} />
@@ -161,8 +168,7 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
       <ul className="tiles">
           {shown.map((r) => {
             const tags = tagsOf(r);
-            const core = tags.filter((t) => t.core);
-            const minor = tags.filter((t) => !t.core);
+            const { shownTags: core, restTags: minor } = twoTags(tags);
             return (
               <li key={r.name}>
                 <button
@@ -190,7 +196,7 @@ export function Palette({ mode, onAdd }: { mode: "champions" | "tags"; onAdd: (c
                           {t.label}
                         </span>
                       ))}
-                      {minor.length > 0 && <span className="tag tag-more">{core.length > 0 ? `+${minor.length}` : `${minor.length} minor`}</span>}
+                      {minor.length > 0 && <span className="tag tag-more">{core.length > 0 ? `+${minor.length}` : `${minor.length} tags`}</span>}
                     </span>
                   )}
                 </button>
@@ -207,8 +213,20 @@ function tagTitle(t: ResolvedTag): string | undefined {
   return t.opinion ? `${t.definition} (opinion, not a fact about the kit)` : t.definition;
 }
 
+/**
+ * The two tags a card shows: the first core tag from the match data (contested, blind pick...) and
+ * the first core kit tag, so a card says both how it's drafted and what it does. The rest are in
+ * the card's tooltip.
+ */
+export function twoTags(tags: readonly ResolvedTag[]): { shownTags: ResolvedTag[]; restTags: ResolvedTag[] } {
+  const core = tags.filter((t) => t.core);
+  const picks = [core.find((t) => t.source === "data"), core.find((t) => t.source !== "data")].filter((t): t is ResolvedTag => t !== undefined);
+  for (const t of core) if (picks.length < 2 && !picks.includes(t)) picks.push(t);
+  return { shownTags: picks, restTags: tags.filter((t) => !picks.includes(t)) };
+}
+
 function tileTitle(r: Row, minor: ResolvedTag[]): string {
-  const also = minor.length > 0 ? ` Minor tags: ${minor.map((t) => t.label).join(", ")}.` : "";
+  const also = minor.length > 0 ? ` Other tags: ${minor.map((t) => t.label).join(", ")}.` : "";
   if (!r.stats) return `${r.name}.${also}`;
   const { pickRate, banRate, byGame = {} } = r.stats;
   const games = Object.entries(byGame).map(([bucket, g]) => `${g.presence.k} of ${g.presence.n} in game ${bucket.replace("G", "")}`);

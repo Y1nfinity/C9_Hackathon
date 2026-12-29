@@ -9,24 +9,24 @@ export type HintId = "lab" | "planner" | "scouting" | "review";
 
 const HINTS: Record<HintId, { title: string; body: ReactNode }> = {
   lab: {
-    title: "Sketch a plan",
+    title: "Sketch a draft",
     body: (
       <>
-        Drag champions onto the canvas and press <kbd>C</kbd> to draw a container around them. An arrow between containers means "if this happens". To turn a container into a game plan, use <b>Promote to a playbook</b> in the Reading tab. The plan menu at the top left keeps separate plans and has a tutorial.
+        Drop champions in a container (<kbd>C</kbd>), and draw arrows for "if this happens". <b>Use for a game</b> makes it a game plan. The ? at the top right has the tutorial.
       </>
     ),
   },
   planner: {
     title: "Plan the series",
-    body: <>Set side and pick order for each game, then start the live draft. Fearless locks carry over from game to game.</>,
+    body: <>Each game runs in four steps, left to right. Fearless locks carry over from game to game.</>,
   },
   scouting: {
     title: "Scout, then sketch",
-    body: <>Click a champion to add it to the Lab as theirs, or send every player's comfort picks to the Lab at once.</>,
+    body: <>Click a champion to add it to your board as theirs.</>,
   },
   review: {
     title: "Look back",
-    body: <>Each game is checked against the plan it was drafted with. Notes can go to the scouting page for the next time you play this team.</>,
+    body: <>Each game is checked against the game plan it was drafted with.</>,
   },
 };
 
@@ -50,6 +50,19 @@ function remember(id: HintId) {
 }
 
 const DISMISSED_EVENT = "draftgraph-hint-dismissed";
+const RESET_EVENT = "draftgraph-hints-reset";
+
+/** Bring every hint back (the header's ? menu). */
+export function resetHints(): void {
+  for (const id of Object.keys(HINTS) as HintId[]) {
+    try {
+      storage()?.removeItem(KEY(id));
+    } catch (err) {
+      console.warn("Couldn't clear a dismissed hint.", err);
+    }
+  }
+  window.dispatchEvent(new CustomEvent(RESET_EVENT));
+}
 
 /** Dismiss a hint from elsewhere (opening the tutorial covers the Lab's). */
 export function dismissHint(id: HintId): void {
@@ -61,8 +74,13 @@ export function FirstUseHint({ id, floating = false }: { id: HintId; floating?: 
   const [seen, setSeen] = useState(() => storage()?.getItem(KEY(id)) === "1");
   useEffect(() => {
     const onDismiss = (e: Event) => (e as CustomEvent<HintId>).detail === id && setSeen(true);
+    const onReset = () => setSeen(false);
     window.addEventListener(DISMISSED_EVENT, onDismiss);
-    return () => window.removeEventListener(DISMISSED_EVENT, onDismiss);
+    window.addEventListener(RESET_EVENT, onReset);
+    return () => {
+      window.removeEventListener(DISMISSED_EVENT, onDismiss);
+      window.removeEventListener(RESET_EVENT, onReset);
+    };
   }, [id]);
   // The Lab's hint waits for the first-run offer to be dealt with.
   const firstRunOpen = useDraftStore((s) => id === "lab" && Object.keys(s.containers).length === 0 && Object.keys(s.seriesPlans).length === 0) && !wasDismissed();

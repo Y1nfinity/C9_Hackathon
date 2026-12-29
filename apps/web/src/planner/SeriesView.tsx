@@ -1,5 +1,6 @@
 import { seriesLockouts, seriesState } from "@c9/engine";
 import type { FearlessMode, SeriesFormat, SeriesPlan } from "@c9/model";
+import { gameSteps, StepBar, type StepId } from "./gameSteps";
 import { useEffect, useState } from "react";
 import { FirstUseHint } from "../FirstUseHint";
 import { useNav } from "../nav";
@@ -35,6 +36,9 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   const [reviewing, setReviewing] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [closest, setClosest] = useState<string | undefined>(undefined);
+  /** The open step, pinned per game: a game opens on its first step not done, and stays put while
+      the coach works in it (choosing a side doesn't swap the panel away). */
+  const [stepChoice, setStepChoiceState] = useState<{ key: string; step: StepId } | null>(null);
   const anyDraft = plan.games.some((g) => (g.result?.actions.length ?? 0) > 0);
   const startLive = useDraftStore((s) => s.startLive);
 
@@ -42,6 +46,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   useEffect(() => {
     if (target?.seriesId !== plan.id) return;
     setGameNumber(target.gameNumber);
+    setStepChoiceState(null);
     setEditing(target.openPlaybook);
     useNav.getState().clearPlannerTarget();
   }, [target, plan.id]);
@@ -53,6 +58,14 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
   if (!game) return null;
   const locks = seriesLockouts(plan, game.gameNumber);
   const playbook = game.playbookId ? playbooks[game.playbookId] : undefined;
+  const steps = gameSteps(game, playbook?.name);
+  const stepKey = `${plan.id}:${game.gameNumber}`;
+  // A finished draft opens on its review; otherwise on the first step not done.
+  const firstOpen: StepId = steps[2]?.done ? "review" : (steps.find((st) => !st.done)?.id ?? "review");
+  if (stepChoice?.key !== stepKey) setStepChoiceState({ key: stepKey, step: firstOpen });
+  const step: StepId = stepChoice?.key === stepKey ? stepChoice.step : firstOpen;
+  const setStepChoice = (next: StepId) => setStepChoiceState({ key: stepKey, step: next });
+  const nextStep = steps[steps.findIndex((st) => st.id === step) + 1];
 
   if (liveMode && game.side && game.drafter) {
     return (
@@ -108,7 +121,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         <button
           type="button"
           className="link link-danger"
-          onClick={() => window.confirm("Delete this series and its playbooks? Lab containers stay.") && deleteSeries(plan.id)}
+          onClick={() => window.confirm("Delete this series and its game plans? Lab containers stay.") && deleteSeries(plan.id)}
         >
           Delete series
         </button>
@@ -160,7 +173,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
             <span className="game-tab-name">
               Game {g.gameNumber}
               {g.outcome && <span className={`outcome outcome-${g.outcome}`}>{g.outcome === "win" ? "W" : "L"}</span>}
-              {g.playbookId && <span className="has-playbook" title="Has a playbook" />}
+              {g.playbookId && <span className="has-playbook" title="Has a game plan" />}
             </span>
             <DraftStrip
               height={9}
@@ -172,7 +185,7 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         ))}
         {anyDraft && (
           <button type="button" role="tab" className="review-tab" aria-selected={reviewing} onClick={() => setReviewing(true)}>
-            Review
+            Series review
           </button>
         )}
       </nav>
@@ -180,38 +193,52 @@ export function SeriesView({ plan }: { plan: SeriesPlan }) {
         <SeriesReview plan={plan} />
       ) : (
         <>
-          <div className="live-start">
-            <button
-              type="button"
-              className="panel-button panel-button-strong"
-              disabled={!game.side || !game.drafter}
-              onClick={() => {
-                if (playbook && !game.live) startLive(plan.id, game.gameNumber);
-                setLiveMode(true);
-              }}
-            >
-              {game.live ? "Back to live draft" : "Start live draft"}
-            </button>
-            <span className="panel-hint">
-              {!game.side || !game.drafter
-                ? "Choose our side and pick order first."
-                : playbook
-                  ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
-                  : "No playbook for this game yet. Live mode still tracks the draft and Fearless locks."}
-            </span>
+          <StepBar gameNumber={game.gameNumber} steps={steps} open={step} onOpen={setStepChoice} />
+          <div role="tabpanel" aria-label={steps.find((st) => st.id === step)?.label} className="game-step-panel">
+            {step === "side" && <Advisor plan={plan} game={game} ours={ours} theirs={theirs} league={league} />}
+            {step === "plan" && (
+              <>
+                <PlaybookCard plan={plan} game={game} onOpen={() => setEditing(true)} />
+                <Budget plan={plan} game={game} locks={locks.lockedOut} ours={ours} theirs={theirs} league={league} />
+              </>
+            )}
+            {step === "live" && (
+              <>
+                <div className="live-start">
+                  <button
+                    type="button"
+                    className="panel-button panel-button-strong"
+                    disabled={!game.side || !game.drafter}
+                    onClick={() => {
+                      if (playbook && !game.live) startLive(plan.id, game.gameNumber);
+                      setLiveMode(true);
+                    }}
+                  >
+                    {game.live ? "Back to live draft" : "Start live draft"}
+                  </button>
+                  <span className="panel-hint">
+                    {!game.side || !game.drafter
+                      ? "Choose our side and pick order first (step 1)."
+                      : playbook
+                        ? `Follows "${playbook.name}", frozen when you start so Lab edits mid-draft change nothing.`
+                        : "No game plan for this game yet. Live mode still tracks the draft and Fearless locks."}
+                  </span>
+                </div>
+                <GameEntry plan={plan} game={game} locks={locks} />
+              </>
+            )}
+            {step === "review" && <SeriesReview plan={plan} onlyGame={game.gameNumber} />}
+            {nextStep && (
+              <div className="step-next">
+                <button type="button" className="panel-button" onClick={() => setStepChoice(nextStep.id)}>
+                  Next: {nextStep.label}
+                </button>
+              </div>
+            )}
           </div>
-          <div className="game-grid">
-            <div className="game-col">
-              <GameEntry plan={plan} game={game} locks={locks} />
-              <PlaybookCard plan={plan} game={game} onOpen={() => setEditing(true)} />
-            </div>
-            <div className="game-col">
-              <Advisor plan={plan} game={game} ours={ours} theirs={theirs} league={league} />
-            </div>
-          </div>
-          <Budget plan={plan} game={game} locks={locks.lockedOut} ours={ours} theirs={theirs} league={league} />
         </>
       )}
     </div>
   );
 }
+

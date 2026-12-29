@@ -17,10 +17,10 @@ export function PlaybookCard({ plan, game, onOpen }: { plan: SeriesPlan; game: S
     return (
       <section className="card" aria-labelledby="playbook-title">
         <h3 id="playbook-title" className="card-title">
-          Playbook: {playbook.name}
+          Game plan: {playbook.name}
         </h3>
         {!root || root.removed ? (
-          <p className="panel-warn">Its opening container was deleted in the Lab. Undo there to bring it back, or promote another.</p>
+          <p className="panel-warn">Its opening container was deleted in the Lab. Undo there to bring it back, or use another.</p>
         ) : (
           <p className="panel-hint">
             Opens from {root.name}, with {variations} {variations === 1 ? "variation" : "variations"} from there. It reads the Lab live: change an arrow there and the plan follows.
@@ -28,7 +28,7 @@ export function PlaybookCard({ plan, game, onOpen }: { plan: SeriesPlan; game: S
         )}
         <div className="panel-actions-inline">
           <button type="button" className="panel-button" onClick={onOpen} disabled={!root || Boolean(root.removed)}>
-            Open playbook
+            Open game plan
           </button>
           {root && !root.removed && (
             <button type="button" className="panel-button" onClick={() => useNav.getState().showInLab(root.id)}>
@@ -38,7 +38,7 @@ export function PlaybookCard({ plan, game, onOpen }: { plan: SeriesPlan; game: S
           <button
             type="button"
             className="panel-button panel-button-quiet"
-            onClick={() => window.confirm("Remove this playbook from the game? The Lab containers stay.") && deletePlaybook(playbook.id)}
+            onClick={() => window.confirm("Remove this game plan from the game? The Lab containers stay.") && deletePlaybook(playbook.id)}
           >
             Remove
           </button>
@@ -50,10 +50,10 @@ export function PlaybookCard({ plan, game, onOpen }: { plan: SeriesPlan; game: S
   return (
     <section className="card" aria-labelledby="playbook-title">
       <h3 id="playbook-title" className="card-title">
-        Playbook
+        Game plan
       </h3>
       <p className="panel-hint">
-        In the Lab, select the opening container and choose Promote. Or start from a template below, which lays out empty containers to fill.
+        In the Lab, select the opening container and choose Use for a game. Or start from a template below, which lays out empty containers to fill.
       </p>
       <div className="templates">
         {TEMPLATES.map((t) => (

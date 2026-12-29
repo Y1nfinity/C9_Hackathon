@@ -71,10 +71,10 @@ export function FirstRun() {
       <DraftStrip height={34} label="" />
       <h2 id="first-run-title">New to DraftGraph?</h2>
       <p>
-        Load a worked example: Cloud9 against Team Liquid in a Bo3 under Full Fearless. Game 1 won, game 2 lost, and a playbook sketched for the deciding game 3.
+        Load a worked example: Cloud9 against Team Liquid in a Bo3 under Full Fearless. Game 1 won, game 2 lost, and a game plan sketched for the deciding game 3.
       </p>
       <p className="panel-hint">The draft ideas are made up; every number comes from real 2025-26 matches.</p>
-      <p>Or learn the moves first: a tutorial plan puts each step on a note beside containers to try it on.</p>
+      <p>Or learn the moves first: a tutorial board puts each step on a note beside containers to try it on.</p>
       {state === "failed" && <p className="field-note">The example couldn't be loaded. You can still start from an empty canvas.</p>}
       <div className="panel-actions-inline">
         <button type="button" className="panel-button panel-button-strong" disabled={state === "loading"} onClick={load}>

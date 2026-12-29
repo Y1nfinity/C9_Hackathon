@@ -6,7 +6,7 @@ import { useDraftStore } from "../store/draftStore";
 import { createPlan, deletePlan, duplicatePlan, listPlans, planIsEmpty, renamePlan, tidyPlanNames } from "./plans";
 import { addExamplePlan, addTutorialPlan, openTutorial } from "./starters";
 
-// Top left of the canvas: which plan is open, a menu to switch or manage plans, and New plan.
+// Top left of the canvas: which board is open, a menu to switch or manage boards, and New board.
 
 const count = (n: number) => (n === 0 ? "empty" : n === 1 ? "1 container" : `${n} containers`);
 
@@ -28,17 +28,17 @@ export function PlanBar() {
 
   return (
     <div className="plan-bar" onPointerDown={(e) => e.stopPropagation()}>
-      <button type="button" className="plan-current" popoverTarget="plan-menu" aria-label={`Plan: ${current?.name ?? ""}. Switch or manage plans`}>
+      <button type="button" className="plan-current" popoverTarget="plan-menu" aria-label={`Board: ${current?.name ?? ""}. Switch or manage boards`}>
         <span className="plan-current-name">{current?.name}</span>
         <span aria-hidden="true" className="plan-caret">
           ▾
         </span>
       </button>
       <button type="button" className="panel-button" onClick={() => createPlan(editor)}>
-        New plan
+        New board
       </button>
-      <div id="plan-menu" ref={menuRef} popover="auto" className="plan-menu" aria-label="Plans" onPointerDown={(e) => e.stopPropagation()}>
-        <h2 className="list-title">Plans</h2>
+      <div id="plan-menu" ref={menuRef} popover="auto" className="plan-menu" aria-label="Boards" onPointerDown={(e) => e.stopPropagation()}>
+        <h2 className="list-title">Boards</h2>
         <ul className="plan-list">
           {plans.map((p) => (
             <li key={p.id}>
@@ -60,7 +60,7 @@ function Starters({ onPick }: { onPick: () => void }) {
   const editor = useEditor();
   return (
     <div className="plan-starters">
-      <p className="list-title">Start a plan from</p>
+      <p className="list-title">Start a board from</p>
       <div className="panel-actions-inline">
         <button
           type="button"
@@ -99,7 +99,7 @@ function ThisPlan({ id, name, containers, only, onDone }: { id: TLPageId; name: 
   return (
     <div className="plan-this">
       <label className="field">
-        <span>This plan's name</span>
+        <span>This board's name</span>
         <input
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -127,12 +127,12 @@ function ThisPlan({ id, name, containers, only, onDone }: { id: TLPageId; name: 
             className="link link-danger"
             onClick={() => {
               const what = containers === 0 ? "" : ` and its ${count(containers)}`;
-              if (!window.confirm(`Delete the plan "${name}"${what}? Undo (Ctrl+Z) brings it back. Playbooks in the Planner stay.`)) return;
+              if (!window.confirm(`Delete the board "${name}"${what}? Undo (Ctrl+Z) brings it back. Game plans in the Planner stay.`)) return;
               deletePlan(editor, id);
               onDone();
             }}
           >
-            Delete plan
+            Delete board
           </button>
         )}
       </div>
@@ -150,8 +150,8 @@ export function EmptyPlan() {
   if (!empty || (!anyWork && !firstRunClosed && !wasDismissed())) return null;
 
   return (
-    <div className="empty-plan" role="region" aria-label="Empty plan" onPointerDown={(e) => e.stopPropagation()}>
-      <h2>An empty plan</h2>
+    <div className="empty-plan" role="region" aria-label="Empty board" onPointerDown={(e) => e.stopPropagation()}>
+      <h2>An empty board</h2>
       <p>
         Drag a champion from the list on the right onto the canvas. Then press <kbd>C</kbd> and drag around it to make a container: each container is read as one draft.
       </p>

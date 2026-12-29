@@ -28,14 +28,15 @@ export function ScoutingView() {
   const team = useTeam(teamId || undefined);
   const league = useLeagueOf(team);
   const report = useMemo(() => (team ? scoutingReport(team, league) : null), [team, league]);
-  const [added, setAdded] = useState<{ what: string; ids: string[] } | null>(null);
+  const [added, setAdded] = useState<{ what: string; ids: string[]; board: string } | null>(null);
 
   const toLab = (items: TokenInput[], what: string) => {
     const editor = labEditor();
     if (!editor || items.length === 0) return;
     editor.markHistoryStoppingPoint("scouting: add to Lab");
     const ids = addFromOutside(editor, items);
-    setAdded((last) => ({ what, ids: [...(last?.ids ?? []), ...ids] }));
+    const board = editor.getCurrentPage().name;
+    setAdded((last) => ({ what, board, ids: [...(last?.board === board ? last.ids : []), ...ids] }));
   };
 
   const comfortContainer = () => {
@@ -80,7 +81,8 @@ export function ScoutingView() {
       <FirstUseHint id="scouting" />
       {added && (
         <p className="scouting-added" role="status">
-          Added {added.what} to the Lab{added.ids.length > 1 ? ` (${added.ids.length} from here so far)` : ""}, to the right of your board.{" "}
+          Added {added.what} to the board {added.board}
+          {added.ids.length > 1 ? ` (${added.ids.length} from here so far)` : ""}.{" "}
           <button type="button" className="link" onClick={() => useNav.getState().showShapesInLab(added.ids)}>
             Show in the Lab
           </button>

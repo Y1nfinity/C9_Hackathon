@@ -151,7 +151,7 @@ export function PlaybookEditor({ plan, game, playbook, league, onBack, closest }
         <button type="button" className="panel-button" onClick={onBack}>
           ← Game {game.gameNumber}
         </button>
-        <input className="series-name" aria-label="Playbook name" value={playbook.name} onChange={(e) => updatePlaybook(playbook.id, { name: e.target.value })} />
+        <input className="series-name" aria-label="Game plan name" value={playbook.name} onChange={(e) => updatePlaybook(playbook.id, { name: e.target.value })} />
         <span className="panel-hint">
           {view.branches.length} positions. Read with this series' Fearless locks for game {game.gameNumber}.
         </span>

@@ -18,6 +18,7 @@ import {
 } from "tldraw";
 import { iconFor, useChampions } from "../../data/champions";
 import { useDraftStore } from "../../store/draftStore";
+import { useNav } from "../../nav";
 import { changeContainer, setCollapsed } from "../labActions";
 import { statusText, useReadings } from "../readings";
 
@@ -182,6 +183,18 @@ function ContainerView({ shape }: { shape: TLFrameShape }) {
               }}
             >
               {problems.length} to check
+            </button>
+          )}
+          {isSelected && status === "read" && (
+            <button
+              type="button"
+              className="container-use"
+              onClick={() => {
+                useDraftStore.getState().setTab("reading");
+                useNav.getState().askPromote(container.id);
+              }}
+            >
+              Use for a game
             </button>
           )}
           {(isSelected || !container.enabled) && (

@@ -89,7 +89,7 @@ export function SharedView({ pack }: { pack: SharePack }) {
             <button key={g.gameNumber} type="button" role="tab" aria-selected={g.gameNumber === game?.gameNumber} onClick={() => setGameNumber(g.gameNumber)}>
               Game {g.gameNumber}
               {g.outcome && <span className={`outcome outcome-${g.outcome}`}>{g.outcome === "win" ? "W" : "L"}</span>}
-              {g.playbookId && <span className="has-playbook" title="Has a playbook" />}
+              {g.playbookId && <span className="has-playbook" title="Has a game plan" />}
             </button>
           ))}
         </nav>
@@ -114,7 +114,7 @@ function SharedGame({ pack, game, lab, ours, theirs, league }: { pack: SharePack
       <div className="game-grid">
         <section className="card" aria-labelledby="shared-playbook">
           <h2 id="shared-playbook" className="card-title">
-            {playbook ? playbook.name : "No playbook for this game"}
+            {playbook ? playbook.name : "No game plan for this game"}
           </h2>
           {playbook ? <PlaybookTree playbook={playbook} lab={lab} /> : <p className="no-data">Nothing prepared for this game in the share.</p>}
           {game.review && (game.review.grade !== undefined || game.review.notes) && (
@@ -163,6 +163,6 @@ function PlaybookTree({ playbook, lab }: { playbook: Playbook; lab: Lab }) {
       {kids(b.id).length > 0 && <ul className="plain shared-tree">{kids(b.id).map((c) => render(c, depth + 1))}</ul>}
     </li>
   );
-  if (branches.length === 0) return <p className="no-data">This playbook's opening container isn't in the share.</p>;
+  if (branches.length === 0) return <p className="no-data">This game plan's opening container isn't in the share.</p>;
   return <ul className="plain shared-tree">{kids(null).map((b) => render(b, 0))}</ul>;
 }

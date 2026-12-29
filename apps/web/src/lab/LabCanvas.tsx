@@ -28,6 +28,7 @@ import {
   useValue,
 } from "tldraw";
 import "tldraw/tldraw.css";
+import { useTheme } from "../theme";
 import { loadChampions } from "../data/champions";
 import { FirstUseHint } from "../FirstUseHint";
 import { useNav } from "../nav";
@@ -69,6 +70,8 @@ const overrides: TLUiOverrides = {
 const components: TLComponents = {
   InFrontOfTheCanvas: () => (
     <>
+      <ZoomDetail />
+      <ThemeSync />
       <LabelBar />
       <EmptyPlan />
     </>
@@ -421,4 +424,27 @@ export function LabCanvas() {
       <SidePanel editor={editor} />
     </div>
   );
+}
+
+/** Below this zoom the lines under each icon can't be read, so only icons and slot badges show. */
+export const DETAIL_ZOOM = 0.7;
+
+/** Marks the canvas with how much detail its zoom can show; the stylesheet hides the rest. */
+function ZoomDetail() {
+  const editor = useEditor();
+  const low = useValue("zoomed out", () => editor.getZoomLevel() < DETAIL_ZOOM, [editor]);
+  useEffect(() => {
+    editor.getContainer().dataset.detail = low ? "low" : "full";
+  }, [editor, low]);
+  return null;
+}
+
+/** tldraw draws its own UI and arrow colours; this keeps them on the app's theme. */
+function ThemeSync() {
+  const editor = useEditor();
+  const theme = useTheme();
+  useEffect(() => {
+    editor.user.updateUserPreferences({ colorScheme: theme });
+  }, [editor, theme]);
+  return null;
 }

@@ -4,6 +4,7 @@ import { LabCanvas } from "./lab/LabCanvas";
 import { DraftStrip } from "./brand/DraftStrip";
 import { useNav } from "./nav";
 import { packFromFragment } from "./share/pack";
+import { HelpMenu } from "./HelpMenu";
 import { SaveControl } from "./SaveControl";
 
 // The Planner (with React Flow) loads the first time it's opened, so the Lab starts sooner.
@@ -48,6 +49,7 @@ export function App() {
           </button>
         </nav>
         <SaveControl />
+        <HelpMenu />
       </header>
       {shareError && (
         <p className="share-error" role="alert">

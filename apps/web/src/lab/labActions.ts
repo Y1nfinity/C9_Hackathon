@@ -306,6 +306,16 @@ export function createContainer(editor: Editor, { settings, rows }: ContainerInp
   return shape;
 }
 
+/** An empty container in the middle of the view, selected, ready to drop champions into. */
+export function newContainerInView(editor: Editor): TLFrameShape | undefined {
+  const view = editor.getViewportPageBounds();
+  const size = sizeFor([]);
+  editor.markHistoryStoppingPoint("new container");
+  const shape = createContainer(editor, { settings: {}, rows: [] }, { x: view.midX - size.w / 2, y: view.midY - size.h / 2 });
+  if (shape) editor.select(shape.id);
+  return shape;
+}
+
 /** Draw an arrow so that `to` continues from `from`. The caller sets the undo point. */
 export function continueFrom(editor: Editor, from: TLFrameShape, to: TLFrameShape, trigger: Trigger = { kind: "always" }, note?: string): void {
   const line: Line = { id: newId(), fromId: String(from.meta.containerId), toId: String(to.meta.containerId), trigger, ...(note ? { note } : {}) };

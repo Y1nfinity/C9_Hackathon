@@ -10,6 +10,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./styles.css";
+// Sets the theme before the first paint, so a dark-theme page doesn't flash light.
+import "./theme";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
