@@ -4,6 +4,8 @@ import type { Drafter, GameOutcome, SeriesGamePlan, SeriesPlan, Side } from "@c9
 import { ChampionPicker } from "../lab/ChampionPicker";
 import { useDraftStore } from "../store/draftStore";
 import { Champ } from "./common";
+import { useDraftView } from "./draftView";
+import { DraftViewToggle, SideBoard } from "./SideBoard";
 
 // One game's draft as it happened, entered step by step. Every move goes through the engine, so
 // a pick Fearless has taken is refused with the reason.
@@ -16,6 +18,7 @@ const PHASES = [
 ];
 
 export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: SeriesGamePlan; locks: SeriesLocks }) {
+  const view = useDraftView();
   const updateGame = useDraftStore((s) => s.updateGame);
   const playGame = useDraftStore((s) => s.playGame);
   const undoGame = useDraftStore((s) => s.undoGame);
@@ -77,35 +80,50 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
         {locks.partial.length > 0 && <span className="panel-warn"> Game {locks.partial.join(", ")} is only partly entered.</span>}
       </p>
 
-      <div className="entry-board" aria-label="Draft">
-        {PHASES.map((phase) => (
-          <div key={phase.steps[0]} className="entry-phase">
-            <span className="entry-phase-label">{phase.label}</span>
-            {phase.steps.map((step) => {
-              const slot = DRAFT_ORDER[step - 1];
-              const action = actions[step - 1];
-              const party = !slot || !game.drafter ? "" : ours(slot.drafter) ? "us" : "them";
-              // Tint by map side, so red is red whoever we are.
-              const colour = !party || !game.side ? "" : party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
-              const isNext = next?.step === step && ready;
-              return (
-                <button
-                  type="button"
-                  key={step}
-                  disabled={!action}
-                  aria-pressed={editing === step}
-                  className={`entry-slot entry-${party} entry-${colour}${isNext ? " entry-next" : ""}${editing === step ? " entry-editing" : ""}`}
-                  title={`${slotLabel(step)}${party ? `, ${party === "us" ? "ours" : "theirs"}` : ""}${action ? ". Click to change it" : ""}`}
-                  onClick={() => setEditing(editing === step ? null : step)}
-                >
-                  <span className="entry-label">{slotLabel(step).replace(" ban ", "")}</span>
-                  {action ? action.champion ? <Champ name={action.champion} size={30} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
-                </button>
-              );
-            })}
-          </div>
-        ))}
+      <div className="entry-view-row">
+        <DraftViewToggle />
       </div>
+      {view === "side" && game.side && game.drafter ? (
+        <SideBoard
+          actions={actions}
+          side={game.side}
+          drafter={game.drafter}
+          ourTeamId={plan.ourTeamId}
+          opponentTeamId={plan.opponentTeamId}
+          current={editing ?? (ready ? next?.step : undefined)}
+          onSlot={(step) => setEditing(editing === step ? null : step)}
+        />
+      ) : (
+        <div className="entry-board" aria-label="Draft">
+          {PHASES.map((phase) => (
+            <div key={phase.steps[0]} className="entry-phase">
+              <span className="entry-phase-label">{phase.label}</span>
+              {phase.steps.map((step) => {
+                const slot = DRAFT_ORDER[step - 1];
+                const action = actions[step - 1];
+                const party = !slot || !game.drafter ? "" : ours(slot.drafter) ? "us" : "them";
+                // Tint by map side, so red is red whoever we are.
+                const colour = !party || !game.side ? "" : party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
+                const isNext = next?.step === step && ready;
+                return (
+                  <button
+                    type="button"
+                    key={step}
+                    disabled={!action}
+                    aria-pressed={editing === step}
+                    className={`entry-slot entry-${party} entry-${colour}${isNext ? " entry-next" : ""}${editing === step ? " entry-editing" : ""}`}
+                    title={`${slotLabel(step)}${party ? `, ${party === "us" ? "ours" : "theirs"}` : ""}${action ? ". Click to change it" : ""}`}
+                    onClick={() => setEditing(editing === step ? null : step)}
+                  >
+                    <span className="entry-label">{slotLabel(step).replace(" ban ", "")}</span>
+                    {action ? action.champion ? <Champ name={action.champion} size={30} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
 
       {editing && editSlot ? (
         <div className="entry-input">

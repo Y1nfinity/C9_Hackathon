@@ -13,6 +13,8 @@ import { useChampionNames } from "../lab/ChampionPicker";
 import { triggerText } from "../lab/lineText";
 import { useDraftStore } from "../store/draftStore";
 import { Champ, useTeam } from "./common";
+import { useDraftView } from "./draftView";
+import { DraftViewToggle, SideBoard } from "./SideBoard";
 import { matchChampions } from "./liveText";
 import { budgetFor, usedInSeries } from "./readouts";
 
@@ -52,6 +54,13 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   const [pick, setPick] = useState(0);
   /** A filled step being changed, or null for the next step. */
   const [editing, setEditing] = useState<number | null>(null);
+  const view = useDraftView();
+  /** A filled slot opens for change; clicking it again cancels. Same in both views. */
+  const onSlot = (step: number) => {
+    setEditing((was) => (was === step ? null : step));
+    setText("");
+    inputRef.current?.focus();
+  };
   const replaceGameStep = useDraftStore((s) => s.replaceGameStep);
 
   const locks = useMemo(() => seriesLockouts(plan, game.gameNumber).lockedOut, [plan, game.gameNumber]);
@@ -165,6 +174,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
         <span className="live-who">
           {game.side === "blue" ? "Blue" : "Red"} side, we pick {game.drafter}
         </span>
+        <DraftViewToggle />
         <span className="live-spacer" />
         {game.live ? (
           <>
@@ -178,32 +188,41 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
         )}
       </header>
 
-      <div className="live-strip" aria-label="Draft so far">
-        {DRAFT_ORDER.map((s) => {
-          const a = actions[s.step - 1];
-          const party = s.drafter === game.drafter ? "us" : "them";
-          const colour = party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
-          const gap = s.step === 7 || s.step === 13 || s.step === 17;
-          return (
-            <button
-              type="button"
-              key={s.step}
-              disabled={!a}
-              aria-pressed={editing === s.step}
-              className={`live-slot entry-${colour} entry-${party}${(editing ?? next?.step) === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
-              title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}${a ? ". Click to change it" : ""}`}
-              onClick={() => {
-                setEditing(editing === s.step ? null : s.step);
-                setText("");
-                inputRef.current?.focus();
-              }}
-            >
-              <span className="entry-label">{slotLabel(s.step).replace(" ban ", "")}</span>
-              {a ? a.champion ? <Champ name={a.champion} size={34} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
-            </button>
-          );
-        })}
-      </div>
+      {view === "side" && game.side && game.drafter ? (
+        <SideBoard
+          actions={actions}
+          side={game.side}
+          drafter={game.drafter}
+          ourTeamId={plan.ourTeamId}
+          opponentTeamId={plan.opponentTeamId}
+          current={editing ?? next?.step}
+          onSlot={onSlot}
+          size="live"
+        />
+      ) : (
+        <div className="live-strip" aria-label="Draft so far">
+          {DRAFT_ORDER.map((s) => {
+            const a = actions[s.step - 1];
+            const party = s.drafter === game.drafter ? "us" : "them";
+            const colour = party === "us" ? game.side : game.side === "blue" ? "red" : "blue";
+            const gap = s.step === 7 || s.step === 13 || s.step === 17;
+            return (
+              <button
+                type="button"
+                key={s.step}
+                disabled={!a}
+                aria-pressed={editing === s.step}
+                className={`live-slot entry-${colour} entry-${party}${(editing ?? next?.step) === s.step ? " entry-next" : ""}${gap ? " live-gap" : ""}${s.type === "ban" ? " live-ban" : ""}`}
+                title={`${slotLabel(s.step)}, ${party === "us" ? "ours" : "theirs"}${a ? ". Click to change it" : ""}`}
+                onClick={() => onSlot(s.step)}
+              >
+                <span className="entry-label">{slotLabel(s.step).replace(" ban ", "")}</span>
+                {a ? a.champion ? <Champ name={a.champion} size={34} /> : <span className="entry-skip">none</span> : <span className="entry-empty" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="live-body">
         <section className="live-col live-entry" aria-label="Enter the draft">

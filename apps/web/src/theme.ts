@@ -40,8 +40,8 @@ export function setThemeChoice(next: ThemeChoice) {
   try {
     if (next === "system") localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, next);
-  } catch {
-    // Private mode: the choice lasts until the tab closes.
+  } catch (err) {
+    console.warn("Couldn't save the theme choice in this browser; it lasts until the tab closes.", err);
   }
   apply();
 }
