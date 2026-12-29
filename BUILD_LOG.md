@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-29: Draft by side
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on branch `t21-side-view` (from `main` at `dca10d0`)
+- **Asked for:** an option to see the draft the way broadcasts show it, our team on one side and the opponent on the other, toggled against the current layout, for planning and the live draft
+- **Did:** `planner/sideLayout.ts` splits the 20 steps by map side (each side's phase-1 and phase-2 bans and its five picks, in its own order); `SideBoard.tsx` draws blue on the left and red on the right, each half with its team, an "us" mark, its side and pick order, bans along the top in two phase groups and picks as cards with the champion's name; red mirrors blue. Slots keep the app's labels, take the side's tint, mark the step being entered, and open for change on click (pencil on hover), as in the strip. An In order / By side toggle (`draftView.ts`, kept in localStorage) sits above the Planner's draft and in the live draft's header and applies to both. Before side and pick order are chosen the Planner keeps the strip. Also fixed three high redline findings from T20: typed test fixtures instead of `as unknown as`, and the theme's failed save now warns instead of an empty catch
+- **Checks:** 196 engine and 137 web tests (2 new for the side split); new `check/sideview.py` (16 checks: toggle, halves and counts, our side marked when we're red, labels, change on click in both screens, the choice surviving a reload and carrying to the live draft, live by side fitting 1366x768, switching back); all 13 browser suites pass (228 checks); screenshots light and dark; typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing; review caught the side tint being overridden by the slot's base background
+
 ### 2026-12-29: Usability round: plainer names, dark theme, four steps per game
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t20-usability` (from `main` at `c3dcb82`)
