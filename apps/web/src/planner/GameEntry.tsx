@@ -5,6 +5,7 @@ import { ChampionPicker } from "../lab/ChampionPicker";
 import { useDraftStore } from "../store/draftStore";
 import { Champ } from "./common";
 import { useDraftView } from "./draftView";
+import { mapSideLabel } from "./sideLayout";
 import { DraftViewToggle, SideBoard } from "./SideBoard";
 
 // One game's draft as it happened, entered step by step. Every move goes through the engine, so
@@ -19,6 +20,8 @@ const PHASES = [
 
 export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: SeriesGamePlan; locks: SeriesLocks }) {
   const view = useDraftView();
+  /** By side, steps are labelled by map side as on a broadcast; in order, by pick order. */
+  const stepLabel = (step: number) => (view === "side" && game.side && game.drafter ? mapSideLabel(step, game.side, game.drafter) : slotLabel(step));
   const updateGame = useDraftStore((s) => s.updateGame);
   const playGame = useDraftStore((s) => s.playGame);
   const undoGame = useDraftStore((s) => s.undoGame);
@@ -129,7 +132,7 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
         <div className="entry-input">
           <ChampionPicker
             key={`edit-${editing}`}
-            label={`Change ${slotLabel(editing)}: ${ours(editSlot.drafter) ? "our" : "their"} ${editSlot.type} (was ${editWas ?? "no ban"})`}
+            label={`Change ${stepLabel(editing)}: ${ours(editSlot.drafter) ? "our" : "their"} ${editSlot.type} (was ${editWas ?? "no ban"})`}
             value=""
             clearAfter
             onPick={(champion) => champion && change(champion)}
@@ -151,7 +154,7 @@ export function GameEntry({ plan, game, locks }: { plan: SeriesPlan; game: Serie
         <div className="entry-input">
           <ChampionPicker
             key={`${game.gameNumber}-${actions.length}`}
-            label={`${slotLabel(next.step)}: ${ours(next.drafter) ? "our" : "their"} ${next.type}`}
+            label={`${stepLabel(next.step)}: ${ours(next.drafter) ? "our" : "their"} ${next.type}`}
             value=""
             clearAfter
             onPick={(champion) => champion && play(champion)}

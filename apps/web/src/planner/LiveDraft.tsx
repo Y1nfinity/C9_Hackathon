@@ -14,6 +14,7 @@ import { triggerText } from "../lab/lineText";
 import { useDraftStore } from "../store/draftStore";
 import { Champ, useTeam } from "./common";
 import { useDraftView } from "./draftView";
+import { mapSideLabel } from "./sideLayout";
 import { DraftViewToggle, SideBoard } from "./SideBoard";
 import { matchChampions } from "./liveText";
 import { budgetFor, usedInSeries } from "./readouts";
@@ -55,6 +56,8 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
   /** A filled step being changed, or null for the next step. */
   const [editing, setEditing] = useState<number | null>(null);
   const view = useDraftView();
+  /** By side, steps are labelled by map side as on a broadcast; in order, by pick order. */
+  const stepLabel = (step: number) => (view === "side" && game.side && game.drafter ? mapSideLabel(step, game.side, game.drafter) : slotLabel(step));
   /** A filled slot opens for change; clicking it again cancels. Same in both views. */
   const onSlot = (step: number) => {
     setEditing((was) => (was === step ? null : step));
@@ -230,7 +233,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
             <>
               <label className="live-on-clock" htmlFor="live-input">
                 {editing ? "Change " : ""}
-                {slotLabel(slot.step)}: <b className={slotOurs ? "live-ours" : "live-theirs"}>{slotOurs ? "our" : "their"} {slot.type}</b>
+                {stepLabel(slot.step)}: <b className={slotOurs ? "live-ours" : "live-theirs"}>{slotOurs ? "our" : "their"} {slot.type}</b>
                 {editing && <span className="muted"> (was {actions[editing - 1]?.champion ?? "no ban"}). Esc cancels</span>}
               </label>
               <input
@@ -259,7 +262,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
               {preview && !(shown && preview.error) && (
                 <WhatIf
                   preview={preview}
-                  slotText={`${slotOurs ? "we" : "they"} ${slot.type} ${preview.champion} at ${slotLabel(slot.step)}`}
+                  slotText={`${slotOurs ? "we" : "they"} ${slot.type} ${preview.champion} at ${stepLabel(slot.step)}`}
                   nameOf={nameOf}
                   why={pressures.find((x) => x.champion === preview.champion)?.reasons.map((x) => reasonText(x, nameOf)) ?? []}
                 />
@@ -366,7 +369,7 @@ export function LiveDraft({ plan, game, ours, league, onBack, onOpenPlaybook }: 
               <p className="list-title">Just broke</p>
               {recentBroke.map((b) => (
                 <p key={b.branchId} className="panel-warn">
-                  {nameOf(b.branchId)}, at {b.action ? `${slotLabel(b.action.step)}: ${b.action.drafter === game.drafter ? "we" : "they"} ${b.action.type === "ban" ? "banned" : "picked"} ${b.action.champion ?? "nothing"}` : "the start"}
+                  {nameOf(b.branchId)}, at {b.action ? `${stepLabel(b.action.step)}: ${b.action.drafter === game.drafter ? "we" : "they"} ${b.action.type === "ban" ? "banned" : "picked"} ${b.action.champion ?? "nothing"}` : "the start"}
                 </p>
               ))}
             </div>

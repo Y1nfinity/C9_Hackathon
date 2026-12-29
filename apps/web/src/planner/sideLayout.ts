@@ -33,3 +33,16 @@ export function slotsBySide(side: Side, drafter: Drafter): [SideSlots, SideSlots
   const them = half("them");
   return us.side === "blue" ? [us, them] : [them, us];
 }
+
+/**
+ * A step's label as a broadcast gives it: by map side, counting that side's own bans and picks
+ * (blue's first pick is B1 even when blue picks second). The app's usual labels (slotLabel) go by
+ * pick order instead. Same shape as slotLabel: "R ban 2", "B3".
+ */
+export function mapSideLabel(step: number, ourSide: Side, ourDrafter: Drafter): string {
+  const s = DRAFT_ORDER[step - 1];
+  if (!s) return `Step ${step}`;
+  const side = s.drafter === ourDrafter ? ourSide : other(ourSide);
+  const n = DRAFT_ORDER.filter((d) => d.drafter === s.drafter && d.type === s.type).findIndex((d) => d.step === step) + 1;
+  return `${side === "blue" ? "B" : "R"}${s.type === "ban" ? " ban " : ""}${n}`;
+}

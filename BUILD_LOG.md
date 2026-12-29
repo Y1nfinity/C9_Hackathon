@@ -2,6 +2,14 @@
 
 One entry per agent session, newest first. Format: `.agents/skills/build-log/SKILL.md`.
 
+### 2026-12-29: Broadcast labels for the side view; T21 on main
+
+- **Agent:** Claude (claude.ai over the desktop bridge), on `t21-side-view`, then fast-forwarded to `main`
+- **Asked for:** label the side view the way broadcasts do, and put it on main
+- **Did:** `mapSideLabel` labels a step by map side, counting that side's own bans and picks (red's first pick is R1 even when red picks second). The side view's slots use it, and while By side is on so do the live draft's on-the-clock line, its what-if text and closest positions, and the Planner's entry and Change lines, so the board and the text never disagree. In order keeps the pick-order labels used across the app
+- **Checks:** 196 engine and 138 web tests (1 new: map-side labels, including red picking first, and blue picking first matching the usual labels); `check/sideview.py` now 19 checks (game 3 set to red picking first: R1 on red's first ban, B1 on blue's first pick, the entry line and the live on-the-clock line agreeing); all 13 browser suites pass (231 checks); typecheck clean; no high redline findings
+- **Needed fixing by hand:** nothing
+
 ### 2026-12-29: Draft by side
 
 - **Agent:** Claude (claude.ai over the desktop bridge), on branch `t21-side-view` (from `main` at `dca10d0`)

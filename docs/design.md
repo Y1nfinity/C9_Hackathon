@@ -70,8 +70,9 @@ shape geometry and zoom with the canvas.
   floats in the empty top-left corner of the canvas.
 - **Two ways to see a draft.** In order (the 20-step strip) or By side (blue left, red right, as on a
   broadcast; red mirrors blue so both read outward from the middle). One choice, kept in this
-  browser, for the Planner and the live draft. Slots keep the app's labels (B = picks first), so
-  each half's header says its map side and pick order.
+  browser, for the Planner and the live draft. By side, steps are labelled by map side as on a
+  broadcast (blue's first pick is B1 whoever picks first), and the entry line follows; in order,
+  labels go by pick order (B = picks first) as everywhere else. Each half's header says both.
 - **One thing per step.** A game page shows one of its four steps (side and order, game plan,
   live draft, review) at a time, each ticked when done. A game opens on its first step not done
   (a finished one on its review) and stays on the step the coach is in until they move.

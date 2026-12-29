@@ -1,12 +1,13 @@
-import { type DraftStep, slotLabel } from "@c9/engine";
+import type { DraftStep } from "@c9/engine";
 import type { DraftAction, Drafter, Side } from "@c9/model";
 import { Champ, teamName, useIndex } from "./common";
 import { type DraftView, setDraftView, useDraftView } from "./draftView";
-import { type SideSlots, slotsBySide } from "./sideLayout";
+import { mapSideLabel, type SideSlots, slotsBySide } from "./sideLayout";
 
 // The draft as a broadcast shows it: blue side on the left, red on the right, each with its bans
 // along the top (phase 1, a gap, phase 2) and its five picks as cards below. Red mirrors blue, so
-// both sides read outward from the middle. Slots keep the app's labels (B1 = first to pick).
+// both sides read outward from the middle. Labels go by map side, as on a broadcast (blue's first
+// pick is B1 whoever picks first).
 
 interface Props {
   actions: readonly DraftAction[];
@@ -24,6 +25,7 @@ interface Props {
 export function SideBoard({ actions, side, drafter, ourTeamId, opponentTeamId, current, onSlot, size = "entry" }: Props) {
   const index = useIndex();
   const halves = slotsBySide(side, drafter);
+  const label = (step: number) => mapSideLabel(step, side, drafter);
   return (
     <div className={`side-board side-board-${size}`} role="group" aria-label="Draft by side">
       {halves.map((h) => (
@@ -35,15 +37,16 @@ export function SideBoard({ actions, side, drafter, ourTeamId, opponentTeamId, c
           current={current}
           onSlot={onSlot}
           size={size}
+          label={label}
         />
       ))}
     </div>
   );
 }
 
-function SideHalf({ half, name, actions, current, onSlot, size }: { half: SideSlots; name: string; actions: readonly DraftAction[]; current?: number | null; onSlot?: (step: number) => void; size: "live" | "entry" }) {
+function SideHalf({ half, name, actions, current, onSlot, size, label }: { half: SideSlots; name: string; actions: readonly DraftAction[]; current?: number | null; onSlot?: (step: number) => void; size: "live" | "entry"; label: (step: number) => string }) {
   const slot = (s: DraftStep, kind: "ban" | "pick") => (
-    <Slot key={s.step} step={s} kind={kind} action={actions[s.step - 1]} party={half.party} side={half.side} current={current === s.step} onSlot={onSlot} size={size} />
+    <Slot key={s.step} step={s} kind={kind} action={actions[s.step - 1]} party={half.party} side={half.side} current={current === s.step} onSlot={onSlot} size={size} label={label(s.step)} />
   );
   return (
     <section className={`side-half side-half-${half.side}`} aria-label={`${half.side === "blue" ? "Blue" : "Red"} side, ${half.party === "us" ? "us" : "them"}`}>
@@ -64,8 +67,8 @@ function SideHalf({ half, name, actions, current, onSlot, size }: { half: SideSl
   );
 }
 
-function Slot({ step, kind, action, party, side, current, onSlot, size }: { step: DraftStep; kind: "ban" | "pick"; action?: DraftAction; party: "us" | "them"; side: Side; current: boolean; onSlot?: (step: number) => void; size: "live" | "entry" }) {
-  const label = slotLabel(step.step).replace(" ban ", "");
+function Slot({ step, kind, action, party, side, current, onSlot, size, label: full }: { step: DraftStep; kind: "ban" | "pick"; action?: DraftAction; party: "us" | "them"; side: Side; current: boolean; onSlot?: (step: number) => void; size: "live" | "entry"; label: string }) {
+  const label = full.replace(" ban ", "");
   const champ = action?.champion;
   const iconSize = kind === "pick" ? (size === "live" ? 40 : 34) : size === "live" ? 28 : 24;
   return (
@@ -74,7 +77,7 @@ function Slot({ step, kind, action, party, side, current, onSlot, size }: { step
       disabled={!action || !onSlot}
       aria-pressed={current}
       className={`side-slot side-${kind} entry-${side} entry-${party}${current ? " entry-next" : ""}${action ? " side-filled" : ""}`}
-      title={`${slotLabel(step.step)}, ${party === "us" ? "ours" : "theirs"}${action ? `: ${champ ?? "no ban"}. Click to change it` : ""}`}
+      title={`${full}, ${party === "us" ? "ours" : "theirs"}${action ? `: ${champ ?? "no ban"}. Click to change it` : ""}`}
       onClick={() => onSlot?.(step.step)}
     >
       <span className="side-label">{label}</span>
